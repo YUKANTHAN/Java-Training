@@ -7,6 +7,6 @@ public class DataTypes {
         short b = sc.nextShort();
         int c = sc.nextInt();
         long d = sc.nextLong();
-
+        System.out.println("Byte:"+a+" Short:"+b+" Integer:"+c+" Long:" +d);
     }
 }
