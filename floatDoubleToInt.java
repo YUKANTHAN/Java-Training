@@ -1,5 +1,5 @@
 import java.util.*;
-public class pbm2{
+public class floatDoubleToInt{
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Enter float:");
@@ -10,6 +10,5 @@ public class pbm2{
         int d = (int)b;
         System.out.println("Converted float to int:");
         System.out.print(c);
-        
     }
 }
