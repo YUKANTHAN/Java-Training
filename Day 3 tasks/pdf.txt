@@ -1,0 +1,228 @@
+---PAGE 1---
+None‎
+None‎
+None‎
+None‎
+1. Electricity Bill Calculation 
+A company has two electrical devices, and their power consumption values are represented 
+by two integers. The company follows a special calculation rule: if both consumption values 
+are even numbers, calculate their product. Otherwise, calculate their sum. 
+Write a Java program to implement this billing calculation. 
+Input: 
+Enter two numbers: 8 6 
+Output: 
+Result: 48 
+2. Student Marks Arrangement 
+A teacher has recorded the marks of three students in an examination. To analyze their 
+performance, the teacher wants to display the marks in both ascending order (lowest to 
+highest) and descending order (highest to lowest). 
+Write a Java program to arrange and display the three marks in both orders without 
+using built-in sorting methods. 
+Input: 
+Enter three marks: 45 89 67 
+Output: 
+Ascending Order: 45 67 89 
+Descending Order: 89 67 45 
+ 
+ 
+
+---PAGE 2---
+None‎
+None‎
+None‎
+3. Electric Vehicle Charging Management 
+An electric vehicle charging station automatically determines the charging mode based on 
+the vehicle's current battery percentage. The station follows these rules: 
+●​ Below 20%: Emergency Charging. 
+●​ 20%–50%: Normal Charging. 
+●​ 51%–80%: Slow Charging. 
+●​ Above 80%: Charging Not Recommended. 
+Write a Java program to identify and display the appropriate charging mode based on 
+the battery percentage. 
+Input: 
+Enter battery percentage: 15 
+Output: 
+Charging Mode: Emergency Charging 
+ 
+4 . Leap Year Validation (Including Century Year)  
+A software company is developing a calendar application that needs to identify whether a 
+given year is a leap year or not. The program must handle both normal years and century 
+years. 
+Conditions: 
+1.​ If a year is divisible by 400, it is a leap year. 
+2.​ If a year is divisible by 100 but not by 400, it is not a leap year. 
+3.​ If a year is divisible by 4 but not by 100, it is a leap year. 
+4.​ All other years are not leap years. 
+Write a Java program to determine whether the given year is a leap year or not using 
+decision-making statements. 
+Input: 
+Enter year: 2024 
+
+---PAGE 3---
+None‎
+None‎
+None‎
+None‎
+Output: 
+2024 is a Leap Year 
+ 
+Input: 
+Enter year: 1900 
+Output: 
+1900 is a Not a Leap Year 
+ 
+5. Personal Loan Eligibility Verification 
+A bank has introduced an automated loan approval system to verify applicants' 
+eligibility for a personal loan. The bank follows specific conditions before approving a 
+loan. 
+Eligibility Criteria: 
+1.​ Applicant's age must be between 21 and 60 (inclusive). 
+2.​ Monthly salary must be at least ₹25,000. 
+3.​ Credit score must be 700 or above. 
+If the applicant satisfies all three conditions, display "Loan Approved". Otherwise, 
+display "Loan Rejected". 
+Write a Java program to determine whether an applicant is eligible for a personal loan 
+using decision-making statements. 
+Sample Input 1: 
+Enter age: 25 
+Enter monthly salary: 35000 
+
+---PAGE 4---
+None‎
+None‎
+None‎
+Enter credit score: 750 
+Sample Output 1: 
+Loan Approved 
+Sample Input 2: 
+Enter age: 20 
+Enter monthly salary: 40000 
+Enter credit score: 800 
+Sample Output 2: 
+Loan Rejected 
+ 
+6. Airport Baggage Validation System 
+An airline has implemented an automated baggage validation system to check passengers' 
+baggage weight based on their ticket category. Each ticket category has a different baggage 
+allowance. 
+Baggage Allowance: 
+●​ Economy: 15 kg 
+●​ Business: 25 kg 
+●​ First Class: 35 kg 
+Additional Conditions: 
+1.​ If baggage weight is within the allowed limit, accept the baggage without any 
+additional charge. 
+2.​ If baggage exceeds the allowed limit, charge ₹500 for every extra kilogram. 
+3.​ If baggage exceeds the allowed limit by more than 10 kg, reject the baggage. 
+4.​ If baggage is rejected, no additional charge should be calculated. 
+
+---PAGE 5---
+None‎
+None‎
+None‎
+None‎
+Write a Java program to determine whether the passenger's baggage is accepted or 
+rejected and calculate the additional charge if applicable. 
+Sample Input 1: 
+Enter ticket category: Economy 
+Enter baggage weight: 20 
+Sample Output 1: 
+Baggage Status: Accepted 
+Extra Weight: 5 kg 
+Additional Charge: Rs.2500 
+Sample Input 2: 
+Enter ticket category: Business 
+Enter baggage weight: 38 
+Sample Output 2: 
+Baggage Status: Rejected 
+Reason: Baggage exceeds the permitted limit 
+ 
+ 
+7. Advanced Triangle Classification System 
+A geometry application is designed to classify triangles based on the three side lengths 
+provided by the user. The application must first validate whether the given sides can form a 
+valid triangle and then determine its type. 
+Requirements: 
+1.​ Triangle Validation: A triangle is valid only if the sum of any two sides is greater 
+than the third side. 
+2.​ Equilateral Triangle: All three sides are equal. 
+3.​ Isosceles Triangle: Exactly two sides are equal. 
+4.​ Scalene Triangle: All three sides are different. 
+
+---PAGE 6---
+None‎
+None‎
+None‎
+None‎
+5.​ Right-Angled Triangle: Determine whether the triangle satisfies the Pythagorean 
+theorem using the largest side as the hypotenuse. 
+6.​ If the given sides cannot form a valid triangle, display "Invalid Triangle". 
+Write a Java program to classify the triangle and determine whether it is right-angled 
+using decision-making statements. 
+Sample Test Cases 
+Sample Input 1: 
+Enter three sides: 3 4 5 
+Sample Output 1: 
+Triangle Type: Scalene 
+Right-Angled Triangle: Yes 
+Sample Input 2: 
+Enter three sides: 1 2 5 
+Sample Output 2: 
+Invalid Triangle 
+ 
+ 
+8. Reverse Number Challenge 
+Accept a positive integer and reverse its digits using a do-while loop. 
+Example: 
+Input: 56789 
+Output: 98765 
+Do not convert the number into a String. 
+
+---PAGE 7---
+None‎
+None‎
+None‎
+None‎
+9. Scenario-Based Question: Palindrome Number Validation 
+A digital security system needs to verify whether an entered numeric code is a palindrome. A 
+number is considered a palindrome if it remains the same when its digits are reversed. 
+Task: Write a Java program using a  loop to check whether the given number is a 
+palindrome or not. 
+Sample Input 1: 
+121 
+Sample Output 1: 
+Palindrome Number 
+Sample Input 2: 
+12345 
+Sample Output 2: 
+Not a Palindrome Number 
+ 
+10. Strictly Increasing Digit Validation 
+A banking application uses a number validation system to identify whether the digits of a 
+given account reference number are arranged in strictly increasing order. 
+The application must examine each digit from left to right and verify that every digit is greater 
+than the previous digit. 
+Conditions: 
+1.​ Every digit must be greater than the digit immediately before it. 
+2.​ If all digits follow this condition, display "Increasing". 
+3.​ If any two consecutive digits are equal or a digit is smaller than the previous digit, 
+display "Not Increasing". 
+
+---PAGE 8---
+None‎
+None‎
+None‎
+None‎
+Write a Java program to determine whether the digits of a given number are in strictly 
+increasing order.  
+Sample Input 1: 
+Enter a number: 12345 
+Sample Output 1: 
+Increasing 
+Sample Input 2: 
+Enter a number: 11234 
+Sample Output 2: 
+Not Increasing 
+ 
+ 
+ 
