@@ -701,3 +701,27 @@ Sample Output:
     ...
     99
 Logic & Explanation: Prints odd numbers from 1 to 99.
+
+### 14. Sum of Digits
+Concept: while loop, modulus.
+
+    import java.util.Scanner;
+    public class sumOfDigits {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter number");
+            int n= sc.nextInt();
+            int sum = 0;
+            while(n!=0){
+                sum=sum + n%10;
+                n/=10;
+            }
+            System.out.println("Sum of digits: "+sum);
+        }
+    }
+
+Sample Input:
+    123
+Sample Output:
+    Sum of digits: 6
+Logic & Explanation: Extracts each digit via modulus and accumulates sum.
