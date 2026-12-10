@@ -633,3 +633,71 @@ Sample Input:
 Sample Output:
     Largest no: 7
 Logic & Explanation: Compares three numbers and prints largest.
+
+### 11. Student Grade
+Concept: if statements, range check.
+
+    import java.util.Scanner;
+    public class stugrade {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            if(n>=90 && n<=100){
+                System.out.println("A+");
+            }
+            if(n>=80 && n<90){
+                System.out.println("A");
+            }
+            if(n>=60 && n<80){
+                System.out.println("B");
+            }
+            if(n>=40 && n<60){
+                System.out.println("C");
+            }
+            if(n<40){
+                System.out.println("D");
+            }
+        }
+    }
+
+Sample Input:
+    85
+Sample Output:
+    A
+Logic & Explanation: Prints grade based on marks range.
+
+### 12. Multiples of 3
+Concept: for loop.
+
+    public class multiplesof3 {
+        public static void main(String[] args) {
+            for (int i=3;i<100;i+=3)
+                System.out.println(i);
+        }
+    }
+
+Sample Output:
+    3
+    6
+    ...
+    99
+Logic & Explanation: Prints multiples of 3 from 3 to 99.
+
+### 13. Odd Numbers
+Concept: for loop.
+
+    public class oddno {
+        public static void main(String[] args) {
+            for (int i=1;i<100;) {
+                System.out.println(i);
+                i+=2;
+            }
+        }
+    }
+
+Sample Output:
+    1
+    3
+    ...
+    99
+Logic & Explanation: Prints odd numbers from 1 to 99.
