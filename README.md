@@ -535,3 +535,101 @@ Sample Input:
 Sample Output:
     Divisible by both
 Logic & Explanation: Checks divisibility by 3 and 5.
+
+### 7. Absolute Difference (if-else)
+Concept: Conditional, subtraction.
+
+    import java.util.Scanner;
+    import java.util.*;
+    public class absoluteval {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+            int b=sc.nextInt();
+            if (a>b){
+                System.out.println(a-b);
+            }
+            else{
+                System.out.println(b-a);
+            }
+        }
+    }
+
+Sample Input:
+    5 9
+Sample Output:
+    4
+Logic & Explanation: Prints absolute difference using if-else.
+
+### 8. Absolute Difference (negate)
+Concept: Conditional, multiplication.
+
+    import java.util.Scanner;
+    import java.util.*;
+    public class absoluteval2 {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+            int b=sc.nextInt();
+            int c= a-b;
+            if (c<0){
+                c*=(-1);
+            }
+            System.out.println(c);
+        }
+    }
+
+Sample Input:
+    5 9
+Sample Output:
+    4
+Logic & Explanation: Computes a-b, negates if negative.
+
+### 9. Absolute Difference (Math.abs)
+Concept: Math.abs.
+
+    import java.util.Scanner;
+    import java.util.*;
+    import java.math.*;
+    public class absoluteval3 {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+            int b=sc.nextInt();
+            System.out.println(Math.abs(a-b));
+        }
+    }
+
+Sample Input:
+    5 9
+Sample Output:
+    4
+Logic & Explanation: Uses Math.abs for absolute difference.
+
+### 10. Largest of Three
+Concept: if-else comparison.
+
+    import java.util.Scanner;
+    public class largestnumber {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+            if (a>b && a>c){
+                System.out.println("Largest no: "+a);
+            }
+            else if (b>c){
+                System.out.println("Largest no: "+b);
+            }
+            else {
+                System.out.println("Largest no: "+c);
+            }
+        }
+    }
+
+Sample Input:
+    3 7 5
+Sample Output:
+    Largest no: 7
+Logic & Explanation: Compares three numbers and prints largest.
