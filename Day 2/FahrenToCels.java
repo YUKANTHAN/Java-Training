@@ -8,4 +8,4 @@ public class FahrenToCels {
         float c = (5.0f/9.0f)*(f-32);
         System.out.printf("Converted to Celsius:%.3f", c);
     }
-}
+}  
