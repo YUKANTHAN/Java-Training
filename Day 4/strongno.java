@@ -12,12 +12,9 @@ public class strongno {
             a =n%10;
             for(int i =1;i<=a;i++){
             res*=i;
-            
         }
         n/=10;
         b+=res;
-        
-
         }
         System.out.println(b);
         if(og ==b){
