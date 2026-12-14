@@ -725,3 +725,912 @@ Sample Input:
 Sample Output:
     Sum of digits: 6
 Logic & Explanation: Extracts each digit via modulus and accumulates sum.
+
+### 15. Number of Digits
+Concept: while loop.
+
+    import java.util.Scanner;
+    public class noOfDigits {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter no: ");
+            int n = sc.nextInt();
+            int i=0;
+            while(n!=0){
+                n=n/10;
+                i++;
+            }
+            System.out.println("No of digits: "+i);
+        }
+    }
+
+Sample Input:
+    12345
+Sample Output:
+    No of digits: 5
+Logic & Explanation: Counts digits by repeatedly dividing by 10.
+
+### 16. Odd Numbers Reverse
+Concept: for loop (decrement).
+
+    public class oddnorev {
+        public static void main(String[] args) {
+            for (int i=100;i>0;) {
+                System.out.println(i);
+                i-=2;
+            }
+        }
+    }
+
+Sample Output:
+    100
+    98
+    ...
+    2
+Logic & Explanation: Prints decreasing even sequence from 100 (starts at 100, decrements by 2).
+
+## Day 3 Tasks
+
+### 1. Baggage Validation
+Concept: String comparison, if-else-if.
+
+    import java.util.Scanner;
+    public class baggagevalidation {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter ticket category: ");
+            String category = sc.next();
+            System.out.print("Enter baggage weight: ");
+            int weight = sc.nextInt();
+            int allowance = 0;
+            if (category.equalsIgnoreCase("Economy"))
+                allowance = 15;
+            else if (category.equalsIgnoreCase("Business"))
+                allowance = 25;
+            else if (category.equalsIgnoreCase("First") || category.equalsIgnoreCase("FirstClass"))
+                allowance = 35;
+            int extra = weight - allowance;
+            if (extra <= 0) {
+                System.out.println("Baggage Status: Accepted");
+            } else if (extra > 10) {
+                System.out.println("Baggage Status: Rejected");
+                System.out.println("Reason: Baggage exceeds the permitted limit");
+            } else {
+                System.out.println("Baggage Status: Accepted");
+                System.out.println("Extra Weight: " + extra + " kg");
+                System.out.println("Additional Charge: Rs." + (extra * 500));
+            }
+        }
+    }
+
+Sample Input:
+    Economy 20
+Sample Output:
+    Baggage Status: Accepted
+    Extra Weight: 5 kg
+    Additional Charge: Rs.2500
+Logic & Explanation: Sets allowance by category (Economy 15, Business 25, First 35), charges Rs.500/kg for up to 10kg extra, rejects beyond.
+
+### 2. Electricity Bill Logic
+Concept: Even check, arithmetic.
+
+    import java.util.*;
+    public class electricityBill {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c;
+            if (a % 2 == 0 && b % 2 == 0)
+                c = a * b;
+            else
+                c = a + b;
+            System.out.println(c);
+        }
+    }
+
+Sample Input:
+    4 6
+Sample Output:
+    24
+Logic & Explanation: Multiplies if both even, else adds.
+
+### 3. EV Charge
+Concept: Multiple if conditions.
+
+    import java.util.*;
+    public class evcharge {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter battery percentage: ");
+            int n = sc.nextInt();
+            if (n > 80 && n <= 100)
+                System.out.println("Charging Not Recommended");
+            if (n > 50 && n <= 80)
+                System.out.println("Slow Charging");
+            if (n > 20 && n <= 50)
+                System.out.println("Normal Charging");
+            if (n < 20 && n > 0)
+                System.out.println("Emergency Charging");
+            if (n < 0 || n > 100)
+                System.out.println("Invalid");
+        }
+    }
+
+Sample Input:
+    75
+Sample Output:
+    Slow Charging
+Logic & Explanation: Prints charging mode based on battery range.
+
+### 4. Leap Year
+Concept: Divisibility logic.
+
+    import java.util.*;
+    public class leapyr {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            if ((n % 4 == 0 && n % 100 != 0) || n % 400 == 0)
+                System.out.println(n + " is a Leap Year");
+            else
+                System.out.println(n + " is not a Leap Year");
+        }
+    }
+
+Sample Input:
+    2024
+Sample Output:
+    2024 is a Leap Year
+Logic & Explanation: Leap if divisible by 400, or by 4 but not 100.
+
+### 5. Loan Eligibility
+Concept: Compound conditions.
+
+    import java.util.*;
+    public class loaneligibility {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter age: ");
+            int age = sc.nextInt();
+            System.out.print("Enter monthly salary: ");
+            int salary = sc.nextInt();
+            System.out.print("Enter credit score: ");
+            int cred_score = sc.nextInt();
+            if ((age >= 21 && age <= 60) && (salary >= 25000 && cred_score >= 700))
+                System.out.println("Loan Approved");
+            else
+                System.out.println("Loan Rejected");
+        }
+    }
+
+Sample Input:
+    25 30000 750
+Sample Output:
+    Loan Approved
+Logic & Explanation: Approves if age 21-60, salary >=25000, credit >=700.
+
+### 6. Palindrome Number
+Concept: Digit reversal.
+
+    import java.util.Scanner;
+    public class palindromenumber {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int original = n;
+            int rev = 0;
+            while (n > 0) {
+                rev = rev * 10 + n % 10;
+                n /= 10;
+            }
+            if (original == rev)
+                System.out.println("Palindrome Number");
+            else
+                System.out.println("Not a Palindrome Number");
+        }
+    }
+
+Sample Input:
+    121
+Sample Output:
+    Palindrome Number
+Logic & Explanation: Reverses number and compares with original.
+
+### 7. Reverse Number
+Concept: do-while loop, digit reversal.
+
+    import java.util.Scanner;
+    public class reversenumber {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int rev = 0;
+            do {
+                rev = rev * 10 + n % 10;
+                n /= 10;
+            } while (n > 0);
+            System.out.println(rev);
+        }
+    }
+
+Sample Input:
+    1234
+Sample Output:
+    4321
+Logic & Explanation: Builds reversed number using do-while.
+
+### 8. Strictly Increasing Digits
+Concept: Digit extraction, comparison.
+
+    import java.util.Scanner;
+    public class strictlyincreasingdigits {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            boolean increasing = true;
+            int temp = n;
+            int[] digits = new int[20];
+            int count = 0;
+            while (temp > 0) {
+                digits[count++] = temp % 10;
+                temp /= 10;
+            }
+            for (int i = count - 1; i > 0; i--) {
+                if (digits[i] >= digits[i - 1]) {
+                    increasing = false;
+                    break;
+                }
+            }
+            if (increasing)
+                System.out.println("Increasing");
+            else
+                System.out.println("Not Increasing");
+        }
+    }
+
+Sample Input:
+    1245
+Sample Output:
+    Increasing
+Logic & Explanation: Stores digits, checks each digit < next digit.
+
+### 9. Student Marks Sorting
+Concept: if-else permutations (sorting).
+
+    import java.util.Scanner;
+    public class studentmarks {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter three marks: ");
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+            if ((a > b && a > c) && b > c) {
+                System.out.println("Ascending Order: " + c + " " + b + " " + a);
+                System.out.println("Descending Order:" + a + " " + b + " " + c);
+            }
+            if ((a > b && a > c) && c > b) {
+                System.out.println("Ascending Order: " + b + " " + c + " " + a);
+                System.out.println("Descending Order:" + a + " " + c + " " + b);
+            }
+            if ((b > a && b > c) && a > c) {
+                System.out.println("Ascending Order: " + c + " " + a + " " + b);
+                System.out.println("Descending Order:" + b + " " + a + " " + c);
+            }
+            if ((b > a && b > c) && c > a) {
+                System.out.println("Ascending Order: " + a + " " + c + " " + b);
+                System.out.println("Descending Order:" + b + " " + c + " " + a);
+            }
+            if ((c > a && c > b) && a > b) {
+                System.out.println("Ascending Order: " + b + " " + a + " " + c);
+                System.out.println("Descending Order:" + c + " " + a + " " + b);
+            }
+            if ((c > b && c > a) && b > a) {
+                System.out.println("Ascending Order: " + a + " " + b + " " + c);
+                System.out.println("Descending Order:" + c + " " + b + " " + a);
+            }
+        }
+    }
+
+Sample Input:
+    30 10 20
+Sample Output:
+    Ascending Order: 10 20 30
+    Descending Order:30 20 10
+Logic & Explanation: Compares all orderings to print ascending/descending order.
+
+### 10. Triangle Classification
+Concept: Triangle inequality, Math.max, Pythagoras.
+
+    import java.util.Scanner;
+    public class triangleclassification {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter three sides: ");
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+            int c = sc.nextInt();
+            if (a + b <= c || a + c <= b || b + c <= a) {
+                System.out.println("Invalid Triangle");
+                return;
+            }
+            String type;
+            if (a == b && b == c)
+                type = "Equilateral";
+            else if (a == b || b == c || a == c)
+                type = "Isosceles";
+            else
+                type = "Scalene";
+            System.out.println("Triangle Type: " + type);
+            int max = Math.max(a, Math.max(b, c));
+            int sumSq = a * a + b * b + c * c - max * max;
+            if (max * max == sumSq)
+                System.out.println("Right-Angled Triangle: Yes");
+            else
+                System.out.println("Right-Angled Triangle: No");
+        }
+    }
+
+Sample Input:
+    3 4 5
+Sample Output:
+    Triangle Type: Scalene
+    Right-Angled Triangle: Yes
+Logic & Explanation: Validates triangle, classifies by sides, checks Pythagoras.
+
+## Loops and Mathematical Challenges
+
+### 1. Continuous Addition
+Concept: do-while loop.
+
+    import java.util.Scanner;
+    public class continuousAddition {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int sum = 0;
+            int n;
+            do {
+                System.out.print("Enter a number: ");
+                n = sc.nextInt();
+                sum += n;
+            } while (n != 0);
+            System.out.println("Total Sum: " + sum);
+        }
+    }
+
+Sample Input:
+    5 10 0
+Sample Output:
+    Total Sum: 15
+Logic & Explanation: Keeps adding until 0 entered.
+
+### 2. Count Divisible by 7
+Concept: for loop, modulus.
+
+    import java.util.Scanner;
+    public class countDivisibleBy7 {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter N: ");
+            int n = sc.nextInt();
+            int count = 0;
+            System.out.print("Numbers Divisible by 7: ");
+            for (int i = 1; i <= n; i++) {
+                if (i % 7 == 0) {
+                    System.out.print(i + " ");
+                    count++;
+                }
+            }
+            System.out.println();
+            System.out.println("Count: " + count);
+        }
+    }
+
+Sample Input:
+    20
+Sample Output:
+    Numbers Divisible by 7: 7 14
+    Count: 2
+Logic & Explanation: Prints numbers <= N divisible by 7 and counts them.
+
+### 3. Digit Occurrence
+Concept: while loop, modulus.
+
+    import java.util.Scanner;
+    public class digitOccurrence {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            System.out.print("Enter the digit to search: ");
+            int digit = sc.nextInt();
+            int count = 0;
+            while (n > 0) {
+                if (n % 10 == digit)
+                    count++;
+                n /= 10;
+            }
+            System.out.println("Digit " + digit + " occurs " + count + " times.");
+        }
+    }
+
+Sample Input:
+    1211 1
+Sample Output:
+    Digit 1 occurs 3 times.
+Logic & Explanation: Counts occurrences of given digit.
+
+### 4. Even Odd Digit Count
+Concept: do-while, modulus.
+
+    import java.util.Scanner;
+    public class evenOddDigitCount {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            int evenCount = 0;
+            int oddCount = 0;
+            do {
+                int digit = n % 10;
+                if (digit % 2 == 0)
+                    evenCount++;
+                else
+                    oddCount++;
+                n /= 10;
+            } while (n > 0);
+            System.out.println("Even Digit Count: " + evenCount);
+            System.out.println("Odd Digit Count: " + oddCount);
+        }
+    }
+
+Sample Input:
+    1234
+Sample Output:
+    Even Digit Count: 2
+    Odd Digit Count: 2
+Logic & Explanation: Counts even and odd digits.
+
+### 5. Even Odd Sum Difference
+Concept: do-while, Math.abs.
+
+    import java.util.Scanner;
+    public class evenOddSumDifference {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            int evenSum = 0;
+            int oddSum = 0;
+            do {
+                int digit = n % 10;
+                if (digit % 2 == 0)
+                    evenSum += digit;
+                else
+                    oddSum += digit;
+                n /= 10;
+            } while (n > 0);
+            System.out.println("Sum of Even Digits: " + evenSum);
+            System.out.println("Sum of Odd Digits: " + oddSum);
+            System.out.println("Difference: " + Math.abs(evenSum - oddSum));
+        }
+    }
+
+Sample Input:
+    1234
+Sample Output:
+    Sum of Even Digits: 6
+    Sum of Odd Digits: 4
+    Difference: 2
+Logic & Explanation: Sums even/odd digits and prints absolute difference.
+
+### 6. Factor Finder
+Concept: for loop, modulus.
+
+    import java.util.Scanner;
+    public class factorFinder {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            System.out.print("Factors: ");
+            for (int i = 1; i <= n; i++) {
+                if (n % i == 0)
+                    System.out.print(i + " ");
+            }
+            System.out.println();
+        }
+    }
+
+Sample Input:
+    12
+Sample Output:
+    Factors: 1 2 3 4 6 12
+Logic & Explanation: Prints all factors of n.
+
+### 7. Largest Digit
+Concept: do-while, comparison.
+
+    import java.util.Scanner;
+    public class largestDigit {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            int largest = 0;
+            do {
+                int digit = n % 10;
+                if (digit > largest)
+                    largest = digit;
+                n /= 10;
+            } while (n > 0);
+            System.out.println("Largest Digit: " + largest);
+        }
+    }
+
+Sample Input:
+    293
+Sample Output:
+    Largest Digit: 9
+Logic & Explanation: Finds max digit.
+
+### 8. Multiplication Table
+Concept: for loop.
+
+    import java.util.Scanner;
+    public class mulTable {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            for (int i = 1; i <= 10; i++)
+                System.out.println(n + " x " + i + " = " + (n * i));
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    5 x 1 = 5
+    ...
+    5 x 10 = 50
+Logic & Explanation: Prints table of n from 1 to 10.
+
+### 9. Product First Last Digit
+Concept: Digit extraction.
+
+    import java.util.Scanner;
+    public class productFirstLastDigit {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            int lastDigit = n % 10;
+            int firstDigit = n;
+            while (firstDigit >= 10)
+                firstDigit /= 10;
+            System.out.println("First Digit: " + firstDigit);
+            System.out.println("Last Digit: " + lastDigit);
+            System.out.println("Product: " + (firstDigit * lastDigit));
+        }
+    }
+
+Sample Input:
+    23
+Sample Output:
+    First Digit: 2
+    Last Digit: 3
+    Product: 6
+Logic & Explanation: Computes product of first and last digits.
+
+### 10. Remove Last Digit
+Concept: while loop, division.
+
+    import java.util.Scanner;
+    public class removeLastDigit {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            while (n >= 10) {
+                n /= 10;
+                System.out.println(n);
+            }
+        }
+    }
+
+Sample Input:
+    123
+Sample Output:
+    12
+    1
+Logic & Explanation: Repeatedly removes last digit and prints.
+
+### 11. Reverse Difference
+Concept: Digit reversal, Math.abs.
+
+    import java.util.Scanner;
+    public class reverseDifference {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            int original = n;
+            int rev = 0;
+            while (n > 0) {
+                rev = rev * 10 + n % 10;
+                n /= 10;
+            }
+            System.out.println("Original Number: " + original);
+            System.out.println("Reversed Number: " + rev);
+            System.out.println("Difference: " + Math.abs(original - rev));
+        }
+    }
+
+Sample Input:
+    123
+Sample Output:
+    Original Number: 123
+    Reversed Number: 321
+    Difference: 198
+Logic & Explanation: Reverses number and prints absolute difference.
+
+### 12. Smallest Digit
+Concept: do-while, comparison.
+
+    import java.util.Scanner;
+    public class smallestDigit {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            int smallest = 9;
+            do {
+                int digit = n % 10;
+                if (digit < smallest)
+                    smallest = digit;
+                n /= 10;
+            } while (n > 0);
+            System.out.println("Smallest Digit: " + smallest);
+        }
+    }
+
+Sample Input:
+    293
+Sample Output:
+    Smallest Digit: 2
+Logic & Explanation: Finds min digit.
+
+### 13. Sum First Last Digit
+Concept: Digit extraction.
+
+    import java.util.Scanner;
+    public class sumFirstLastDigit {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            int lastDigit = n % 10;
+            int firstDigit = n;
+            while (firstDigit >= 10)
+                firstDigit /= 10;
+            System.out.println("First Digit: " + firstDigit);
+            System.out.println("Last Digit: " + lastDigit);
+            System.out.println("Sum: " + (firstDigit + lastDigit));
+        }
+    }
+
+Sample Input:
+    23
+Sample Output:
+    First Digit: 2
+    Last Digit: 3
+    Sum: 5
+Logic & Explanation: Computes sum of first and last digits.
+
+### 14. Sum of Numbers
+Concept: for loop accumulation.
+
+    import java.util.Scanner;
+    public class sumOfNumbers {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter N: ");
+            int n = sc.nextInt();
+            int sum = 0;
+            for (int i = 1; i <= n; i++)
+                sum += i;
+            System.out.println("Sum: " + sum);
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    Sum: 15
+Logic & Explanation: Sum of numbers 1..N.
+
+### 15. Unicode Uppercase
+Concept: char casting, range check.
+
+    import java.util.Scanner;
+    public class unicodeUppercase {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter a number: ");
+            int n = sc.nextInt();
+            if (n >= 65 && n <= 90)
+                System.out.println("Uppercase Character (" + (char) n + ")");
+            else
+                System.out.println("Not an Uppercase Character");
+        }
+    }
+
+Sample Input:
+    65
+Sample Output:
+    Uppercase Character (A)
+Logic & Explanation: Checks if ASCII code 65-90 is uppercase letter.
+
+## Day 4
+
+### 1. Amicable Number
+Concept: Divisors sum (optimized), loops.
+
+    import java.util.Scanner;
+    public class amicableno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n1 = sc.nextInt();
+            int n2 = sc.nextInt();
+            int sum1 = 0;
+            int sum2 = 0;
+            for (int i=1;i*i<=n1;i++){
+                if(n1%i==0)
+                    if(n1!=n1/i){
+                        sum1+=i;
+                        sum1+=(n1/i);
+                    }
+            }
+            sum1++;
+            System.out.println("Sum 1: "+(sum1));
+            for (int i=1;i*i<=n2;i++){
+                if(n2%i==0)
+                    if(n2!=n2/i){
+                        sum2+=i;
+                        sum2+=(n2/i);
+                    }
+            }
+            sum2++;
+            System.out.println("Sum 2: "+(sum2));
+            if(n1==sum2 && n2==sum1)
+                System.out.println("Amicable no");
+            else
+                System.out.println("Not Amicable no");
+        }
+    }
+
+Sample Input:
+    220 284
+Sample Output:
+    Sum 1: 284
+    Sum 2: 220
+    Amicable no
+Logic & Explanation: Checks if sum of proper divisors of each equals other.
+
+### 2. Deficient Number
+Concept: Divisors sum (optimized).
+
+    import java.util.Scanner;
+    public class deficientno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int sum = 0;
+            for (int i=1;i*i<=n;i++){
+                if(n%i==0)
+                    if(n!=n/i){
+                        sum+=i;
+                        sum+=(n/i);
+                    }
+            }
+            System.out.println("Sum "+(sum+1));
+            if(sum+1 < n)
+                System.out.println("Deficient no");
+            else
+                System.out.println("Not Deficient no");
+        }
+    }
+
+Sample Input:
+    10
+Sample Output:
+    Sum 8
+    Deficient no
+Logic & Explanation: Deficient if sum of proper divisors < n.
+
+### 3. Factor Finder (Optimized)
+Concept: Divisors up to sqrt(n).
+
+    import java.util.Scanner;
+    public class factorfinder {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for(int i=1;i*i<=n; i++){
+                if(n%i==0){
+                    System.out.print(i+" ");
+                    if(i!=n/i)
+                    System.out.print(n/i+" ");
+                }
+            }
+        }
+    }
+
+Sample Input:
+    12
+Sample Output:
+    1 12 2 6 3 4
+Logic & Explanation: Prints factors using pair i and n/i up to sqrt.
+
+### 4. Perfect Number
+Concept: Divisors sum (optimized).
+
+    import java.util.Scanner;
+    public class perfno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int sum = 0;
+            for (int i=1;i*i<=n;i++){
+                if(n%i==0)
+                    if(n!=n/i){
+                        sum+=i;
+                        sum+=(n/i);
+                    }
+            }
+            System.out.println("Sum "+(sum+1));
+            if(sum+1 == n)
+                System.out.println("Perf no");
+            else
+                System.out.println("Not Perf no");
+        }
+    }
+
+Sample Input:
+    6
+Sample Output:
+    Sum 6
+    Perf no
+Logic & Explanation: Perfect if sum of proper divisors == n.
+
+### 5. Prime Number
+Concept: Optimized primality (up to sqrt).
+
+    import java.util.Scanner;
+    public class primeno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            boolean res = true;
+            for (int i = 2;i*i<=n;i++){
+                    if (n%i==0){
+                        res = false;
+                        break;
+                    }
+            }
+            if (res == true)
+                System.out.print("Prime No");
+            else{
+                    System.out.println("Not Prime no");
+                }
+        }
+    }
+
+Sample Input:
+    7
+Sample Output:
+    Prime No
+Logic & Explanation: Checks divisibility up to sqrt(n).
