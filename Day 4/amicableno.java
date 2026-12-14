@@ -8,7 +8,7 @@ public class amicableno {
         int sum1 = 0;
         int sum2 = 0;
 
-        for (int i=1;i*i<=n1;i++){
+        for (int i = 1; i * i <= n1; i++) {
             if(n1%i==0)
                 if(n1!=n1/i){
                     sum1+=i;
