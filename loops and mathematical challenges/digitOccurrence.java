@@ -8,14 +8,11 @@ public class digitOccurrence {
         System.out.print("Enter the digit to search: ");
         int digit = sc.nextInt();
         int count = 0;
-        do {
+        while (n > 0) {
             if (n % 10 == digit)
                 count++;
             n /= 10;
-        } while (n > 0);
-        if (count == 1)
-            System.out.println("Digit " + digit + " occurs 1 time.");
-        else
+}
             System.out.println("Digit " + digit + " occurs " + count + " times.");
     }
 }
