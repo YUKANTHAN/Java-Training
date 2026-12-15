@@ -2510,3 +2510,114 @@ Sample Output:
     *       *
 Logic & Explanation: Builds wings with (n-i) stars and (2i-1) spaces, prints a full middle row of 2n-1 stars, mirrors below, and adds a trailing row with stars only at the ends.
 
+### 6. Prime Factorization
+Concept: Trial division, while loop.
+
+    import java.util.Scanner;
+    public class primefactor {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int og =n;
+            int i =2;
+            int a=0;
+            boolean res = true;
+            while(n!=1){
+                if(n%i==0){
+                    n/=i;
+                    if(i==a){
+                        continue;
+                    }
+                    System.out.print(i+" ");
+                    a = i;
+                }
+                else
+                    i++;
+            }
+        }
+    }
+
+Sample Input:
+    60
+Sample Output:
+    2 3 5
+Logic & Explanation: Divides n by increasing i from 2; prints each distinct prime factor once (skips repeats via a).
+
+### 7. X Pattern
+Concept: Nested loops with diagonal condition.
+
+    import java.util.Scanner;
+    public class x {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            n+=1;
+            for(int i = 1;i<n;i++){
+                for(int j=1;j<n;j++){
+                    if(i==j ||j==n-i )
+                        System.out.print("*");
+                    else
+                        System.out.print(" ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    *    *
+     *  *
+      *
+     *  *
+    *    *
+Logic & Explanation: Prints * on both diagonals (i==j or j==n-i) after incrementing n by 1, forming an X.
+
+### 8. Hollow Diamond
+Concept: Nested loops, edge condition in diamond rows.
+
+    import java.util.*;
+    public class hlwdiamond {
+            public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for (int i = 1 ; i <=n; i++){
+                for(int j=1;j<=n-i;j++){
+                    System.out.print(" ");
+                }
+                for(int j=1;j<=2*i-1;j++)
+                    if(j==2*i-1 || j==1)
+                        System.out.print("*");
+                    else
+                        System.out.print(" ");
+                System.out.println();
+            }
+            for (int i = n-1 ; i >0; i--){
+                for(int j=1;j<=n-i;j++){
+                    System.out.print(" ");
+                }
+                for(int j=1;j<=2*i-1;j++)
+                    if(j==2*i-1 || j==1)
+                        System.out.print("*");
+                    else
+                        System.out.print(" ");
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+        *
+       * *
+      *   *
+     *     *
+    *       *
+     *     *
+      *   *
+       * *
+        *
+Logic & Explanation: Like diamond, but stars only at row edges (j==1 or j==2i-1), spaces inside, giving a hollow diamond.
+

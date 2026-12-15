@@ -10,7 +10,7 @@ public class x {
                 if(i==j ||j==n-i )
                     System.out.print("*");
                 //else if(j==n-i)
-                   // System.out.print("*");
+                //   System.out.print("*");
                 else
                     System.out.print(" ");
                 
