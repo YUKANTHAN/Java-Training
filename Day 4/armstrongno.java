@@ -22,7 +22,6 @@ public class armstrongno {
 
                 pow*=d;
             }
-
             org/=10;
             res+=pow;
         }

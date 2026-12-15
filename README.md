@@ -1634,3 +1634,244 @@ Sample Input:
 Sample Output:
     Prime No
 Logic & Explanation: Checks divisibility up to sqrt(n).
+
+### 6. Armstrong Number
+Concept: Digit power sum (k-th power where k=digits count).
+
+    import java.util.Scanner;
+    public class armstrongno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int og = n;
+            int temp =n;
+            int sum = 0;
+            int count=0;
+            int res = 0;
+            while(temp!=0){
+                temp=temp/10;
+                count++;
+            }
+            int org= n;
+            while(org>0){
+                int d=org%10;
+                int pow = 1;
+                for (int i =1;i<=count;i++){
+                    pow*=d;
+                }
+                org/=10;
+                res+=pow;
+            }
+            System.out.println(count);
+            System.out.println(res);
+            if (n==res)
+                System.out.println("Armstrong No");
+            else
+                System.out.println("Not Armstrong No");
+        }
+    }
+
+Sample Input:
+    153
+Sample Output:
+    3
+    153
+    Armstrong No
+Logic & Explanation: Sum of each digit raised to power of digit count equals original.
+
+### 7. Factorial
+Concept: Loop multiplication.
+
+    import java.util.*;
+    public class factorial {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int fact = 1;
+            for(int i =1;i<=n;i++){
+                fact*=i;
+            }
+            System.out.println(fact);
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    120
+Logic & Explanation: Computes n! by multiplying 1..n.
+
+### 8. Power
+Concept: Loop multiplication for exponentiation.
+
+    import java.util.Scanner;
+    public class power {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter base: ");
+            int base = sc.nextInt();
+            System.out.print("Enter power: ");
+            int power = sc.nextInt();
+            int res = 1;
+            for (int i=0;i<power;i++){
+                res*=base;
+            }
+            System.out.println(res);
+        }
+    }
+
+Sample Input:
+    2 5
+Sample Output:
+    32
+Logic & Explanation: Multiplies base power times.
+
+### 9. Strong Number
+Concept: Sum of factorials of digits.
+
+    import java.util.Scanner;
+    public class strongno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n =sc.nextInt();
+            int og=n;
+            int a = 0;
+            int b=0;
+            while(n!=0){
+                int res =1 ;
+                a =n%10;
+                for(int i =1;i<=a;i++){
+                    res*=i;
+                }
+                n/=10;
+                b+=res;
+            }
+            System.out.println(b);
+            if(og ==b){
+                System.out.print("It is a Strong Number");
+            }
+            else
+                System.out.print("It is not a Strong Number");
+        }
+    }
+
+Sample Input:
+    145
+Sample Output:
+    145
+    It is a Strong Number
+Logic & Explanation: Sum of factorial of each digit equals original.
+
+### 10. Square Pattern (Triangle)
+Concept: Nested loops.
+
+    import java.util.*;
+    public class sqrpattern {
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for(int i=0;i<n;i++){
+                for(int j=0; j<i;j++){
+                    System.out.print("*");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    *
+    **
+    ***
+    ****
+Logic & Explanation: Prints left-aligned triangle of stars.
+
+### 11. Half Square
+Concept: Nested loops.
+
+    import java.util.*;
+    public class halfsqr {
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for(int i=0;i<n;i++){
+                for(int j=0; j<i;j++){
+                    System.out.print("* ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    *
+    * *
+    * * *
+    * * * *
+Logic & Explanation: Prints left-aligned triangle with spaces between stars.
+
+### 12. Half Square 2
+Concept: Nested loops with conditional.
+
+    import java.util.*;
+    public class halfsqr2 {
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for(int i=n;i>0;i--){
+                for(int j=1; j<=n;j++){
+                    if(j<=i)
+                    System.out.print(" ");
+                    else
+                    System.out.print("*");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+        *
+       **
+      ***
+     ****
+    *****
+Logic & Explanation: Prints right-aligned triangle using spaces and stars.
+
+### 13. Hollow Square
+Concept: Nested loops with border condition.
+
+    import java.util.Scanner;
+    public class hlwsqr {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for (int i = 0;i<n;i++){
+                for (int j=0 ; j<n;j++){
+                    if(i==0 || i==n-1 || j==0 || j==n-1){
+                        System.out.print("* ");
+                    }
+                    else{
+                        System.out.print("  ");
+                    }
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    * * * * *
+    *       *
+    *       *
+    *       *
+    * * * * *
+Logic & Explanation: Prints square with border stars and hollow center.
