@@ -19,7 +19,6 @@ public class armstrongno {
             int d=org%10;
             int pow = 1;
             for (int i =1;i<=count;i++){
-
                 pow*=d;
             }
             org/=10;
