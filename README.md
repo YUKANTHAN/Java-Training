@@ -771,47 +771,7 @@ Logic & Explanation: Prints odd numbers from 1 to 99.
 
 ## Day 3 Tasks
 
-### 1. Baggage Validation
-Concept: String comparison, if-else-if.
-
-    import java.util.Scanner;
-    public class baggagevalidation {
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            System.out.print("Enter ticket category: ");
-            String category = sc.next();
-            System.out.print("Enter baggage weight: ");
-            int weight = sc.nextInt();
-            int allowance = 0;
-            if (category.equalsIgnoreCase("Economy"))
-                allowance = 15;
-            else if (category.equalsIgnoreCase("Business"))
-                allowance = 25;
-            else if (category.equalsIgnoreCase("First") || category.equalsIgnoreCase("FirstClass"))
-                allowance = 35;
-            int extra = weight - allowance;
-            if (extra <= 0) {
-                System.out.println("Baggage Status: Accepted");
-            } else if (extra > 10) {
-                System.out.println("Baggage Status: Rejected");
-                System.out.println("Reason: Baggage exceeds the permitted limit");
-            } else {
-                System.out.println("Baggage Status: Accepted");
-                System.out.println("Extra Weight: " + extra + " kg");
-                System.out.println("Additional Charge: Rs." + (extra * 500));
-            }
-        }
-    }
-
-Sample Input:
-    Economy 20
-Sample Output:
-    Baggage Status: Accepted
-    Extra Weight: 5 kg
-    Additional Charge: Rs.2500
-Logic & Explanation: Sets allowance by category (Economy 15, Business 25, First 35), charges Rs.500/kg for up to 10kg extra, rejects beyond.
-
-### 2. Electricity Bill Logic
+### 1. Electricity Bill Logic
 Concept: Even check, arithmetic.
 
     import java.util.*;
@@ -835,7 +795,7 @@ Sample Output:
     24
 Logic & Explanation: Multiplies if both even, else adds.
 
-### 3. EV Charge
+### 2. EV Charge
 Concept: Multiple if conditions.
 
     import java.util.*;
@@ -863,7 +823,7 @@ Sample Output:
     Slow Charging
 Logic & Explanation: Prints charging mode based on battery range.
 
-### 4. Leap Year
+### 3. Leap Year
 Concept: Divisibility logic.
 
     import java.util.*;
@@ -884,7 +844,7 @@ Sample Output:
     2024 is a Leap Year
 Logic & Explanation: Leap if divisible by 400, or by 4 but not 100.
 
-### 5. Loan Eligibility
+### 4. Loan Eligibility
 Concept: Compound conditions.
 
     import java.util.*;
@@ -910,7 +870,7 @@ Sample Output:
     Loan Approved
 Logic & Explanation: Approves if age 21-60, salary >=25000, credit >=700.
 
-### 6. Palindrome Number
+### 5. Palindrome Number
 Concept: Digit reversal.
 
     import java.util.Scanner;
@@ -937,7 +897,7 @@ Sample Output:
     Palindrome Number
 Logic & Explanation: Reverses number and compares with original.
 
-### 7. Reverse Number
+### 6. Reverse Number
 Concept: do-while loop, digit reversal.
 
     import java.util.Scanner;
@@ -960,7 +920,7 @@ Sample Output:
     4321
 Logic & Explanation: Builds reversed number using do-while.
 
-### 8. Strictly Increasing Digits
+### 7. Strictly Increasing Digits
 Concept: Digit extraction, comparison.
 
     import java.util.Scanner;
@@ -996,7 +956,7 @@ Sample Output:
     Increasing
 Logic & Explanation: Stores digits, checks each digit < next digit.
 
-### 9. Student Marks Sorting
+### 8. Student Marks Sorting
 Concept: if-else permutations (sorting).
 
     import java.util.Scanner;
@@ -1041,7 +1001,7 @@ Sample Output:
     Descending Order:30 20 10
 Logic & Explanation: Compares all orderings to print ascending/descending order.
 
-### 10. Triangle Classification
+### 9. Triangle Classification
 Concept: Triangle inequality, Math.max, Pythagoras.
 
     import java.util.Scanner;
@@ -1079,6 +1039,46 @@ Sample Output:
     Triangle Type: Scalene
     Right-Angled Triangle: Yes
 Logic & Explanation: Validates triangle, classifies by sides, checks Pythagoras.
+
+### 10. Baggage Validation
+Concept: String comparison, if-else-if.
+
+    import java.util.Scanner;
+    public class baggagevalidation {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter ticket category: ");
+            String category = sc.next();
+            System.out.print("Enter baggage weight: ");
+            int weight = sc.nextInt();
+            int allowance = 0;
+            if (category.equalsIgnoreCase("Economy"))
+                allowance = 15;
+            else if (category.equalsIgnoreCase("Business"))
+                allowance = 25;
+            else if (category.equalsIgnoreCase("First") || category.equalsIgnoreCase("FirstClass"))
+                allowance = 35;
+            int extra = weight - allowance;
+            if (extra <= 0) {
+                System.out.println("Baggage Status: Accepted");
+            } else if (extra > 10) {
+                System.out.println("Baggage Status: Rejected");
+                System.out.println("Reason: Baggage exceeds the permitted limit");
+            } else {
+                System.out.println("Baggage Status: Accepted");
+                System.out.println("Extra Weight: " + extra + " kg");
+                System.out.println("Additional Charge: Rs." + (extra * 500));
+            }
+        }
+    }
+
+Sample Input:
+    Economy 20
+Sample Output:
+    Baggage Status: Accepted
+    Extra Weight: 5 kg
+    Additional Charge: Rs.2500
+Logic & Explanation: Sets allowance by category (Economy 15, Business 25, First 35), charges Rs.500/kg for up to 10kg extra, rejects beyond.
 
 ## Loops and Mathematical Challenges
 
@@ -2365,97 +2365,7 @@ Sample Output:
         *
 Logic & Explanation: First loop prints stars left-shifted per row, second loop prints stars right-shifted, forming a rhombus-like shape.
 
-### 3. Diamond Pattern
-Concept: Nested loops, symmetric upper/lower halves.
-
-    import java.util.Scanner;
-    public class diamond {
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            int n = sc.nextInt();
-            for (int i = 1 ; i <=n; i++){
-                for(int j=1;j<=n-i;j++){
-                    System.out.print(" ");
-                }
-                for(int j=1;j<=2*i-1;j++)
-                    System.out.print("*");
-                System.out.println();
-            }
-            for (int i = n-1 ; i >0; i--){
-                for(int j=1;j<=n-i;j++){
-                    System.out.print(" ");
-                }
-                for(int j=1;j<=2*i-1;j++)
-                    System.out.print("*");
-                System.out.println();
-            }
-        }
-    }
-
-Sample Input:
-    5
-Sample Output:
-        *
-       ***
-      *****
-      *******
-    *********
-      *******
-      *****
-       ***
-        *
-Logic & Explanation: Upper half prints 1,3,5,... stars with leading spaces; lower half mirrors it. Commented-out alternative attempts follow in the file.
-
-### 4. Butterfly Pattern
-Concept: Nested loops, upper/lower mirror with middle gap.
-
-    import java.util.Scanner;
-    public class butterfly {
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            int n= sc.nextInt();
-            for (int i = 1;i<=n;i++){
-                for(int j=1;j<=i;j++){
-                    System.out.print("*");
-                }
-                for(int j =1; j<=2*(n-i); j++){
-                    System.out.print(" ");
-                }
-                for(int j=1; j<=i; j++){
-                    System.out.print("*");
-                }
-                System.out.println();
-            }
-            for (int i = n-1;i>=1;i--){
-                for(int j=1;j<=i;j++){
-                    System.out.print("*");
-                }
-                for(int j =1; j<=2*(n-i); j++){
-                    System.out.print(" ");
-                }
-                for(int j=1; j<=i; j++){
-                    System.out.print("*");
-                }
-                System.out.println();
-            }
-        }
-    }
-
-Sample Input:
-    5
-Sample Output:
-    *        *
-    **      **
-    ***    ***
-    ****  ****
-    **********
-    ****  ****
-    ***    ***
-    **      **
-    *        *
-Logic & Explanation: Each row prints i stars, 2(n-i) spaces, i stars; second loop mirrors the first.
-
-### 5. Butterfly Pattern (My Approach)
+### 3. Butterfly Pattern (My Approach)
 Concept: Nested loops, alternate construction with full middle row.
 
     import java.util.Scanner;
@@ -2510,7 +2420,7 @@ Sample Output:
     *       *
 Logic & Explanation: Builds wings with (n-i) stars and (2i-1) spaces, prints a full middle row of 2n-1 stars, mirrors below, and adds a trailing row with stars only at the ends.
 
-### 6. Prime Factorization
+### 4. Prime Factorization
 Concept: Trial division, while loop.
 
     import java.util.Scanner;
@@ -2543,7 +2453,7 @@ Sample Output:
     2 3 5
 Logic & Explanation: Divides n by increasing i from 2; prints each distinct prime factor once (skips repeats via a).
 
-### 7. X Pattern
+### 5. X Pattern
 Concept: Nested loops with diagonal condition.
 
     import java.util.Scanner;
@@ -2574,7 +2484,7 @@ Sample Output:
     *    *
 Logic & Explanation: Prints * on both diagonals (i==j or j==n-i) after incrementing n by 1, forming an X.
 
-### 8. Hollow Diamond
+### 6. Hollow Diamond
 Concept: Nested loops, edge condition in diamond rows.
 
     import java.util.*;
@@ -2620,4 +2530,238 @@ Sample Output:
        * *
         *
 Logic & Explanation: Like diamond, but stars only at row edges (j==1 or j==2i-1), spaces inside, giving a hollow diamond.
+
+### 7. Diamond Pattern
+Concept: Nested loops, symmetric upper/lower halves.
+
+    import java.util.Scanner;
+    public class diamond {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for (int i = 1 ; i <=n; i++){
+                for(int j=1;j<=n-i;j++){
+                    System.out.print(" ");
+                }
+                for(int j=1;j<=2*i-1;j++)
+                    System.out.print("*");
+                System.out.println();
+            }
+            for (int i = n-1 ; i >0; i--){
+                for(int j=1;j<=n-i;j++){
+                    System.out.print(" ");
+                }
+                for(int j=1;j<=2*i-1;j++)
+                    System.out.print("*");
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+        *
+       ***
+      *****
+      *******
+    *********
+      *******
+      *****
+       ***
+        *
+Logic & Explanation: Upper half prints 1,3,5,... stars with leading spaces; lower half mirrors it. Commented-out alternative attempts follow in the file.
+
+### 8. Butterfly Pattern
+Concept: Nested loops, upper/lower mirror with middle gap.
+
+    import java.util.Scanner;
+    public class butterfly {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            for (int i = 1;i<=n;i++){
+                for(int j=1;j<=i;j++){
+                    System.out.print("*");
+                }
+                for(int j =1; j<=2*(n-i); j++){
+                    System.out.print(" ");
+                }
+                for(int j=1; j<=i; j++){
+                    System.out.print("*");
+                }
+                System.out.println();
+            }
+            for (int i = n-1;i>=1;i--){
+                for(int j=1;j<=i;j++){
+                    System.out.print("*");
+                }
+                for(int j =1; j<=2*(n-i); j++){
+                    System.out.print(" ");
+                }
+                for(int j=1; j<=i; j++){
+                    System.out.print("*");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    *        *
+    **      **
+    ***    ***
+    ****  ****
+    **********
+    ****  ****
+    ***    ***
+    **      **
+    *        *
+Logic & Explanation: Each row prints i stars, 2(n-i) spaces, i stars; second loop mirrors the first.
+
+## Day 6 - Arrays
+
+### 1. Diff Between Min and Max
+Concept: Arrays, min/max tracking, Math.abs.
+
+    import java.util.Scanner;
+    public class DiffBetweenMinAndMax {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter size of array: ");
+            int n = sc.nextInt();
+            int min = Integer.MAX_VALUE;
+            int max = Integer.MIN_VALUE;
+            System.out.println(min);
+            int arr[] = new int[n];
+            for(int i=0;i<n;i++)
+                arr[i] = sc.nextInt();
+            for(int i = 0;i<arr.length;i++)
+                System.out.print(arr[i]+" ");
+            System.out.println();
+            for(int i = 0;i<arr.length;i++){
+                if(min>arr[i])
+                    min=arr[i];
+                if(max<arr[i])
+                    max=arr[i];
+            }
+            System.out.println("Smallest number: "+min);
+            System.out.println("Largest number: "+max);
+            System.out.println("Difference: "+Math.abs(max-min));
+        }
+    }
+
+Sample Input:
+    5
+    3 1 7 4 9
+Sample Output:
+    2147483647
+    3 1 7 4 9
+    Smallest number: 1
+    Largest number: 9
+    Difference: 8
+Logic & Explanation: Reads array into int[], scans to track min and max, prints both and absolute difference.
+
+### 2. Search K (count of element at index 2)
+Concept: Arrays, element access by index, count loop.
+
+    import java.util.Scanner;
+    public class searchK {
+        public static void main(String[] args) {
+            Scanner sc= new Scanner(System.in);
+            System.out.print("Enter size: ");
+            int n = sc.nextInt();
+            int arr[]=new int[n];
+            int count=0;
+            int k=0;
+            for(int i=0; i<n;i++){
+                arr[i] = sc.nextInt();
+                if(i==2)
+                     k = arr[i];
+            }
+            for(int i=0;i<arr.length;i++){
+                if(k==arr[i])
+                    count++;
+            }
+            System.out.println(k+","+count);
+        }
+    }
+
+Sample Input:
+    6
+    10 20 30 30 30 5
+Sample Output:
+    30,3
+Logic & Explanation: Stores element at index 2 as k, then counts occurrences of k in the array, prints k,count.
+
+### 3. Min and Max
+Concept: Arrays, min/max tracking.
+
+    import java.util.Scanner;
+    public class minAndMax {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter size of array: ");
+            int n = sc.nextInt();
+            int min = Integer.MAX_VALUE;
+            int max = Integer.MIN_VALUE;
+            int arr[] = new int[n];
+            for(int i=0;i<n;i++)
+                arr[i] = sc.nextInt();
+            for(int i = 0;i<arr.length;i++)
+                System.out.print(arr[i]+" ");
+            System.out.println();
+            for(int i = 0;i<arr.length;i++){
+                if(min>arr[i])
+                    min=arr[i];
+                if(max<arr[i])
+                    max=arr[i];
+            }
+            System.out.println("Smallest number: "+min);
+            System.out.println("Largest number: "+max);
+        }
+    }
+
+Sample Input:
+    4
+    8 2 15 -3
+Sample Output:
+    8 2 15 -3
+    Smallest number: -3
+    Largest number: 15
+Logic & Explanation: Tracks smallest and largest while scanning the array once.
+
+### 4. Check Ascending Order
+Concept: Arrays, adjacent comparison, early exit.
+
+    import java.util.Scanner;
+    public class chkAscendingOrder {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            int arr[]= new int[n];
+            String res = "Ascending Order ";
+            for(int i=0 ; i<n;i++){
+                arr[i]= sc.nextInt();
+            }
+            for(int i =0;i<n-1;i++){
+                if(arr[i]<arr[i+1]){
+                    continue;
+                }
+                else
+                    res ="Not Ascending Order";
+                    break;
+            }
+            System.out.println(res);
+        }
+    }
+
+Sample Input:
+    4
+    1 2 3 4
+Sample Output:
+    Ascending Order
+Logic & Explanation: Compares each element with next; if any pair breaks ascending order, sets result to Not Ascending Order and breaks.
 
