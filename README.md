@@ -2765,3 +2765,142 @@ Sample Output:
     Ascending Order
 Logic & Explanation: Compares each element with next; if any pair breaks ascending order, sets result to Not Ascending Order and breaks.
 
+### 5. Second Largest (My Approach)
+Concept: Arrays, replace-max trick.
+
+    import java.util.Scanner;
+    public class secondmax {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter Array Size: ");
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int max = Integer.MIN_VALUE;
+            for (int i=0 ; i<n;i++){
+                arr[i] = sc.nextInt();
+            }
+            for (int i=0;i<n;i++){
+                if(arr[i] > max){
+                    max = i;
+                }
+            }
+            arr[max] = Integer.MIN_VALUE;
+            max = Integer.MIN_VALUE;
+            for(int i=0;i<n;i++){
+                if(arr[i]>max){
+                    max=arr[i];
+                }
+            }
+            System.out.println("Second Largest: "+max);
+        }
+    }
+
+Sample Input:
+    5
+    10 40 30 20 50
+Sample Output:
+    Second Largest: 40
+Logic & Explanation: Finds index of max, sets it to MIN_VALUE, then finds max again → second largest.
+
+### 6. Second Largest
+Concept: Single pass tracking max and second max.
+
+    import java.util.Scanner;
+    public class secondmax {
+        public static void main(String[] args) {
+            Scanner sc = new  Scanner(System.in);
+            int n= sc.nextInt();
+            int arr[] = new int[n];
+            for(int i =0;i<n;i++){
+                arr[i]=sc.nextInt();
+            }
+            int max = arr[0];
+            int secondmax = arr[0];
+            for( int i=0 ;i<n;i++){
+                if(arr[i]>max){
+                    secondmax = max;
+                    max = arr[i];
+                }
+            }
+            if(arr[n-1]>secondmax && arr[n-1]<max){
+                secondmax = arr[n-1];
+            }
+            System.out.println(secondmax);
+        }
+    }
+
+Sample Input:
+    5
+    10 40 30 20 50
+Sample Output:
+    40
+Logic & Explanation: Tracks max and secondmax in one pass; updates secondmax when a new max is found.
+
+### 7. Sum of Even and Odd Indexed Elements
+Concept: Arrays, index parity accumulation.
+
+    import java.util.Scanner;
+    public class sumOfEvenAndOdd {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            System.out.print("Enter Array Size: ");
+            int n = sc.nextInt();
+            int arr[]= new int[n];
+            int oddsum=0;
+            int evensum=0;
+            for (int i = 0;i<n;i++){
+                arr[i]= sc.nextInt();
+            }
+            for(int i=0;i<n;i++){
+                if(i%2==0){
+                    evensum+=arr[i];
+                }
+                else{
+                    oddsum+=arr[i];
+                }
+            }
+            System.out.println("Even Index Sum: "+evensum);
+            System.out.println("Odd Index Sum: "+oddsum);
+        }
+    }
+
+Sample Input:
+    5
+    10 20 30 40 50
+Sample Output:
+    Even Index Sum: 90
+    Odd Index Sum: 60
+Logic & Explanation: Sums elements at even indices and odd indices separately (index-based, not value-based).
+
+### 8. Difference Between Consecutive Temperatures
+Concept: Arrays, adjacent difference, new array.
+
+    import java.util.Scanner;
+    public class diffBetweenConsecutiveTemperature {
+        public static void main(String[] args) {
+            Scanner sc =new Scanner(System.in);
+            System.out.print("Enter Array Size: ");
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int arr2[]=new int[n-1];
+            for(int i =0;i<n;i++){
+                System.out.print("Enter element "+(i+1)+": ");
+                arr[i]=sc.nextInt();
+            }
+            for(int i=0;i<n-1;i++){
+                arr2[i]=arr[i+1]-arr[i];
+            }
+            System.out.print("{ ");
+            for(int i=0;i<arr2.length;i++)
+                System.out.print(arr2[i]+" ");
+            System.out.print("}");
+        }
+    }
+
+Sample Input:
+    4
+    10 15 12 20
+Sample Output:
+    { 5 -3 8 }
+Logic & Explanation: Computes arr[i+1]-arr[i] for each adjacent pair and stores in a new array.
+
