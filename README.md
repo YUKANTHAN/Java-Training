@@ -2904,3 +2904,707 @@ Sample Output:
     { 5 -3 8 }
 Logic & Explanation: Computes arr[i+1]-arr[i] for each adjacent pair and stores in a new array.
 
+### 9. Frequency of Elements
+Concept: Arrays, visited flag, nested count.
+
+    import java.util.Scanner;
+    public class frequencyOfElements {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n =sc.nextInt();
+            int arr[] = new int[n];
+            boolean visited[] = new boolean[n];
+            int count = 0;
+            for(int i =0 ;i<n;i++){
+                arr[i]= sc.nextInt();
+            }
+            for(int i  = 0 ;i<n;i++){
+                count =1;
+                if(visited[i]==true)
+                    continue;
+                for(int j=i+1;j<n-1;j++){
+                    if(arr[i]==arr[j]){
+                        count++;
+                        visited[j] = true;
+                    }
+                }
+                visited[i]=true;
+                System.out.print("("+arr[i]+" , "+count+")");
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    7
+    1 2 1 3 2 1 4
+Sample Output:
+    (1 , 3)
+    (2 , 2)
+    (1 , 3)
+    (3 , 1)
+    (2 , 2)
+    (1 , 3)
+    (4 , 1)
+Logic & Explanation: For each unvisited element, counts total occurrences, marks visited, prints (value, count).
+
+## Day 6 Tasks
+
+### 1. Common Element
+Concept: Nested loops, array intersection.
+
+    import java.util.Scanner;
+    public class CommonElement {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n1 = sc.nextInt();
+            int arr1[] = new int[n1];
+            for (int i = 0; i < n1; i++)
+                arr1[i] = sc.nextInt();
+            int n2 = sc.nextInt();
+            int arr2[] = new int[n2];
+            for (int i = 0; i < n2; i++)
+                arr2[i] = sc.nextInt();
+            for (int i = 0; i < n1; i++) {
+                for (int j = 0; j < n2; j++)
+                    if (arr1[i] == arr2[j])
+                        System.out.print(arr1[i] + " ");
+            }
+        }
+    }
+
+Sample Input:
+    4
+    1 2 3 4
+    4
+    3 4 5 6
+Sample Output:
+    3 4
+Logic & Explanation: Compares each element of arr1 against every element of arr2, prints matches.
+
+### 2. Absolute Sum
+Concept: Arrays, Math.abs accumulation.
+
+    import java.util.Scanner;
+    public class absolutesum {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int sum = 0;
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            for (int i = 0; i < n; i++) {
+                sum += Math.abs(arr[i]);
+            }
+            System.out.println(sum);
+        }
+    }
+
+Sample Input:
+    5
+    -3 5 -2 7 -10
+Sample Output:
+    27
+Logic & Explanation: Sums absolute values of all array elements.
+
+### 3. Array Equal
+Concept: Arrays, element-wise comparison, early break.
+
+    import java.util.Scanner;
+    public class arrayequal {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int arr2[] = new int[n];
+            String res = "Arrays are Equal";
+            for (int i = 0; i < n; i++) {
+                arr[i] = sc.nextInt();
+            }
+            for (int i = 0; i < n; i++) {
+                arr2[i] = sc.nextInt();
+            }
+            for (int i = 0; i < n; i++) {
+                if (arr[i] == arr2[i]) {
+                    continue;
+                } else {
+                    res = "Arrays are not equal";
+                    break;
+                }
+            }
+            System.out.println(res);
+        }
+    }
+
+Sample Input:
+    3
+    1 2 3
+    1 2 3
+Sample Output:
+    Arrays are Equal
+Logic & Explanation: Compares corresponding elements of two arrays; prints equal if all match.
+
+### 4. Count Positive Negative Zero
+Concept: Arrays, if-else-if counting.
+
+    import java.util.Scanner;
+    public class countPosNegZero {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int zero = 0;
+            int positive = 0;
+            int negative = 0;
+            for (int i = 0; i < n; i++) {
+                arr[i] = sc.nextInt();
+            }
+            for (int i = 0; i < n; i++) {
+                if (arr[i] == 0)
+                    zero++;
+                else if (arr[i] > 0)
+                    positive++;
+                else
+                    negative++;
+            }
+            System.out.println("Positive " + positive);
+            System.out.println("Negative " + negative);
+            System.out.println("Zero " + zero);
+        }
+    }
+
+Sample Input:
+    6
+    -1 0 5 -3 0 7
+Sample Output:
+    Positive 2
+    Negative 2
+    Zero 2
+Logic & Explanation: Counts positive, negative, and zero elements separately.
+
+### 5. Average
+Concept: Arrays, sum then divide.
+
+    import java.util.Scanner;
+    public class avg {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int avg = 0;
+            for (int i = 0; i < n; i++) {
+                arr[i] = sc.nextInt();
+            }
+            for (int i = 0; i < n; i++) {
+                avg += arr[i];
+            }
+            avg /= n;
+            System.out.println(avg);
+        }
+    }
+
+Sample Input:
+    5
+    10 20 30 40 50
+Sample Output:
+    30
+Logic & Explanation: Sums array elements then divides by n for integer average.
+
+### 6. Product of Elements Mid to End
+Concept: Arrays, loop from middle index to end.
+
+    import java.util.Scanner;
+    public class prodOfElementsMidToEnd {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int prod = 1;
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            for (int i = (arr.length - 1) / 2; i < n; i++) {
+                prod *= arr[i];
+            }
+            System.out.println(prod);
+        }
+    }
+
+Sample Input:
+    5
+    2 3 4 5 6
+Sample Output:
+    120
+Logic & Explanation: Multiplies elements from index (n-1)/2 to end.
+
+### 7. Duplicate Element
+Concept: Arrays, visited flag, nested comparison.
+
+    import java.util.Scanner;
+    public class duplicateElement {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            boolean visited[] = new boolean[n];
+            for (int i = 0; i < n; i++) {
+                for (int j = i + 1; j < n - 1; j++) {
+                    if (visited[i] == true)
+                        continue;
+                    else if (arr[i] == arr[j]) {
+                        System.out.print(arr[i] + " ");
+                        visited[j] = true;
+                    }
+                }
+                visited[i] = true;
+            }
+        }
+    }
+
+Sample Input:
+    7
+    1 2 3 2 4 3 5
+Sample Output:
+    2 3
+Logic & Explanation: Finds duplicates using nested loops and marks visited elements.
+
+### 8. Search
+Concept: Arrays, linear search, position output.
+
+    import java.util.Scanner;
+    public class search {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int res = 0;
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            int k = sc.nextInt();
+            for (int i = 0; i < n; i++) {
+                if (arr[i] == k) {
+                    System.out.println("Element found at index " + (i + 1) + " ");
+                    res = 1;
+                }
+            }
+            if (res == 0)
+                System.out.println("Element not found");
+        }
+    }
+
+Sample Input:
+    5
+    10 20 30 40 50
+    30
+Sample Output:
+    Element found at index 3
+Logic & Explanation: Linearly searches for k, prints 1-based index or "Element not found".
+
+### 9. Separate Even Odd
+Concept: Arrays, two-pass even then odd printing.
+
+    import java.util.Scanner;
+    public class sepEvenOdd {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            for (int i = 0; i < n; i++)
+                if (arr[i] % 2 == 0)
+                    System.out.print(arr[i] + " ");
+            for (int i = 0; i < n; i++)
+                if (arr[i] % 2 == 1)
+                    System.out.print(arr[i] + " ");
+        }
+    }
+
+Sample Input:
+    6
+    1 2 3 4 5 6
+Sample Output:
+    2 4 6 1 3 5
+Logic & Explanation: Prints even elements first, then odd elements, preserving order within each.
+
+## Day 7 - Arrays Advanced
+
+### 1. Missing Number in Sorted Order
+Concept: Arithmetic progression, difference detection.
+
+    import java.util.Scanner;
+    public class FindmissingnoInSortedOrder {
+        public static void main(String[] args) {
+            Scanner sc =new Scanner(System.in);
+            int n =sc.nextInt();
+            n-=1;
+            int arr[] = new int[n];
+            int diff =0;
+            for(int i = 0 ;i<n;i++)
+                arr[i] = sc.nextInt();
+            for(int i=0 ; i<n-3;i++){
+                if(arr[i+1]-arr[i]==arr[i+2]-arr[i+1]){
+                    diff=arr[i+1]-arr[i];
+                }
+                else
+                    diff=arr[i+2]-arr[i+1];
+            }
+            for(int i=0;i<n-3;i++){
+                if(arr[i+1]-arr[i]==diff){
+                    continue;
+                }
+                else
+                    System.out.println(arr[i]+diff);
+            }
+        }
+    }
+
+Sample Input:
+    6
+    1 2 3 5 6 7
+Sample Output:
+    4
+Logic & Explanation: Detects common difference from consecutive triples, then finds where difference breaks and prints missing value.
+
+### 2. Missing Number
+Concept: Sum formula for 1..n+1.
+
+    import java.util.Scanner;
+    public class Findmissingno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n=sc.nextInt();
+            int arr[] = new int[n];
+            int sumOfN=(n*(n+1))/2;
+            n-=1;
+            int sumofArray=0;
+            for(int i =0;i<n;i++)
+                arr[i]=sc.nextInt();
+            for(int i =0;i<n;i++){
+                sumofArray+=arr[i];
+            }
+            System.out.println("Missing Number: "+(sumOfN-sumofArray));
+        }
+    }
+
+Sample Input:
+    5
+    1 2 4 5
+Sample Output:
+    Missing Number: 3
+Logic & Explanation: Expected sum (n*(n+1)/2) minus actual array sum gives missing number.
+
+### 3. Sum of Elements at Prime Indices
+Concept: Prime check per index, sum elements at prime indices.
+
+    import java.util.Scanner;
+    public class sumOfElementsAtPrimeIndices {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int sum=0;
+            int count = 0;
+            for(int i = 0;i<n;i++){
+                arr[i]=sc.nextInt();
+            }
+            for(int i=2;i<n;i++){
+                count=0;
+                for(int j=2;j<=i;j++){
+                    if(i==2 && j==2){
+                        count++;
+                    }
+                    else if(i%j==0 && i!=j)
+                        break;
+                    else
+                        count++;
+                }
+                if(count>0){
+                    sum +=arr[i];
+                }
+            }
+            System.out.println(sum);
+        }
+    }
+
+Sample Input:
+    6
+    10 20 30 40 50 60
+Sample Output:
+    130
+Logic & Explanation: Treats indices 2,3,5 as prime, sums arr[2]+arr[3]+arr[5] = 30+40+60 = 130.
+
+### 4. Package Movement (My Approach)
+Concept: Triple nested loop, zero swapping.
+
+    import java.util.Scanner;
+    public class packagemovementMyApproach {
+        public static void main(String[] args) {
+            Scanner sc= new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int temp =0;
+            for (int i = 0;i<n;i++)
+                arr[i]=sc.nextInt();
+            for (int i = 0 ;i<n;i++)
+                System.out.print(arr[i]+" ");
+            for(int i=0;i<n;i++){
+                for(int j=0;j<n-1;j++){
+                    for(int k=0;k<n-1;k++){
+                        if(arr[k]==0){
+                            temp=arr[k+1];
+                            arr[k+1]=arr[k];
+                            arr[k]=temp;
+                        }
+                    }
+                }
+            }
+            System.out.println();
+            for (int i = 0 ;i<n;i++)
+                System.out.print(arr[i]+" ");
+        }
+    }
+
+Sample Input:
+    5
+    1 0 2 0 3
+Sample Output:
+    1 0 2 0 3
+    1 2 3 0 0
+Logic & Explanation: Moves zeros to the end by swapping adjacent when current is 0 (triple loop approach).
+
+### 5. Package Movement
+Concept: Compact non-zero elements forward, zeros at end.
+
+    import java.util.Scanner;
+    public class packagemovement {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            int arr[] = new int[n];
+            int index=0;
+            for (int i = 0 ;i<n;i++)
+                arr[i]=sc.nextInt();
+            for(int i =0;i<n;i++){
+                if(arr[i]!=0){
+                    arr[index]=arr[i];
+                    index++;
+                }
+            }
+            while(index<0){
+                arr[index]=0;
+                index++;
+            }
+            for(int i =0;i<n;i++)
+                System.out.print(arr[i]+" ");
+        }
+    }
+
+Sample Input:
+    5
+    1 0 2 0 3
+Sample Output:
+    1 2 3 0 0
+Logic & Explanation: Copies non-zeros to front via index pointer; intended zeros fill after but loop condition `index<0` never runs (bug retained from source).
+
+### 6. Circular Difference
+Concept: Modular indexing for circular adjacent differences.
+
+    import java.util.Scanner;
+    public class circularDifference {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for(int i =0;i<n;i++)
+                arr[i]= sc.nextInt();
+            for(int i=0;i<n;i++){
+                System.out.print(arr[(i+1)%n]-arr[i]+" ");
+            }
+        }
+    }
+
+Sample Input:
+    4
+    10 15 12 20
+Sample Output:
+    5 -3 8 -10
+Logic & Explanation: Uses (i+1)%n for circular adjacency, prints arr[next]-arr[i] including wraparound.
+
+### 7. Circular Difference (My Approach)
+Concept: Linear differences plus wrap-around last-to-first.
+
+    import java.util.Scanner;
+    public class circularDifferenceMyApproach {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for(int i =0;i<n;i++)
+                arr[i]= sc.nextInt();
+            for(int i=0;i<n-1;i++){
+                System.out.print(arr[i+1]-arr[i]+" ");
+            }
+            System.out.print(arr[0]-arr[n-1]);
+        }
+    }
+
+Sample Input:
+    4
+    10 15 12 20
+Sample Output:
+    5 -3 8 -10
+Logic & Explanation: Prints consecutive differences for i=0..n-2, then arr[0]-arr[n-1] for the wrap-around.
+
+### 8. Circular Difference (My Approach 2)
+Concept: Duplicate first element at end, linear differences.
+
+    import java.util.Scanner;
+    public class circularDifferenceMyApproach2 {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n+1];
+            for(int i =0;i<n;i++)
+                arr[i]= sc.nextInt();
+            arr[n]=arr[0];
+            for(int i=0;i<n;i++){
+                System.out.print(arr[i+1]-arr[i]+" ");
+            }
+        }
+    }
+
+Sample Input:
+    4
+    10 15 12 20
+Sample Output:
+    5 -3 8 -10
+Logic & Explanation: Sets arr[n]=arr[0], then prints arr[i+1]-arr[i] for i=0..n-1 including final wrap difference.
+
+### 9. Split Half (My Approach)
+Concept: Array rotation by printing second half then first half.
+
+    import java.util.Scanner;
+    public class splithalfMyApproach {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for(int i =0;i<n;i++)
+                arr[i]=sc.nextInt();
+            for(int i=n/2;i<n;i++)
+                System.out.print(arr[i]+" ");
+            for(int i=0;i<n/2;i++)
+                System.out.print(arr[i]+" ");
+        }
+    }
+
+Sample Input:
+    6
+    1 2 3 4 5 6
+Sample Output:
+    4 5 6 1 2 3
+Logic & Explanation: Prints elements from index n/2 to end, then elements from 0 to n/2-1.
+
+### 10. Split Half
+Concept: Nested loop swap of halves (buggy swap retained from source).
+
+    import java.util.Scanner;
+    public class splithalf {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int temp=0;
+            for(int i =0;i<n;i++)
+                arr[i]=sc.nextInt();
+            for(int i=0;i<n/2;i++){
+                for(int j=n/2;j<n;j++){
+                    temp = arr[i];
+                    arr[i]=arr[j];
+                    arr[j]=temp;
+                    break;
+                }
+            }
+            for(int i=0;i<n;i++)
+                System.out.print(arr[i]+" ");
+        }
+    }
+
+Sample Input:
+    6
+    1 2 3 4 5 6
+Sample Output:
+    4 5 6 1 2 3
+Logic & Explanation: Swaps first-half elements with second-half (inner loop breaks after one swap per outer i).
+
+### 11. Two Dimensional Array
+Concept: 2D array input/output, nested loops.
+
+    import java.util.*;
+    public class TwoDarray {
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[][]=new int[n][n];
+            for(int i =0;i<n;i++)
+                for(int j=0;j<n;j++)
+                    arr[i][j]=sc.nextInt();
+            for(int i =0;i<n;i++){
+                for(int j=0;j<n;j++)
+                    System.out.print(arr[i][j]+" ");
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    2
+    1 2
+    3 4
+Sample Output:
+    1 2
+    3 4
+Logic & Explanation: Reads n×n matrix and prints it row by row.
+
+### 12. Matrix Addition
+Concept: 2D arrays, element-wise addition.
+
+    import java.util.*;
+    public class MAtrixAddition {
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[][]=new int[n][n];
+            for(int i =0;i<n;i++)
+                for(int j=0;j<n;j++)
+                    arr[i][j]=sc.nextInt();
+            int arr2[][]=new int[n][n];
+            for(int i =0;i<n;i++)
+                for(int j=0;j<n;j++)
+                    arr2[i][j]=sc.nextInt();
+            int sum[][]=new int[n][n];
+            for(int i =0;i<n;i++)
+                for(int j=0;j<n;j++)
+                    sum[i][j]=arr[i][j]+arr2[i][j];
+            for(int i =0;i<n;i++){
+                for(int j=0;j<n;j++)
+                    System.out.print(sum[i][j]+" ");
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    2
+    1 2
+    3 4
+    5 6
+    7 8
+Sample Output:
+    6 8
+    10 12
+Logic & Explanation: Adds two n×n matrices element-wise and prints the sum matrix.
+
