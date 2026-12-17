@@ -23,7 +23,6 @@ public class MAtrixAddition {
                 System.out.print(sum[i][j]+" ");
             System.out.println();
         }
-
         }
     }
 

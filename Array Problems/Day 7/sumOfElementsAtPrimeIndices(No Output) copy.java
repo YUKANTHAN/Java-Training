@@ -11,20 +11,24 @@ public class sumOfElementsAtPrimeIndices {
             arr[i]=sc.nextInt();
         }
         for(int i=2;i<n;i++){
+            boolean flag = true;
             count=0;
-            for(int j=2;j<=i;j++){
-                if(i==2 && j==2){
-                    count++;
-                    //sum+=arr[i];
-                }
+            for(int j=2;(j*j)-1<=i;j++){
+                // if(i==2 && j==2){
+                //     count++;
+                //     //sum+=arr[i];
+                // }
                 
-                else if(i%j==0  && i!=j)
+                // else 
+                if(i%j==0){
+                    flag = false;
                     break;
+                }
                 else
                     count++;
                     //sum+=arr[i];
             }
-            if(count>0){
+            if(flag=true){
                 sum +=arr[i];
             }
         }
