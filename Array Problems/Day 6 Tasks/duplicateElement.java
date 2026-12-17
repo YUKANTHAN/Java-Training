@@ -18,7 +18,6 @@ public class duplicateElement {
                     System.out.print(arr[i] + " ");
                     visited[j] = true;
                 }
-
             }
             visited[i] = true;
         }
