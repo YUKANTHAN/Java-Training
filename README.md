@@ -3608,3 +3608,41 @@ Sample Output:
     10 12
 Logic & Explanation: Adds two n×n matrices element-wise and prints the sum matrix.
 
+### 13. Sum of Elements in Secondary Diagonal
+Concept: 2D array, secondary diagonal condition (i+j == n-1).
+
+    import java.util.Scanner;
+    public class SumOfElementsInSecDiagonal {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[][] = new int[n][n];
+            int sum=0;
+            for(int i=0 ; i<n;i++)
+                for(int j=0;j<n;j++)
+                    arr[i][j]=sc.nextInt();
+            for(int i=0 ; i<n;i++){
+                for(int j=0;j<n;j++)
+                    System.out.print(arr[i][j]);
+                System.out.println();
+            }
+            for(int i=n-1 ; i>=0;i--)
+                for(int j=0;j<n;j++)
+                    if((i+j)==n-1)
+                        sum+=arr[j][i];
+            System.out.println("Sum of Diagonal Elements: "+sum);
+        }
+    }
+
+Sample Input:
+    3
+    1 2 3
+    4 5 6
+    7 8 9
+Sample Output:
+    123
+    456
+    789
+    Sum of Diagonal Elements: 17
+Logic & Explanation: Prints matrix, then sums elements where i+j == n-1 (secondary diagonal indices).
+
