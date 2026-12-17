@@ -7,15 +7,23 @@ public class alternatesign {
         int arr[] = new int[n];
         for (int i = 0; i < n; i++)
             arr[i] = sc.nextInt();
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < n; i++) { 
             if (i % 2 == 0)
-                System.out.print(Math.abs(arr[i]) + " ");
-            else {
-                if (arr[i] < 0)
-                    System.out.print(arr[i] + " ");
-                else
-                    System.out.print(-arr[i] + " ");
+                for(int j=0;j<n;j++){
+                    if(arr[j]>0){
+                    System.out.print(arr[j]+" ");
+                    break;
+                    }
+            
+                }
+            else
+                for(int j=0;j<n;j++){
+                    if(arr[j]<0){
+                        System.out.print(arr[j]+" ");
+                        break;
+                    }
+                }
             }
         }
     }
-}
+
