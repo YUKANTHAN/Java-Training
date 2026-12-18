@@ -1,0 +1,894 @@
+﻿"File","Status","InputNeeded","Output"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\absolutesum.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at absolutesum.main(absolutesum.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\arrayequal.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at arrayequal.main(arrayequal.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\avg.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at avg.main(avg.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\CommonElement.java","FAIL","4","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at CommonElement.main(CommonElement.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\countPosNegZero.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at countPosNegZero.main(countPosNegZero.java:7)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\duplicateElement.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at duplicateElement.main(duplicateElement.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\prodOfElementsMidToEnd.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at prodOfElementsMidToEnd.main(prodOfElementsMidToEnd.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\search.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at search.main(search.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6 Tasks\sepEvenOdd.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sepEvenOdd.main(sepEvenOdd.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\chkAscendingOrder.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at chkAscendingOrder.main(chkAscendingOrder.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\diffBetweenConsecutiveTemperature.java","FAIL","2","Enter Array Size: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at diffBetweenConsecutiveTemperature.main(diffBetweenConsecutiveTemperature.java:7)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\DiffBetweenMinAndMax.java","FAIL","2","Enter size of array: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at DiffBetweenMinAndMax.main(DiffBetweenMinAndMax.java:7)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\frequencyOfElements.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at frequencyOfElements.main(frequencyOfElements.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\minAndMax.java","FAIL","2","Enter size of array: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at minAndMax.main(minAndMax.java:7)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\searchK.java","FAIL","2","Enter size: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at searchK.main(searchK.java:7)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\secondmax.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at secondmax.main(secondmax.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\secondmaxMyApproach.java","FAIL","2","Enter Array Size: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at secondmaxMyApproach.main(secondmaxMyApproach.java:7)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 6\sumOfEvenAndOdd.java","FAIL","2","Enter Array Size: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfEvenAndOdd.main(sumOfEvenAndOdd.java:7)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\alternatesign.java","FAIL","4","E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\alternatesign.java:24: error: ';' expected
+            int k=0
+                   ^
+1 error
+error: compilation failed"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\arraymirror.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at arraymirror.main(arraymirror.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\boundaryElementExtraction.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at boundaryElementExtraction.main(boundaryElementExtraction.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\BoundaryElementExtractionTwoD.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at BoundaryElementExtractionTwoD.main(BoundaryElementExtractionTwoD.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\identityMatrix.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at IdentityMatrix.main(identityMatrix.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\MaxProd.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at MaxProd.main(MaxProd.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\rotateLeftByK.java","FAIL","3","E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\rotateLeftByK.java:6: error: cannot find symbol
+        int arr[] = new arr[n];
+                        ^
+  symbol:   class arr
+  location: class rotateLeftByK
+1 error
+error: compilation failed"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\RowWithMaxSum.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at RowWithMaxSum.main(RowWithMaxSum.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\searchTwoD.java","FAIL","4","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at searchTwoD.main(searchTwoD.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\sumOfEachRow.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfEachRow.main(sumOfEachRow.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7 Tasks\ZeroMatrixTransformation.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at ZeroMatrixTransformation.main(ZeroMatrixTransformation.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\circularDifference.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at circularDifference.main(circularDifference.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\circularDifferenceMyApproach.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at circularDifferenceMyApproach.main(circularDifferenceMyApproach.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\circularDifferenceMyApproach2.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at circularDifferenceMyApproach2.main(circularDifferenceMyApproach2.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\Findmissingno.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at Findmissingno.main(Findmissingno.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\FindmissingnoInSortedOrder.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at FindmissingnoInSortedOrder.main(FindmissingnoInSortedOrder.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\largest2darray.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at largest2darray.main(largest2darray.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\MAtrixAddition.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at MAtrixAddition.main(MAtrixAddition.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\packagemovement.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at packagemovement.main(packagemovement.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\packagemovementMyApproach.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at packagemovementMyApproach.main(packagemovementMyApproach.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\splithalf.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at splithalf.main(splithalf.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\splithalfMyApproach.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at splithalfMyApproach.main(splithalfMyApproach.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\sumOfDiagonalElements.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfDiagonalElements.main(sumOfDiagonalElements.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\sumOfElementsAtPrimeIndices(No Output) copy.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfElementsAtPrimeIndices.main(sumOfElementsAtPrimeIndices(No Output) copy.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\sumOfElementsAtPrimeIndices.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfElementsAtPrimeIndices.main(sumOfElementsAtPrimeIndices.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\SumOfElementsInSecDiagonal.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at SumOfElementsInSecDiagonal.main(SumOfElementsInSecDiagonal.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\Transpose.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at Transpose.main(Transpose.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 7\TwoDarray.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at TwoDarray.main(TwoDarray.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 8\interchnPriAndSecDiaElements.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at interchnPriAndSecDiaElements.main(interchnPriAndSecDiaElements.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 8\interFirstAndLastRows.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at interFirstAndLastRows.main(interFirstAndLastRows.java:6)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 8\rotateninetydegree.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at rotateninetydegree.main(rotateninetydegree.java:5)"
+"E:\Yukanthan\Java-Training\Array Problems\Day 8\rotateninetydegreeMyApproach.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at rotateninetydegree.main(rotateninetydegreeMyApproach.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\BankingTransaction.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at BankingTransaction.main(BankingTransaction.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\ByteOverflow.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at ByteOverflow.main(ByteOverflow.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\CurrencyConversion.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextDouble(Scanner.java:2603)
+	at CurrencyConversion.main(CurrencyConversion.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\DataStorageConversion.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at DataStorageConversion.main(DataStorageConversion.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\EmployeeBonus.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at EmployeeBonus.main(EmployeeBonus.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\EvenOrOdd.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at EvenOrOdd.main(EvenOrOdd.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\ExpressionEvaluation.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at ExpressionEvaluation.main(ExpressionEvaluation.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\RectangleAreaAndPerimeter.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextDouble(Scanner.java:2603)
+	at RectangleAreaAndPerimeter.main(RectangleAreaAndPerimeter.java:6)"
+"E:\Yukanthan\Java-Training\Day 2 Tasks\SwapNumbers.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at SwapNumbers.main(SwapNumbers.java:6)"
+"E:\Yukanthan\Java-Training\Day 2\Add.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at Add.main(Add.java:6)"
+"E:\Yukanthan\Java-Training\Day 2\AddCharToInt.java","OK","2","Enter char:Enter int:65289"
+"E:\Yukanthan\Java-Training\Day 2\DataTypes.java","FAIL","4","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextByte(Scanner.java:2041)
+	at java.base/java.util.Scanner.nextByte(Scanner.java:1995)
+	at DataTypes.main(DataTypes.java:6)"
+"E:\Yukanthan\Java-Training\Day 2\FahrenToCels.java","FAIL","1","Enter Fahrenheit:Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextFloat(Scanner.java:2535)
+	at FahrenToCels.main(FahrenToCels.java:7)"
+"E:\Yukanthan\Java-Training\Day 2\intToChar.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at intToChar.main(intToChar.java:6)"
+"E:\Yukanthan\Java-Training\Day 2\pbm1.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at pbm1.main(pbm1.java:5)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\baggagevalidation.java","FAIL","0","E:\Yukanthan\Java-Training\Day 3 tasks\baggagevalidation.java:6: error: '(' or '[' expected
+    }
+    ^
+1 error
+error: compilation failed"
+"E:\Yukanthan\Java-Training\Day 3 tasks\electricityBill.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at electricityBill.main(electricityBill.java:6)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\evcharge.java","FAIL","1","Enter battery percentage: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at evcharge.main(evcharge.java:7)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\leapyr.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at leapyr.main(leapyr.java:6)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\loaneligibility.java","FAIL","3","Enter age: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at loaneligibility.main(loaneligibility.java:7)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\palindromenumber.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at palindromenumber.main(palindromenumber.java:6)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\reversenumber.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at reversenumber.main(reversenumber.java:6)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\strictlyincreasingdigits.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at strictlyincreasingdigits.main(strictlyincreasingdigits.java:7)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\studentmarks.java","FAIL","3","Enter three marks: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at studentmarks.main(studentmarks.java:7)"
+"E:\Yukanthan\Java-Training\Day 3 tasks\triangleclassification.java","FAIL","3","Enter three sides: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at triangleclassification.main(triangleclassification.java:7)"
+"E:\Yukanthan\Java-Training\Day 3\absoluteval.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at absoluteval.main(absoluteval.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\absoluteval2.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at absoluteval2.main(absoluteval2.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\absoluteval3.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at absoluteval3.main(absoluteval3.java:7)"
+"E:\Yukanthan\Java-Training\Day 3\check2digits.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at check2digits.main(check2digits.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\check2ndDigit7.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at check2ndDigit7.main(check2ndDigit7.java:5)"
+"E:\Yukanthan\Java-Training\Day 3\chkDivby5and3.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at chkDivby5and3.main(chkDivby5and3.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\elLast2digits.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at elLast2digits.main(elLast2digits.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\endWithSeven.java","FAIL","1","Enter number:Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at endWithSeven.main(endWithSeven.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\endWithZero.java","FAIL","1","Enter number:Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at endWithZero.main(endWithZero.java:7)"
+"E:\Yukanthan\Java-Training\Day 3\largestnumber.java","FAIL","3","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at largestnumber.main(largestnumber.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\noOfDigits.java","FAIL","1","Enter no: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at noOfDigits.main(noOfDigits.java:7)"
+"E:\Yukanthan\Java-Training\Day 3\stugrade.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at stugrade.main(stugrade.java:6)"
+"E:\Yukanthan\Java-Training\Day 3\sumOfDigits.java","FAIL","1","Enter numberException in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfDigits.main(sumOfDigits.java:7)"
+"E:\Yukanthan\Java-Training\Day 4 Tasks\automorphicno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at automorphicno.main(automorphicno.java:6)"
+"E:\Yukanthan\Java-Training\Day 4 Tasks\binarytriangle.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at binarytriangle.main(binarytriangle.java:6)"
+"E:\Yukanthan\Java-Training\Day 4 Tasks\invertedno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at invertedno.main(invertedno.java:6)"
+"E:\Yukanthan\Java-Training\Day 4 Tasks\lcm.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at lcm.main(lcm.java:6)"
+"E:\Yukanthan\Java-Training\Day 4 Tasks\primeNoGenerator.java","FAIL","1","Enter N: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at primeNoGenerator.main(primeNoGenerator.java:7)"
+"E:\Yukanthan\Java-Training\Day 4\amicableno.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at amicableno.main(amicableno.java:6)"
+"E:\Yukanthan\Java-Training\Day 4\armstrongno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at armstrongno.main(armstrongno.java:6)"
+"E:\Yukanthan\Java-Training\Day 4\deficientno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at deficientno.main(deficientno.java:6)"
+"E:\Yukanthan\Java-Training\Day 4\factorfinder.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at factorfinder.main(factorfinder.java:6)"
+"E:\Yukanthan\Java-Training\Day 4\factorial.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at factorial.main(factorial.java:5)"
+"E:\Yukanthan\Java-Training\Day 4\halfsqr.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at halfsqr.main(halfsqr.java:5)"
+"E:\Yukanthan\Java-Training\Day 4\halfsqr2.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at halfsqr2.main(halfsqr2.java:5)"
+"E:\Yukanthan\Java-Training\Day 4\hlwsqr.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at hlwsqr.main(hlwsqr.java:6)"
+"E:\Yukanthan\Java-Training\Day 4\perfno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at perfno.main(perfno.java:6)"
+"E:\Yukanthan\Java-Training\Day 4\power.java","FAIL","2","Enter base: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at power.main(power.java:7)"
+"E:\Yukanthan\Java-Training\Day 4\primeno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at primeno.main(primeno.java:6)"
+"E:\Yukanthan\Java-Training\Day 4\sqrpattern.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sqrpattern.main(sqrpattern.java:5)"
+"E:\Yukanthan\Java-Training\Day 4\strongno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at strongno.main(strongno.java:6)"
+"E:\Yukanthan\Java-Training\Day 5 Tasks\ButterflyNumberPattern.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at butterflyNumberPattern.main(ButterflyNumberPattern.java:6)"
+"E:\Yukanthan\Java-Training\Day 5 Tasks\disarium.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at disarium.main(disarium.java:7)"
+"E:\Yukanthan\Java-Training\Day 5 Tasks\factsumtriangle.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at factsumtriangle.main(factsumtriangle.java:6)"
+"E:\Yukanthan\Java-Training\Day 5 Tasks\Happyno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at Happyno.main(Happyno.java:6)"
+"E:\Yukanthan\Java-Training\Day 5 Tasks\hourglass.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at hourglass.main(hourglass.java:6)"
+"E:\Yukanthan\Java-Training\Day 5 Tasks\Smithno.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at Smithno.main(Smithno.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\butterfly.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at butterfly.main(butterfly.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\butterflyMyApproach.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at butterflyMyApproach.main(butterflyMyApproach.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\diamond.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at diamond.main(diamond.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\diamondo.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at diamondo.main(diamondo.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\hlwdiamond.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at hlwdiamond.main(hlwdiamond.java:5)"
+"E:\Yukanthan\Java-Training\Day 5\hlwryttriangle.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at hlwryttriangle.main(hlwryttriangle.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\primefactor.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at primefactor.main(primefactor.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\rhombus.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at rhombus.main(rhombus.java:6)"
+"E:\Yukanthan\Java-Training\Day 5\x.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at x.main(x.java:6)"
+"E:\Yukanthan\Java-Training\diamondo.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at diamondo.main(diamondo.java:6)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\continuousAddition.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at continuousAddition.main(continuousAddition.java:10)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\countDivisibleBy7.java","FAIL","1","Enter N: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at countDivisibleBy7.main(countDivisibleBy7.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\digitOccurrence.java","FAIL","2","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at digitOccurrence.main(digitOccurrence.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\evenOddDigitCount.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at evenOddDigitCount.main(evenOddDigitCount.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\evenOddSumDifference.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at evenOddSumDifference.main(evenOddSumDifference.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\factorFinder.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at factorFinder.main(factorFinder.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\largestDigit.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at largestDigit.main(largestDigit.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\mulTable.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at mulTable.main(mulTable.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\productFirstLastDigit.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at productFirstLastDigit.main(productFirstLastDigit.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\removeLastDigit.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at removeLastDigit.main(removeLastDigit.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\reverseDifference.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at reverseDifference.main(reverseDifference.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\smallestDigit.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at smallestDigit.main(smallestDigit.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\sumFirstLastDigit.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumFirstLastDigit.main(sumFirstLastDigit.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\sumOfNumbers.java","FAIL","1","Enter N: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfNumbers.main(sumOfNumbers.java:7)"
+"E:\Yukanthan\Java-Training\loops and mathematical challenges\unicodeUppercase.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at unicodeUppercase.main(unicodeUppercase.java:7)"
+"E:\Yukanthan\Java-Training\loops\diffbetNoAndRev.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at diffbetNoAndRev.main(diffbetNoAndRev.java:6)"
+"E:\Yukanthan\Java-Training\loops\digitOccurrence.java","FAIL","2","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at DigitOccurrence.main(digitOccurrence.java:7)"
+"E:\Yukanthan\Java-Training\loops\evenoddDigitcounter.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at evenoddDigitcounter.main(evenoddDigitcounter.java:7)"
+"E:\Yukanthan\Java-Training\loops\evenoddSumDiff.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at evenoddSumDiff.main(evenoddSumDiff.java:6)"
+"E:\Yukanthan\Java-Training\loops\factorfinder.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at factorfinder.main(factorfinder.java:6)"
+"E:\Yukanthan\Java-Training\loops\largestDigit.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at largestDigit.main(largestDigit.java:7)"
+"E:\Yukanthan\Java-Training\loops\mulTable.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at mulTable.main(mulTable.java:7)"
+"E:\Yukanthan\Java-Training\loops\smallestDigit.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at smallestDigit.main(smallestDigit.java:7)"
+"E:\Yukanthan\Java-Training\loops\sumOfDigits.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at sumOfDigits.main(sumOfDigits.java:6)"
+"E:\Yukanthan\Java-Training\loops\SumOffirstAndLastDigits.java","FAIL","1","Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at SumOffirstAndLastDigits.main(SumOffirstAndLastDigits.java:6)"
+"E:\Yukanthan\Java-Training\loops\unicode.java","FAIL","1","Enter a number: Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at unicode.main(unicode.java:7)"
+"E:\Yukanthan\Java-Training\String\Day 8\anagram.java","OK","2","Not Anagrams"
+"E:\Yukanthan\Java-Training\Day 2\CelsToFahren.java","FAIL","1","Enter Celsius
+Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2297)
+	at java.base/java.util.Scanner.nextInt(Scanner.java:2251)
+	at CelsToFahren.main(CelsToFahren.java:7)"
+"E:\Yukanthan\Java-Training\Day 2\floatDoubleToInt.java","FAIL","2","Enter float:
+Exception in thread ""main"" java.util.InputMismatchException
+	at java.base/java.util.Scanner.throwFor(Scanner.java:977)
+	at java.base/java.util.Scanner.next(Scanner.java:1632)
+	at java.base/java.util.Scanner.nextFloat(Scanner.java:2535)
+	at floatDoubleToInt.main(floatDoubleToInt.java:6)"
