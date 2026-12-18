@@ -18,7 +18,6 @@ public class sumOfDiagonalElements {
             for(int j=0;j<n;j++)
                 if(i==j)
                     sum+=arr[i][j];
-        System.out.println("Sum of Diagonal Elements: "+sum);
-        
+        System.out.println("Sum of Diagonal Elements: "+sum);       
     }
 }

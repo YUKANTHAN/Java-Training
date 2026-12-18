@@ -3646,3 +3646,47 @@ Sample Output:
     Sum of Diagonal Elements: 17
 Logic & Explanation: Prints matrix, then sums elements where i+j == n-1 (secondary diagonal indices).
 
+## Day 8 - String
+
+### 1. String to Char Array
+Concept: String, toCharArray.
+
+    public class StrToCharArray {
+        public static void main(String[] args) {
+            String str="Yukanthan";
+            char a[] = str.toCharArray();
+            for(int i = 0 ;i<a.length;i++)
+                System.out.print(a[i]+" ");
+            String s2 = new String(a);
+            System.out.println(s2);
+        }
+    }
+
+Sample Output:
+    Y u k a n t h a n
+    Yukanthan
+Logic & Explanation: Converts string to char array using toCharArray(), prints each char, then reconstructs string.
+
+### 2. Character Count
+Concept: String, toCharArray, char iteration.
+
+    import java.util.Scanner;
+    public class CharCount {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int count=0;
+            char a[] = str.toCharArray();
+            for(int i:a){
+                count++;
+            }
+            System.out.println(count);
+        }
+    }
+
+Sample Input:
+    Hello
+Sample Output:
+    5
+Logic & Explanation: Converts string to char array and counts characters using enhanced for loop.
+
