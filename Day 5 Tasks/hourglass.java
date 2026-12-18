@@ -24,4 +24,4 @@ public class hourglass {
             System.out.println();
         }
     }
-}
+} 
