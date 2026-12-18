@@ -3137,40 +3137,7 @@ Sample Output:
     120
 Logic & Explanation: Multiplies elements from index (n-1)/2 to end.
 
-### 7. Duplicate Element
-Concept: Arrays, visited flag, nested comparison.
-
-    import java.util.Scanner;
-    public class duplicateElement {
-        public static void main(String[] args) {
-            Scanner sc = new Scanner(System.in);
-            int n = sc.nextInt();
-            int arr[] = new int[n];
-            for (int i = 0; i < n; i++)
-                arr[i] = sc.nextInt();
-            boolean visited[] = new boolean[n];
-            for (int i = 0; i < n; i++) {
-                for (int j = i + 1; j < n - 1; j++) {
-                    if (visited[i] == true)
-                        continue;
-                    else if (arr[i] == arr[j]) {
-                        System.out.print(arr[i] + " ");
-                        visited[j] = true;
-                    }
-                }
-                visited[i] = true;
-            }
-        }
-    }
-
-Sample Input:
-    7
-    1 2 3 2 4 3 5
-Sample Output:
-    2 3
-Logic & Explanation: Finds duplicates using nested loops and marks visited elements.
-
-### 8. Search
+### 7. Search
 Concept: Arrays, linear search, position output.
 
     import java.util.Scanner;
@@ -3202,7 +3169,7 @@ Sample Output:
     Element found at index 3
 Logic & Explanation: Linearly searches for k, prints 1-based index or "Element not found".
 
-### 9. Separate Even Odd
+### 8. Separate Even Odd
 Concept: Arrays, two-pass even then odd printing.
 
     import java.util.Scanner;
@@ -3228,6 +3195,39 @@ Sample Input:
 Sample Output:
     2 4 6 1 3 5
 Logic & Explanation: Prints even elements first, then odd elements, preserving order within each.
+
+### 9. Duplicate Element
+Concept: Arrays, visited flag, nested comparison.
+
+    import java.util.Scanner;
+    public class duplicateElement {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            boolean visited[] = new boolean[n];
+            for (int i = 0; i < n; i++) {
+                for (int j = i + 1; j < n - 1; j++) {
+                    if (visited[i] == true)
+                        continue;
+                    else if (arr[i] == arr[j]) {
+                        System.out.print(arr[i] + " ");
+                        visited[j] = true;
+                    }
+                }
+                visited[i] = true;
+            }
+        }
+    }
+
+Sample Input:
+    7
+    1 2 3 2 4 3 5
+Sample Output:
+    2 3
+Logic & Explanation: Finds duplicates using nested loops and marks visited elements.
 
 ## Day 7 - Arrays Advanced
 
