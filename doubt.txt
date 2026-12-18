@@ -1,0 +1,8 @@
+anagrams
+
+alternate sign
+zero matrix
+leftrotate
+
+Smith no
+lcm
