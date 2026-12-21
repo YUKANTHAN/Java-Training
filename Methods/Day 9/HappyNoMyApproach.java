@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class HappyNo {
+public class HappyNoMyApproach {
     void happy(int a){
         int og = a;
             int hap =1;

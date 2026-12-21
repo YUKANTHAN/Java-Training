@@ -1,30 +1,28 @@
 import java.util.Scanner;
 
 public class SubSequence {
-
-
-    static boolean SubSequence(String a , String b){
-        boolean flag = false;
-        for(int i=0;i<b.length();i++){
-            for(int j=0;j<a.length();j++){
-                if(b.charAt(i) != a.charAt(j)){
-                    break;
-                }
-                else
-                    flag = true;
+    static boolean SubSequence(String a, String b){
+        int i=0;
+        int j=0;
+        while(i<a.length() && j<b.length()){
+            if(a.charAt(i) == b.charAt(j)){
+                i++;
             }
+            j++;
         }
-        return flag;
+        if(i==a.length())
+            return true;
+        else 
+            return false;
     }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        String  a= sc.nextLine();
+        String a= sc.nextLine();
         String b = sc.nextLine();
         boolean flag = SubSequence(a,b);
-        
         if(flag == true)
-            System.out.println("SubSequence");
+            System.out.println("Subsequence");
         else
-            System.out.println("Not SubSequence");
+            System.out.println("Not Subsequence");
     }
 }

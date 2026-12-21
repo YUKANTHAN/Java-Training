@@ -3690,3 +3690,187 @@ Sample Output:
     5
 Logic & Explanation: Converts string to char array and counts characters using enhanced for loop.
 
+### 3. Count Letters and Digits
+Concept: String, toCharArray, char range checks.
+
+    import java.util.*;
+    public class countLettersDigits {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int count=0;
+            char a[] = str.toCharArray();
+            int charcount = 0;
+            int intcount=0;
+            for(int i:a){
+                if(i>='A'&&  i<='Z' ||  i>='a' &&  i<= 'z'){
+                    charcount++;
+                }
+                else if(i >='0' && i<='9')
+                    intcount++;
+            }
+            System.out.println(charcount);
+            System.out.println(intcount);
+        }
+    }
+
+Sample Input:
+    Abc123
+Sample Output:
+    3
+    3
+Logic & Explanation: Counts alphabetic characters and digit characters separately using char range comparisons.
+
+### 4. Count Vowels Consonants Digits
+Concept: String, toCharArray, vowel/consonant/digit checks.
+
+    import java.util.Scanner;
+    public class countVowelsConsonantsDigits {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int count=0;
+            char a[] = str.toCharArray();
+            int vc = 0 ;
+            int cc=0;
+            int dc = 0;
+            for(int i:a){
+                if(i=='a'||i=='e'||i=='i'||i=='o'||i=='u')
+                    vc++;
+                else if(i>='a' && i<='z' || i>='A' && i>='Z')
+                    cc++;
+                else if(i>='0' && i<='9')
+                    dc++;
+            }
+            System.out.println(vc);
+            System.out.println(cc);
+            System.out.println(dc);
+        }
+    }
+
+Sample Input:
+    hello123
+Sample Output:
+    2
+    3
+    3
+Logic & Explanation: Counts vowels (a,e,i,o,u lowercase), consonants (other letters), and digits separately.
+
+### 5. String Reverse
+Concept: String, toCharArray, reverse iteration, charAt.
+
+    import java.util.Scanner;
+    public class srtingrev {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            char str1[] = str.toCharArray();
+            String  strrev = "";
+            for(int i=str1.length-1;i>=0;i--){
+                char ch = str.charAt(i);
+                strrev = strrev + ch;
+            }
+            System.out.println(strrev);
+        }
+    }
+
+Sample Input:
+    Java
+Sample Output:
+    avaJ
+Logic & Explanation: Iterates from last char to first using charAt, builds reversed string.
+
+### 6. Palindrome (My Approach)
+Concept: String reversal via charAt loop, equals comparison.
+
+    import java.util.Scanner;
+    public class palindromeMyApproach {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String strrev = "";
+            char a[] = str.toCharArray();
+            for(int i =a.length-1;i>=0;i--){
+                char ch = str.charAt(i);
+                strrev+=ch;
+            }
+            if (str.equals(strrev))
+                System.out.println("Palindome");
+            else
+                System.out.println("Not Palindrome");
+        }
+    }
+
+Sample Input:
+    madam
+Sample Output:
+    Palindome
+Logic & Explanation: Reverses string via charAt loop, compares original with reversed using equals().
+
+### 7. Palindrome
+Concept: Two-pointer charAt comparison from both ends.
+
+    import java.util.Scanner;
+    public class palindrome {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int i=0;
+            int j= str.length()-1;
+            boolean flag = true;
+            while(i<j){
+                if(str.charAt(i)!=str.charAt(j)){
+                    flag = false;
+                    break;
+                }
+                i++;
+                j--;
+            }
+            if(flag == true)
+                System.out.println("Palindrome");
+            else
+                System.out.println("Not Palindrome");
+        }
+    }
+
+Sample Input:
+    racecar
+Sample Output:
+    Palindrome
+Logic & Explanation: Compares chars from both ends moving inward; if any mismatch, not a palindrome.
+
+### 8. Anagram
+Concept: String arrays, nested char match, length check.
+
+    import java.util.Scanner;
+    public class anagram {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            char[] strarr = str.toCharArray();
+            String str2 = sc.nextLine();
+            char[] str2arr = str2.toCharArray();
+            boolean flag = false;
+            for (int i = 0; i < str.length(); i++) {
+                for (int j = 0; j < str2.length(); j++) {
+                    if (strarr[i] == str2arr[j])
+                        flag = true;
+                }
+                break;
+            }
+            if (str.length() != str2.length())
+                flag = false;
+            if (flag == true)
+                System.out.println("Anagram");
+            else
+                System.out.println("Not Anagrams");
+        }
+    }
+
+Sample Input:
+    listen
+    silent
+Sample Output:
+    Anagram
+Logic & Explanation: Converts both strings to char arrays, checks char matching and equal length to decide anagram.
+
