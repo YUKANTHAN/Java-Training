@@ -4,6 +4,7 @@ public class longCommonPrefix {
     public static void main(String[] args){
     Scanner sc = new Scanner(System.in);
     int n = sc.nextInt();
+    n+=1;
     StringBuilder res =new StringBuilder();
     String[] StrArr = new String[n];
     for(int i=0;i<n;i++){
@@ -15,13 +16,14 @@ public class longCommonPrefix {
                 if(StrArr[0].charAt(j)== StrArr[1].charAt(k)){
 
                     res.append(StrArr[0].charAt(j));
+
                 }
             }
         }
 
-        // for(int i =0;i<StrArr.length;i++)
-        //     System.out.println(StrArr[i]+" ");
-        System.out.println(res);
+    for(int i =0;i<StrArr.length;i++)
+        System.out.println(StrArr[i]+" ");
+    System.out.println(res);
     
 
 }
