@@ -23,7 +23,7 @@ public class ATMOperations {
     static void withdraw() {
         double amount = sc.nextDouble();
         if (amount > balance) {
-            System.out.println("Insufficient balance");
+                System.out.println("Insufficient balance");
         } else {
             balance -= amount;
             System.out.println("Withdrawn: " + amount);
@@ -31,9 +31,10 @@ public class ATMOperations {
     }
 
     public static void main(String[] args) {
+        System.out.println("Enter Balance: ");
         balance = sc.nextDouble();
         int n = sc.nextInt();
-        while (n-- > 0) {
+        while (n > 0) {
             int choice = sc.nextInt();
             switch (choice) {
                 case 1:
