@@ -16,4 +16,4 @@ public class upAndDowncasting {
         Dog b = (Dog) a;
         b.bark();
     }
-}
+}   
