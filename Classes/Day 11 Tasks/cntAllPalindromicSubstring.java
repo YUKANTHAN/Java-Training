@@ -1,8 +1,20 @@
 import java.util.*;
 public class cntAllPalindromicSubstring{
+    boolean isPalindrome(String str){
+        int st =0;
+        int
+    }
     public static void main(String[] args){
         String str = sc.nextLine();
-        
+        int count = 0;
+        for(int i=0;i<str.length()-1;i++){
+            for(int j=i;j<str.length();j++){
+                if(isPalindrome(str.substring(i,j+1)))
+                    count++;
+
+            }
+        }
+        System.out.println(count);
     }
 }
 
