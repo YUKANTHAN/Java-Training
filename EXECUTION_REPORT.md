@@ -17,18 +17,18 @@
 | Programs with edge-case failures | 12 |
 | Programs that don't compile | 2 |
 
-Interactive programs run with no input throw `NoSuchElementException`/`InputMismatchException` — this is expected, not a defect.
+Interactive programs run with no input throw `NoSuchElementException`/`InputMismatchException` â€” this is expected, not a defect.
 
 ---
 
 ## Does Not Compile (2)
 
 ### 1. `Array Problems\Day 7 Tasks\rotateLeftByK.java`
-**Error:** `int arr[] = new arr[n];` — `arr` is not a type (should be `int`). Also the rotation logic body is empty.
+**Error:** `int arr[] = new arr[n];` â€” `arr` is not a type (should be `int`). Also the rotation logic body is empty.
 **Fix:** `int arr[] = new int[n];` and implement rotation.
 
 ### 2. `Array Problems\Day 7 Tasks\alternatesign.java`
-**Error:** `int pos[] = new pos[n];` — `pos` is not a type. Also `int k=0` missing semicolon, and `pos`/`neg` are redeclared as both arrays and ints.
+**Error:** `int pos[] = new pos[n];` â€” `pos` is not a type. Also `int k=0` missing semicolon, and `pos`/`neg` are redeclared as both arrays and ints.
 **Fix:** Rewrite the file cleanly; the commented-out version below is the intended logic.
 
 ---
@@ -40,10 +40,10 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 | Input | Actual | Expected |
 |-------|--------|----------|
 | `5 1 0 2 0 3` | `1 2 3 0 3` | `1 2 3 0 0` |
-**Fix:** `while(index < 0)` → `while(index < n)`
+**Fix:** `while(index < 0)` â†’ `while(index < n)`
 
 ### 2. `Array Problems\Day 7\splithalf.java`
-**Bug:** Inner `for` loop `break`s after first swap → only partial swap.
+**Bug:** Inner `for` loop `break`s after first swap â†’ only partial swap.
 | Input | Actual | Expected |
 |-------|--------|----------|
 | `6 1 2 3 4 5 6` | `4 1 2 3 5 6` | `4 5 6 1 2 3` |
@@ -82,7 +82,7 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 **Fix:** `j < m`.
 
 ### 8. `Array Problems\Day 7 Tasks\sumOfEachRow.java`
-**Bug:** Same as above — `j < n` should be `j < m`.
+**Bug:** Same as above â€” `j < n` should be `j < m`.
 **Fix:** `j < m`.
 
 ### 9. `Array Problems\Day 7 Tasks\ZeroMatrixTransformation.java`
@@ -94,11 +94,11 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 **Fix:** Check all elements: diagonal must be 1, off-diagonal must be 0.
 
 ### 11. `Day 4 Tasks\automorphicno.java`
-**Bug:** Only checks last digit (`n % 10 == (n*n) % 10`). For `15`: 5==5 → "Automorphic" but 15 is not (225 doesn't end with 15).
+**Bug:** Only checks last digit (`n % 10 == (n*n) % 10`). For `15`: 5==5 â†’ "Automorphic" but 15 is not (225 doesn't end with 15).
 **Fix:** Check `(n*n) % (10^digits) == n` for all digits.
 
 ### 12. `Day 4 Tasks\binarytriangle.java`
-**Bug:** `for (int j = 1; j < i; j++)` should be `j <= i` — misses the last element in each row, and first row prints nothing.
+**Bug:** `for (int j = 1; j < i; j++)` should be `j <= i` â€” misses the last element in each row, and first row prints nothing.
 **Fix:** `j <= i`.
 
 ### 13. `Array Problems\Day 7 Tasks\MaxProd.java`
@@ -110,7 +110,7 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 **Fix:** Remove `n+=1`, fix boundary check.
 
 ### 15. `Methods\Day 10 Tasks\longestSubstring.java`
-**Bug:** The `Longsub` method has broken logic — the while loop and nested deletion loops produce incorrect results.
+**Bug:** The `Longsub` method has broken logic â€” the while loop and nested deletion loops produce incorrect results.
 **Fix:** Use sliding window with a `Set<Character>` or boolean array.
 
 ### 16. `Classes\Day 11 Tasks\cntAllPalindromicSubstring.java`
@@ -126,7 +126,7 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 **Fix:** `i < str1arr.length`.
 
 ### 19. `Day 4 Tasks\lcm.java` (Day 4 Tasks version - different from Array Problems)
-**Bug:** Same as above — prints multiple LCMs.
+**Bug:** Same as above â€” prints multiple LCMs.
 **Fix:** Same as above.
 
 ---
@@ -134,37 +134,37 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 ## Edge-Case Failures (correct for normal inputs, fail on edge cases) (12)
 
 ### 20. `Day 3\noOfDigits.java`
-**Edge case:** Input `0` → prints `No of digits: 0` (should be `1`).
+**Edge case:** Input `0` â†’ prints `No of digits: 0` (should be `1`).
 
 ### 21. `Day 4\primeno.java`
-**Edge case:** Input `0` or `1` → prints `Prime No` (0 and 1 are not prime).
+**Edge case:** Input `0` or `1` â†’ prints `Prime No` (0 and 1 are not prime).
 
 ### 22. `Day 4\perfno.java`
-**Edge case:** Input `1` → prints `Perf no` (1 is not a perfect number).
+**Edge case:** Input `1` â†’ prints `Perf no` (1 is not a perfect number).
 
 ### 23. `Methods\Day 10\HappyNo.java`
-**Edge case:** Input `0` → infinite loop (`while(n!=1 & n!=4)` never exits since `happy(0)=0`).
+**Edge case:** Input `0` â†’ infinite loop (`while(n!=1 & n!=4)` never exits since `happy(0)=0`).
 
 ### 24. `Methods\Day 10\HappyNoMyApproach.java`
-**Edge case:** Input `0` → prints `0` one thousand times then "Not Happy Number".
+**Edge case:** Input `0` â†’ prints `0` one thousand times then "Not Happy Number".
 
 ### 25. `Day 5 Tasks\Happyno.java`
-**Edge case:** Input `0` → prints `0` one thousand times then "Not Happy Number".
+**Edge case:** Input `0` â†’ prints `0` one thousand times then "Not Happy Number".
 
 ### 26. `Array Problems\Day 6 Tasks\avg.java`
-**Edge case:** Input `n=0` → `ArithmeticException` (division by zero at `avg /= n`).
+**Edge case:** Input `n=0` â†’ `ArithmeticException` (division by zero at `avg /= n`).
 
 ### 27. `Day 5\hlwryttriangle.java`
-**Edge case:** Input `n` → prints an extra blank line at the top (`i=0` iteration's inner loop doesn't execute).
+**Edge case:** Input `n` â†’ prints an extra blank line at the top (`i=0` iteration's inner loop doesn't execute).
 
 ### 28. `Day 5\rhombus.java`
-**Edge case:** Input `n` → prints `n+1` rows per half instead of `n` (off-by-one in `i<=n`).
+**Edge case:** Input `n` â†’ prints `n+1` rows per half instead of `n` (off-by-one in `i<=n`).
 
 ### 29. `Day 5 Tasks\disarium.java`
-**Edge case:** Input `0` → prints "Disarium Number" (0 is not a disarium number). Also uses `Math.pow` (double) for comparison, causing precision issues for large numbers.
+**Edge case:** Input `0` â†’ prints "Disarium Number" (0 is not a disarium number). Also uses `Math.pow` (double) for comparison, causing precision issues for large numbers.
 
 ### 30. `Array Problems\Day 7 Tasks\boundaryElementExtraction.java`
-**Edge case:** Input `n=0` → `ArrayIndexOutOfBounds` (accesses `arr[0]` on empty array).
+**Edge case:** Input `n=0` â†’ `ArrayIndexOutOfBounds` (accesses `arr[0]` on empty array).
 
 ### 31. `Methods\Day 10 Tasks\binaryToDecimal.java`
 **Edge case:** Negative input not handled (returns incorrect result).
@@ -177,7 +177,7 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 ## Additional Notes
 
 - **README documentation errors:** Several README "Sample Output" values are mathematically incorrect (e.g., `ExpressionEvaluation` README says `6.50` but the code correctly computes `7.25` for input `2 3 4`; `SumOfElementsInSecDiagonal` README says `17` but the secondary diagonal 3+5+7 = `15`). The Java code is logically correct in these cases.
-- **Interactive programs:** 174 programs use `Scanner` and require stdin input. They throw exceptions when run with no input — this is expected, not a defect.
+- **Interactive programs:** 174 programs use `Scanner` and require stdin input. They throw exceptions when run with no input â€” this is expected, not a defect.
 - **No repository files were modified.**
 - **Nothing was committed.**
 
@@ -185,25 +185,25 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 
 ## Suggested Fixes (if desired)
 
-1. `packagemovement.java`: `while(index < 0)` → `while(index < n)`
+1. `packagemovement.java`: `while(index < 0)` â†’ `while(index < n)`
 2. `splithalf.java`: remove `break;` from inner loop
 3. `anagram.java` (Day 8): remove `break;`, use frequency counting or sorting
 4. `StrRotation.java`: fix comparison logic, set `flag = true` on match
 5. `SubSequenceMyApproach.java`: implement proper two-pointer subsequence check
 6. `lcm.java` (Day 4 Tasks): break outer loop or use formula
-7. `rotateLeftByK.java`: fix `new arr[n]` → `new int[n]`, implement rotation
-8. `alternatesign.java`: fix `new pos[n]` → `new int[n]`, add missing semicolon
-9. `RowWithMaxSum.java` / `sumOfEachRow.java`: `j < n` → `j < m`
+7. `rotateLeftByK.java`: fix `new arr[n]` â†’ `new int[n]`, implement rotation
+8. `alternatesign.java`: fix `new pos[n]` â†’ `new int[n]`, add missing semicolon
+9. `RowWithMaxSum.java` / `sumOfEachRow.java`: `j < n` â†’ `j < m`
 10. `ZeroMatrixTransformation.java`: use boolean arrays for row/column marking
 11. `identityMatrix.java`: check all elements, not just diagonal
 12. `automorphicno.java`: check full number, not just last digit
-13. `binarytriangle.java`: `j < i` → `j <= i`
+13. `binarytriangle.java`: `j < i` â†’ `j <= i`
 14. `MaxProd.java`: initialize `max` to `Integer.MIN_VALUE`
 15. `longCommonPrefix.java`: remove `n+=1`, fix boundary check
 16. `longestSubstring.java`: use sliding window approach
 17. `cntAllPalindromicSubstring.java`: reset `flag` before each substring check
 18. `minCharsForPalindrome.java`: use standard longest palindromic prefix approach
-19. `anagram.java` (Day 8 Tasks): `i < length-1` → `i < length`
+19. `anagram.java` (Day 8 Tasks): `i < length-1` â†’ `i < length`
 20. `noOfDigits.java`: add `if (n == 0) i = 1;` before loop
 21. `primeno.java`: handle `n <= 1` as "Not Prime"
 22. `perfno.java`: handle `n <= 0` or `n == 1` as "Not Perf no"
@@ -214,3 +214,36 @@ Interactive programs run with no input throw `NoSuchElementException`/`InputMism
 27. `disarium.java`: handle `n <= 0`, use integer arithmetic instead of `Math.pow`
 28. `boundaryElementExtraction.java`: handle `n == 0`
 29. `binaryToDecimal.java`: handle negative input
+
+---
+
+## Additional Files (Day 13, Java Test) â€” Added Later
+
+### Does Not Compile (1 new)
+- **`Classes\Day 13\Bank.java`** â€” Two public classes (`BankClass` and `Bank`) in one file. Java allows only one public top-level class per file. Also `BankClass` shadows parent's fields (`BankUser`, `pin`, `balance`) by redeclaring them.
+
+### Logic Bugs (3 new)
+- **`Classes\Day 13\NullPointerException.java`** â€” The try block just prints `str` which is never null (sc.nextLine() never returns null). The catch is never triggered, so it doesn't demonstrate NPE as intended. Misleading.
+- **`Java Test\LongestPalindromicSubs.java`** â€” Empty file (0 lines). Won't compile.
+- **`Java Test\sortarraybsdOnFreq.java`** â€” `count[]` array is sized `arrdist_index` (number of unique elements), but the counting loop iterates `i < arrdist.length` (which is `n`). For indices >= `arrdist_index`, `arrdist[i]` is 0 (default), and `count[i]` would be `ArrayIndexOutOfBounds`. Bug when input contains 0 or when n > number of unique elements.
+
+### Edge-Case Failures (1 new)
+- **`Classes\Day 13\ArithmeticExpection.java`** â€” `float a = sc.nextInt()` â€” if user enters a non-integer (e.g., "abc"), `InputMismatchException` is thrown and not caught (only `ArithmeticException` is caught). Should catch `Exception` or `InputMismatchException`.
+
+### Correct Programs
+- **`Classes\Day 13\ArrayIndexOutOfBounds.java`** â€” Correctly demonstrates catching `ArrayIndexOutOfBoundsException`.
+- **`Classes\Day 13\NumberFormatExample.java`** â€” Correctly demonstrates catching `NumberFormatException`.
+- **`Classes\Day 13\StringIndexOutOfBounds.java`** â€” Correctly demonstrates catching `StringIndexOutOfBoundsException`.
+
+---
+
+## Updated Totals (including new files)
+
+| Metric | Count |
+|--------|-------|
+| Total `.java` files found | 229 |
+| Programs that run without stdin (exit 0) | 22 |
+| Programs requiring Scanner input (interactive) | 207 |
+| Programs that don't compile | 3 |
+| Programs with genuine logic bugs | 22 |
+| Programs with edge-case failures | 14 |
