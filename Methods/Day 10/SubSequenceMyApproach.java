@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class SubSequence {
+public class SubSequenceMyApproach {
 
 
     static boolean SubSequence(String a , String b){
