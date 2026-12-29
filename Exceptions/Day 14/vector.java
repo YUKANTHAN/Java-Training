@@ -4,7 +4,7 @@ import java.util.*;
 public class vector {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Vector<Integer> List = new Vector<>();
+        Vector<Integer> List = new Vector<>();=
         int index = 0;
         int temp =0;
         while(true){
