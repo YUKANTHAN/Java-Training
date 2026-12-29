@@ -1,0 +1,30 @@
+class Thread1 extends  Thread{
+    public void run(){
+        for(int i=0;i<10;i++){
+            System.out.println(i);
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {}
+        }
+    }
+}
+class Thread2 extends Thread{
+    public void run(){
+        for(int i=0;i<10;i++){
+            System.out.println("Hello");
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {}
+        }
+    }
+}
+
+public class Thr {
+    public static void main(String[] args) throws InterruptedException {
+        Thread1  t1 = new Thread1();
+        Thread2 t2 = new Thread2();
+        t1.start();
+        t1.join();
+        t2.start();
+    }
+}
