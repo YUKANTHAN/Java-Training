@@ -46,7 +46,7 @@ public class atmbanking {
                 int menu = sc.nextInt();
                 switch (menu) {
                     case 1:
-                        System.out.println("Balance" + balance);
+                        System.out.println("Balance " + balance);
                         break;
                     case 2:
 
