@@ -44,7 +44,7 @@ public class TreasureHuntAdventure{
             System.out.println();
             }
         while(true){
-            arr[tb][lr]="❓";
+            arr[tb][lr]="🧍";
             Visited[tb][lr] = true;
             char ch = sc.next().charAt(0);
             switch(ch){
@@ -64,6 +64,7 @@ public class TreasureHuntAdventure{
             arr[tb][lr]="🧍";
             for(int i=0;i<5;i++){
             for(int j=0;j<5;j++){
+                
                 if(Visited[i][j] == true){
                     System.out.print(arr[i][j]+" ");
                 }
