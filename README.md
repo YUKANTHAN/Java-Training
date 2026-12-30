@@ -6719,3 +6719,1938 @@ Sample Output:
     String Out Of BoundsIndex 10 out of bounds for length 4
 Logic & Explanation: Accesses charAt index beyond string length and catches StringIndexOutOfBoundsException.
 
+## Day 14 - Exceptions / Collections
+
+### 1. ArrayList
+Concept: Collections, ArrayList add/remove/get.
+
+    import java.util.*;
+    public class ArrList {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            ArrayList<Integer> List = new ArrayList<>();
+            // List.add(10);
+            int index=0;
+            while(true){
+                List.add(sc.nextInt());
+                index++;
+                if(List.get(index -1) == 0){
+                    break;
+                }
+            }
+            List.add(20);
+            System.out.println(List.get(0));
+            List.remove(0);
+            System.out.println(List.get(0));
+        }
+    }
+
+Sample Input:
+    10
+    20
+    0
+Sample Output:
+    10
+    20
+Logic & Explanation: Reads integers into an ArrayList until 0, adds 20, prints first element, removes it, prints new first.
+
+### 2. ArrayList And LinkedList
+Concept: Collections, ArrayList and LinkedList common elements.
+
+    import java.util.ArrayList;
+    import java.util.LinkedList;
+    import java.util.Scanner;
+
+    public class ArrLstAndLinkedLst {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            ArrayList<Integer> List1 = new ArrayList<>();
+            LinkedList<Integer> List2 = new LinkedList<>();
+            int index = 0;
+            System.out.println("Enter elements for Array List");
+            while(true){
+                List1.add(sc.nextInt());
+                if(List1.get(index++) == 0){
+                    List1.remove(index-1);
+                    break;
+                }
+            }
+            System.out.println("Enter elements for Linked List");
+            index =0;
+            while (true) {
+                List2.add(sc.nextInt());
+                if(List2.get(index++) ==0){
+                    List2.remove(index-1);
+                    break;
+                }
+            }
+            int n = (List1.size() >=List2.size()?List1.size() : List2.size());
+            System.out.println("Common elements");
+            for(int i =0 ;i<n;i++){
+                
+                    if(List1.contains(List2.get(i))){
+                        System.out.print(List1.get(i) +" ");
+                    }
+                
+            }
+            System.out.println(List1.retainAll(List2));
+            System.out.println(List1);
+        }
+    }
+
+Sample Input:
+    1 2 3 0
+    2 3 4 0
+Sample Output:
+    Common elements
+    2 3
+    true
+    [2, 3]
+Logic & Explanation: Reads two lists until 0, finds common elements using contains, then uses retainAll.
+
+### 3. ArrayList Only
+Concept: Collections, ArrayList vs LinkedList difference.
+
+    import java.lang.reflect.Array;
+    import java.util.ArrayList;
+    import java.util.LinkedList;
+    import java.util.Scanner;
+    public class ArrLstOnly {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            ArrayList<Integer> List1 = new ArrayList<>();
+            LinkedList<Integer> List2 = new LinkedList<>();
+            int index=0;
+            while(true){
+                List1.add(sc.nextInt());
+                if(List1.get(index++) == 0){
+                    List1.remove(index-1);
+                    break;
+                }
+            }
+            index = 0;
+            while(true){
+                List2.add(sc.nextInt());
+                if(List2.get(index++) == 0){
+                    List2.remove(index -1);
+                    break;
+                }
+            }
+            System.out.println(List1);
+            System.out.println(List2);
+            for(int i=0;i<List1.size();i++){
+                if(List1.contains(List2.get(i))){
+
+                }
+                else
+                    System.out.print(List1.get(i)+" ");
+            }
+        }
+    }
+
+Sample Input:
+    1 2 3 0
+    2 4 0
+Sample Output:
+    [1, 2, 3]
+    [2, 4]
+    1 3
+Logic & Explanation: Prints elements in List1 that are not in List2 (set difference).
+
+### 4. Invalid Digits
+Concept: Custom exception, check if string is all digits.
+
+    import java.util.*;
+
+    class checkDig extends Exception{
+        checkDig(String message){
+            super(message);
+        }
+    }
+    public class invalidDig {
+
+        void checkDigits(String str){
+            boolean flag = true;
+            try{
+            for(int i=0;i<str.length();i++){
+                if(str.charAt(i) >='0' && str.charAt(i) <='9'){
+                    flag = true;
+                }
+                else
+                    throw new checkDig("Not Digits");
+            }}
+            catch(checkDig e){
+                System.out.println(e.getMessage());
+            }
+            if(flag==true){
+                System.out.println("All chars are digits");
+            }
+        }
+            public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            
+            String str1 = sc.nextLine();
+            
+            invalidDig obj = new invalidDig();
+            obj.checkDigits(str1);    
+            }
+        }
+
+Sample Input:
+    123
+Sample Output:
+    All chars are digits
+Logic & Explanation: Throws custom checkDig exception if any character is not a digit.
+
+### 5. Invalid Password
+Concept: Custom exception, password validation.
+
+    import java.util.Scanner;
+
+
+    class InvalidPassword extends Exception{
+        InvalidPassword(String message){
+            super(message);
+        }
+    }
+    public class InvPassword {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String pass = sc.nextLine();
+            try{
+            if(pass.equals("Password")){
+                System.out.println("Valid Password");
+            }
+            else
+                throw new InvalidPassword("Invalid Password");
+        }
+            catch(InvalidPassword e){
+                System.out.println(e.getMessage());
+            }
+        
+        }
+    }
+
+Sample Input:
+    Password
+Sample Output:
+    Valid Password
+Logic & Explanation: Throws custom InvalidPassword exception if input is not "Password".
+
+### 6. Vector
+Concept: Collections, Vector reverse.
+
+    import java.util.Scanner;
+    import java.util.*;
+
+    public class vector {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            Vector<Integer> List = new Vector<>();
+            int index = 0;
+            int temp =0;
+            while(true){
+                List.add(sc.nextInt());
+                if(List.get(index++) == 0){
+                    List.remove(index-1);
+                    break;
+                }
+            }
+            System.out.println(List);
+            int n= List.size()-1;
+            for(int i=0;i < (n+1)/2;i++){
+                temp = List.get(i);
+                List.set(i , List.get(n-i))  ;
+                List.set(n - i , temp) ;
+            }
+            System.out.println(List);
+        }
+    }
+
+Sample Input:
+    1 2 3 4 5 0
+Sample Output:
+    [1, 2, 3, 4, 5]
+    [5, 4, 3, 2, 1]
+Logic & Explanation: Reads integers into a Vector until 0, then reverses it in place using swap.
+
+## Day 14 Tasks
+
+### 1. Increase Vector Capacity
+Concept: Collections, Vector capacity growth.
+
+    import java.util.Scanner;
+    import java.util.Vector;
+
+    public class IncreaseVectorCapacity {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            Vector<Integer> List = new Vector<>(3);
+            List.add(10);
+            System.out.println("After Inserting " + 10);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(20);
+            System.out.println("After Inserting " + 20);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(30);
+            System.out.println("After Inserting " + 30);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(40);
+            System.out.println("After Inserting " + 40);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(50);
+            System.out.println("After Inserting " + 50);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(60);
+            System.out.println("After Inserting " + 60);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(70);
+            System.out.println("After Inserting " + 70);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(80);
+            System.out.println("After Inserting " + 80);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(90);
+            System.out.println("After Inserting " + 90);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+            List.add(100);
+            System.out.println("After Inserting " + 100);
+            System.out.println("Size " + List.size());
+            System.out.println("Capacity " + List.capacity());
+
+        }
+    }
+
+Logic & Explanation: Demonstrates Vector capacity doubling as elements are added beyond initial capacity of 3.
+
+### 2. Merge Two Lists
+Concept: Collections, merge two sorted LinkedLists.
+
+    import java.util.*;
+    public class MergeTwoLists{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int index = 0;
+            LinkedList<Integer> List1 = new LinkedList<>();
+            LinkedList<Integer> List2 = new LinkedList<>();
+            while(true){
+                List1.add(sc.nextInt());
+                if(List1.get(index ++) == 0 ){
+                    List1.remove(index-1);
+                    break;
+                }
+            }
+            index =0;
+            while(true){
+                List2.add(sc.nextInt());
+                if(List2.get(index++) == 0){
+                    List2.remove(index-1);
+                    break;
+                }
+            }
+            int L1index = 0;
+            int L2index = 0 ;
+            LinkedList<Integer> List3 = new LinkedList<>();
+            while(L1index < List1.size() || L2index < List2.size()){
+                if(L1index <List1.size() && (L2index == List2.size() || List1.get(L1index) <= List2.get(L2index) )){
+                    List3.add(List1.get(L1index));
+                    L1index++;
+                }
+                else{
+                    List3.add(List2.get(L2index));
+                    L2index++;
+                }
+            }
+            System.out.println(List1);
+            System.out.println(List2);
+            System.out.println(List3);
+        }
+    }
+
+Sample Input:
+    1 3 5 0
+    2 4 6 0
+Sample Output:
+    [1, 3, 5]
+    [2, 4, 6]
+    [1, 2, 3, 4, 5, 6]
+Logic & Explanation: Merges two sorted LinkedLists into a third sorted list using two-pointer technique.
+
+### 3. Move Last To First
+Concept: Collections, move last element to front.
+
+    import java.util.*;
+    public class MoveLastToFirst{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int index = 0;
+            LinkedList<Integer> List = new LinkedList<>();
+            while(true){
+                List.add(sc.nextInt());
+                if(List.get(index++) == 0){
+                    List.remove(index-1);
+                    break;
+                }
+            }
+            List.addFirst(List.get(List.size()-1));
+            List.remove(List.size()-1);
+            System.out.println(List);
+        }
+    }
+
+Sample Input:
+    1 2 3 4 5 0
+Sample Output:
+    [5, 1, 2, 3, 4]
+Logic & Explanation: Moves the last element of the LinkedList to the first position.
+
+### 4. Remove Greater Elements
+Concept: Collections, remove elements greater than n.
+
+    import java.util.*;
+    public class RemGreaterElements{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int index= 0;
+            LinkedList<Integer> List = new LinkedList<>();
+            while(true){
+                List.add(sc.nextInt());
+                if(List.get(index++) ==0){
+                    List.remove(index-1);
+                    break;
+                }
+            }
+            System.out.println(List);
+            int n=sc.nextInt();
+            for(int i=0;i<List.size(); i++){
+                if( List.get(i) > n){
+                    List.remove(i);
+                    i--;
+                }
+            }
+            System.out.println(List);
+        }
+    }
+
+Sample Input:
+    10 20 30 40 50 0
+    35
+Sample Output:
+    [10, 20, 30, 40, 50]
+    [10, 20, 30]
+Logic & Explanation: Removes all elements greater than a given threshold n from the LinkedList.
+
+### 5. Remove Consecutive Duplicate Elements
+Concept: Collections, remove consecutive duplicates from LinkedList.
+
+    import java.util.LinkedList;
+    import java.util.Scanner;
+
+    public class RemoveConsecutiveDuplicateElements {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            LinkedList<Integer> List = new LinkedList<>();
+            int index = 0;
+            while (true) {
+                List.add(sc.nextInt());
+                if (List.get(index++) == 0) {
+                    List.remove(index - 1);
+                    break;
+                }
+            }
+            System.out.println(List);
+            boolean[] Visited = new boolean[List.size()];
+            for (int i = 0; i < List.size() - 1; i++) {
+                // if (Visited[i] == true)
+                // continue;
+                if (List.get(i) == List.get(i + 1)) {
+                    Visited[i + 1] = true;
+                }
+            }
+            for (int i = 0; i < List.size(); i++) {
+                if (Visited[i] == false) {
+                    System.out.print(List.get(i) + " ");
+                }
+            }
+        }
+    }
+
+Sample Input:
+    1 2 2 3 3 3 4 0
+Sample Output:
+    [1, 2, 2, 3, 3, 3, 4]
+    1 2 3 4
+Logic & Explanation: Marks consecutive duplicate positions and prints only non-duplicate elements.
+
+### 6. Remove N From End
+Concept: Collections, remove element at position from end.
+
+    import java.util.*;
+    public class RemoveNfromEnd{
+        public static void main(String[] args){
+            Scanner sc  = new Scanner(System.in);
+            LinkedList<Integer> List = new LinkedList<>();
+            int index =0;
+            while(true){
+                List.add(sc.nextInt());
+                if(List.get(index++) == 0 ){
+                    List.remove(index-1);
+                    break;
+                }
+            }
+            System.out.println(List);
+            System.out.println(List.size());
+            int n = sc.nextInt();
+            List.remove(List.size() - n );
+            System.out.println(List);
+        }
+    }
+
+Sample Input:
+    10 20 30 40 50 0
+    2
+Sample Output:
+    [10, 20, 30, 40, 50]
+    5
+    [10, 20, 30, 50]
+Logic & Explanation: Removes the element at index (size - n), i.e., nth position from the end.
+
+### 7. Size And Capacity
+Concept: Collections, Vector initial size and capacity.
+
+    import java.util.Scanner;
+    import java.util.Vector;
+
+    public class SizeAndCapacity {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            Vector<Integer> List = new Vector<>(5);
+            System.out.println(List.size());
+            System.out.println(List.capacity());
+            List.add(10);
+            List.add(20);
+            List.add(30);
+            List.add(40);
+            List.add(50);
+            List.add(60);
+            List.add(70);
+            System.out.println(List.size());
+            System.out.println(List.capacity());
+        }
+    }
+
+Sample Output:
+    0
+    5
+    7
+    10
+Logic & Explanation: Shows Vector starts with size 0 and capacity 5, capacity grows as elements are added.
+
+## Day 15 - Collections
+
+### 1. Frequency Using HashMap
+Concept: Collections, HashMap frequency count.
+
+    import java.util.ArrayList;
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class FreqUsingHashMap {
+        public static void main(String[] args) {
+            Scanner sc  = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for(int i=0;i<n;i++){
+                arr[i] = sc.nextInt();
+            }
+            HashMap<Integer , Integer> List = new HashMap<>();
+            for(int i=0 ; i<n;i++){
+                List.put(arr[i],List.getOrDefault(arr[i],0)+1);
+            }
+            System.out.println(List);
+        }
+    }
+
+Sample Input:
+    5
+    1 2 1 3 2
+Sample Output:
+    {1=2, 2=2, 3=1}
+Logic & Explanation: Counts frequency of each array element using HashMap getOrDefault.
+
+### 2. Threads
+Concept: Multithreading, Runnable interface with join.
+
+    class Thread1 implements  Runnable{
+        public void run(){
+            for(int i=0;i<10;i++){
+                System.out.println(i);
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {}
+            }
+        }
+    }
+    class Thread2 implements  Runnable{
+        public void run(){
+            for(int i=0;i<10;i++){
+                System.out.println("Hello");
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {}
+            }
+        }
+    }
+
+    public class Thr {
+        public static void main(String[] args) throws InterruptedException {
+            Thread1  t1 = new Thread1();
+            Thread2 t2 = new Thread2();
+            Thread task1 = new Thread(t1);
+            Thread task2 = new Thread(t2);
+            task1.start();
+            task1.join();
+            task2.start();
+        }
+    }
+
+Sample Output:
+    0
+    1
+    ...
+    9
+    Hello
+    Hello
+    ...
+Logic & Explanation: Runs two threads sequentially using join(); first prints numbers 0-9, then prints "Hello" 10 times.
+
+### 3. Two Sum
+Concept: Collections, HashMap two-sum indices.
+
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Twosum {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            int arr[] = new int[n];
+            for(int i=0;i<n ;i++)
+                arr[i]= sc.nextInt();
+            int target = sc.nextInt();
+            HashMap<Integer,Integer> Map = new HashMap<>();
+            int index = 0;
+            for(int i=0;i<n;i++){
+                Map.put(arr[i] , index++);
+            }
+            for(int i=0;i<n;i++){
+                System.out.print(arr[i] + " ");
+            }
+            System.out.println();
+            for(int i=0;i<n;i++){
+                int comp = target - arr[i];
+                if(Map.containsKey(comp)){
+                    System.out.println("("+Map.get(comp) +","+ i+")");
+                }
+            }
+        }
+    }
+
+Sample Input:
+    4
+    2 7 11 15
+    9
+Sample Output:
+    2 7 11 15 
+    (0,1)
+Logic & Explanation: Stores value→index in HashMap, then finds complement pairs that sum to target.
+
+### 4. Two Sum My Approach
+Concept: Collections, HashMap two-sum values.
+
+    import java.util.HashMap;
+    import java.util.Scanner;
+
+    public class Twosum {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n =sc.nextInt();
+            int arr[] = new int[n];
+            
+            for(int i=0 ; i<n; i++)
+                arr[i] = sc.nextInt();
+            int target = sc.nextInt();
+            HashMap<Integer,Integer> Map = new HashMap<>();
+            int index=0;
+            for(int i=0 ;i<n;i++)
+                Map.put(arr[i] , index++);
+            for(int i=0;i<n;i++){
+                int comp =  target - arr[i];
+                if(Map.containsKey(comp)){
+                    System.out.println("Pair Found: ("+comp+","+arr[i]+")");
+                }
+                
+            }
+
+        }
+    }
+
+Sample Input:
+    4
+    2 7 11 15
+    9
+Sample Output:
+    Pair Found: (7,2)
+Logic & Explanation: Uses HashMap to find and print value pairs that sum to target.
+
+## Day 16 - Collections / File I/O / Threads
+
+### 1. Buffer File
+Concept: File I/O, BufferedWriter write to file.
+
+    import java.io.BufferedInputStream;
+    import java.io.BufferedWriter;
+    import java.io.FileWriter;
+    import java.io.IOError;
+    import java.io.IOException;
+
+    public class bufferFile {
+        public static void main(String[] args) {
+            try{
+                
+                FileWriter fw = new FileWriter("Hello.txt");
+                BufferedWriter bw = new BufferedWriter(fw);
+                System.out.println("File Found");
+                bw.write("Helllllllllllllllllllllo");
+                bw.newLine();
+                bw.append("\nHeeeeeeeeellllllllllllllllllllllllllooooooooooooooooooooooooooooooo");
+                bw.close();
+            }
+            catch(IOException e){
+                System.out.println("File Not Found");
+            }
+        }
+    }
+
+Logic & Explanation: Writes text to Hello.txt using BufferedWriter wrapped around FileWriter.
+
+### 2. Buffer Read
+Concept: File I/O, write then read file with BufferedReader.
+
+    import java.io.BufferedInputStream;
+    import java.io.BufferedReader;
+    import java.io.BufferedWriter;
+    import java.io.FileReader;
+    import java.io.FileWriter;
+    import java.io.IOError;
+    import java.io.IOException;
+
+    public class ReadFile {
+        public static void main(String[] args) {
+            try{
+                
+                FileWriter fw = new FileWriter("Hello.txt");
+                BufferedWriter bw = new BufferedWriter(fw);
+                System.out.println("File Found");
+                bw.write("Helllllllllllllllllllllo");
+                bw.newLine();
+                bw.append("\nHeeeeeeeeellllllllllllllllllllllllllooooooooooooooooooooooooooooooo");
+                bw.close();
+                BufferedReader fr = new BufferedReader(new FileReader("Hello.txt"));
+                String a="";
+                while(a!=null){
+                    a = fr.readLine();
+                    System.out.print(a);
+                }
+            }
+            catch(IOException e){
+                System.out.println("File Not Found");
+            }
+        }
+    }
+     
+
+Logic & Explanation: Writes to a file then reads it back line by line using BufferedReader.
+
+### 3. Count Chars In File
+Concept: File I/O, count characters in file.
+
+    import java.io.FileReader;
+    import java.io.FileWriter;
+    import java.io.IOException;
+
+    public class CntCharsinFile {
+        public static void main(String[] args) throws IOException{
+            FileWriter fw = new FileWriter("Count.txt");
+            fw.write("Hello");
+            fw.close();
+            FileReader fr = new FileReader("Count.txt");
+            int a = 0;
+            int count =0;
+            while(a!=-1){
+                a=fr.read();
+                count++;
+            }
+            count--;
+            System.out.println(count);
+        }
+    }
+
+Sample Output:
+    5
+Logic & Explanation: Writes "Hello" to Count.txt, reads all characters, and prints count (minus 1 for EOF).
+
+### 4. File
+Concept: File I/O, FileWriter write and append.
+
+    import java.io.FileWriter;
+    import java.io.IOError;
+    import java.io.IOException;
+
+    public class file {
+        public static void main(String[] args) {
+            try{
+                
+                FileWriter fw = new FileWriter("Hello.txt");
+                System.out.println("File Found");
+                fw.write("Helllllllllllllllllllllo");
+                
+                fw.append("\nHeeeeeeeeellllllllllllllllllllllllllooooooooooooooooooooooooooooooo");
+                fw.close();
+            }
+            catch(IOException e){
+                System.out.println("File Not Found");
+            }
+        }
+    }
+
+Logic & Explanation: Writes and appends text to Hello.txt using FileWriter.
+
+### 5. File Class
+Concept: File I/O, File class operations.
+
+    import java.io.File;
+    import java.io.IOException;
+    import java.util.Scanner;
+
+    public class FileClass {
+        public static void main(String[] args) throws IOException{
+            File f = new File("Z:\\Value Added Courses\\Placement\\Java\\Collections\\Day 16\\NDjsnad.txt");
+            f.createNewFile();
+            System.out.println(f.canWrite());
+            System.out.println(f.isFile());
+            Scanner read = new Scanner(f);
+            int count =0;
+            while(read.hasNextLine()){
+                count++;
+                System.out.println(read.nextLine());
+            }
+            System.out.println(count);
+            System.out.println(f.getAbsolutePath());
+        }
+    }
+
+Logic & Explanation: Creates a new file, checks writability and file status, reads lines, prints count and absolute path.
+
+### 6. Priority
+Concept: Multithreading, thread priorities.
+
+    public class MyThread extends Thread{
+        public void run(){
+            System.out.println(
+                Thread.currentThread().getName()
+                +"Priority: "
+                + Thread.currentThread().getPriority()
+            );
+        }
+    }
+    public class Priority{
+        public static void main(String[] args) {
+            MyThread t1 = new MyThread();
+            MyThread t2 = new MyThread();
+            MyThread t3 = new MyThread();
+
+            t1.setName("Low Priority");
+            t2.setName("Normal Priority");
+            t3.setName("High Priority");
+
+            t1.setPriority(Thread.MIN_PRIORITY);
+            t2.setPriority(Thread.NORM_PRIORITY);
+            t3.setPriority(Thread.MAX_PRIORITY);
+
+            t1.start();
+            t2.start();
+            t3.start();
+        }
+    }
+
+Sample Output:
+    Low PriorityPriority: 1
+    Normal PriorityPriority: 5
+    High PriorityPriority: 10
+Logic & Explanation: Sets and starts three threads with MIN, NORM, and MAX priorities.
+
+### 7. Read File
+Concept: File I/O, read file character by character.
+
+    import java.io.BufferedInputStream;
+    import java.io.BufferedWriter;
+    import java.io.FileReader;
+    import java.io.FileWriter;
+    import java.io.IOError;
+    import java.io.IOException;
+
+    public class ReadFile {
+        public static void main(String[] args) {
+            try{
+                
+                FileWriter fw = new FileWriter("Hello.txt");
+                BufferedWriter bw = new BufferedWriter(fw);
+                System.out.println("File Found");
+                bw.write("Helllllllllllllllllllllo");
+                bw.newLine();
+                bw.append("\nHeeeeeeeeellllllllllllllllllllllllllooooooooooooooooooooooooooooooo");
+                bw.close();
+                FileReader fr = new FileReader("Hello.txt");
+                int a=0;
+                while(a!=-1){
+                    a = fr.read();
+                    System.out.print((char)a);
+                }
+            }
+            catch(IOException e){
+                System.out.println("File Not Found");
+            }
+        }
+    }
+     
+
+Logic & Explanation: Writes to a file then reads and prints it character by character using FileReader.
+
+### 8. Thread Anonymous
+Concept: Multithreading, lambda Runnable and join.
+
+    class Thread2 implements  Runnable{
+        public void run(){
+            for(int i=0;i<10;i++){
+                System.out.println("Hello");
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {}
+            }
+        }
+    }
+
+    public class ThrAnonymous {
+        public static void main(String[] args) throws InterruptedException {
+            Runnable  t1 = ()->
+            {
+                for(int i=0;i<10;i++){
+                System.out.println(i);
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {}
+            }
+            };
+            Thread2 t2 = new Thread2();
+            Thread task1 = new Thread(t1);
+            Thread task2 = new Thread(t2);
+            task1.start();
+            task1.join();
+            task2.start();
+        }
+    }
+
+Sample Output:
+    0
+    1
+    ...
+    9
+    Hello
+    Hello
+    ...
+Logic & Explanation: Uses a lambda Runnable for the first thread and a named class for the second, joined sequentially.
+
+## Array Problems - Day 8
+
+### 1. Atm Banking
+Concept: 2D arrays / ATM (empty file).
+
+Logic & Explanation: File is empty (0 bytes).
+
+### 2. Interchange Primary And Secondary Diagonal Elements
+Concept: 2D arrays, swap diagonals.
+
+    import java.util.Scanner;
+
+    public class  interchnPriAndSecDiaElements{
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int m= sc.nextInt();
+            int arr[][]= new int[n][m];
+            for(int i = 0;i<n;i++)
+                for(int j=0;j<n;j++)
+                    arr[i][j] = sc.nextInt();
+                int temp = 0;
+            for(int i = 0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    System.out.print(arr[i][j]+" ");
+                }
+                System.out.println();
+            }
+            for (int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    if((i+j) == n-1){
+                        temp = arr[i][i];
+                        arr[i][i]=arr[i][j];
+                        arr[i][j]=temp;
+                    }
+                }
+            }   
+            for(int i = 0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    System.out.print(arr[i][j]+" ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    3 3
+    1 2 3
+    4 5 6
+    7 8 9
+Sample Output:
+    1 2 3
+    4 5 6
+    7 8 9
+    3 2 1
+    4 5 6
+    9 8 7
+Logic & Explanation: Prints matrix, swaps primary and secondary diagonal elements where i+j==n-1, prints result.
+
+### 3. Interchange First And Last Rows
+Concept: 2D arrays, swap first and last rows.
+
+    import java.util.Scanner;
+
+    public class interFirstAndLastRows {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n=sc .nextInt();
+            int m =sc.nextInt();
+            int arr[][] = new int[n][m];
+            for(int i=0;i<n;i++)
+                for(int j=0;j<m;j++)
+                    arr[i][j]= sc.nextInt();
+            int temp[][] = new int[1][1];
+            temp[0]=arr[0];
+            arr[0]= arr[n-1];
+            arr[n-1]= temp[0];
+
+            // int row=0;
+            // int temp=0;
+            // for(int j=0;j<m;j++){
+            //     temp=arr[row][j];
+            //     arr[row][j]= arr[n-1][j];
+            //     arr[n-1][j]= temp;
+            // }
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    System.out.print(arr[i][j]+" ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    3 3
+    1 2 3
+    4 5 6
+    7 8 9
+Sample Output:
+    7 8 9
+    4 5 6
+    1 2 3
+Logic & Explanation: Swaps references of first and last row arrays (note: temp is 1×1 so only first element swapped).
+
+### 4. Rotate Ninety Degree
+Concept: 2D arrays, rotate matrix (buggy/incomplete).
+
+    import java.util.Scanner;
+    public class rotateninetydegree {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int m= sc.nextInt();
+            int arr[][] = new int[n][m];
+            for (int i=0;i<n;i++)
+                for(int j=0 ; j<m;j++)
+                    arr[i][j] = sc.nextInt();
+            for (int i=0;i<n;i++){
+                for(int j=0 ; j<n;j++)
+                    System.out.print(arr[i][j]);
+                System.out.println();
+            }
+            int transpose[][] = new int[m][n];
+            for(int j = 0;j<n;j++){
+                 for(int i=0;i<n;i++){
+                    transpose[j][i] = arr[i][j];
+                    //System.out.print(arr[i][j]);
+                 }
+                //System.out.println();
+            }
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    System.out.print(transpose[i][j]+" ");
+                }
+                System.out.println();
+            }
+            int start =0;
+            int end = 0;
+            int temp = 0;
+            for(int i = 0;i<n;i++){
+            while(start<end){
+                temp = arr[i][start];
+                arr[i][start] = arr[i][end];
+                arr[i][end] = temp;
+                start++;
+                end--;
+            }
+        }
+        for(int  i =n-1;i>=0;i--){
+            for(int j=0;j<m;j--){
+                System.out.print(arr[i][j]);
+            }
+            System.out.println();
+        }
+        }
+    }
+
+Logic & Explanation: Attempts matrix rotation via transpose and row reversal (contains loop bugs: `start<end` never true, `j--` infinite loop).
+
+### 5. Rotate Ninety Degree My Approach
+Concept: 2D arrays, rotate matrix (alternate approach).
+
+    import java.util.Scanner;
+
+    public class rotateninetydegree {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int m= sc.nextInt();
+            int arr[][] = new int[n][m];
+            for (int i=0;i<n;i++)
+                for(int j=0 ; j<m;j++)
+                    arr[i][j] = sc.nextInt();
+            for (int i=0;i<n;i++){
+                for(int j=0 ; j<n;j++)
+                    System.out.print(arr[i][j]);
+                System.out.println();
+            }
+            int transpose[][] = new int[m][n];
+            for(int j = 0;j<n;j++){
+                 for(int i=0;i<n;i++){
+                    transpose[j][i] = arr[i][j];
+                    //System.out.print(arr[i][j]);
+                 }
+                //System.out.println();
+            }
+            // for(int i=0;i<n;i++){
+            //     for(int j=0;j<m;j++){
+            //         System.out.print(transpose[i][j]+" ");
+            //     }
+            //     System.out.println();
+            // }
+            int row=0;
+            int temp=0;
+            for(int j=0;j<m;j++){
+                temp=transpose[j][row];
+                transpose[j][row]= transpose[j][n-1];
+                transpose[j][n-1]= temp;
+            }
+            
+            
+            
+            for(int j=0;j<m;j++){
+                temp=transpose[j][row];
+                transpose[j][row]= transpose[j][n-1];
+                transpose[j][n-1]= temp;
+            }
+
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    System.out.print(transpose[i][j]+" ");
+                }
+                System.out.println();
+            }
+        }
+    }
+    // int temp1 = 0;
+    //         for(int i = n-1;i>=0;i--){
+    //              for(int j=m-1;j>=0;j--){
+    //                 temp1= arr[j][i];
+    //                 arr[j][i] = arr[i][j];
+    //                 arr[i][j]=temp1;
+    //                 System.out.print(arr[j][i]);
+    //              }
+    //             System.out.println();
+    //         }
+    //         int temp[][] = new int[1][1];
+    //         for(int i =0;i<n/2;i++){
+    //             temp[0] = arr[(n-i)-1];
+    //             arr[(n-i)-1]= arr[i];
+    //             arr[i]=temp[0];
+    //         }
+    //         for(int i=0;i<n;i++){
+    //             for(int j=0;j<m;j++){
+    //                 System.out.print(arr[i][j]+" ");
+    //             }
+    //             System.out.println();
+    //         }
+
+Logic & Explanation: Attempts 90-degree rotation via transpose then column swap (duplicate swap block, rectangular-matrix bugs).
+
+## Java Test
+
+### 1. Longest Palindromic Substring
+Concept: String, brute-force all substrings palindrome check.
+
+    import java.util.*;
+
+    public class LongestPalindromicSubs {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+
+            String[] substr = new String[100];
+            String curr = "";
+            String max_String = "";
+            int index = 0;
+            int max = 0;
+
+            for (int i = 0; i < str.length(); i++) {
+                for (int j = i; j < str.length(); j++) {
+                    for (int k = i; k < j + 1; k++) {
+                        curr += str.charAt(k);
+                    }
+                    substr[index++] = curr;
+                    curr = "";
+                }
+            }
+
+            for (int i = 0; i < index; i++) {
+                int st = 0;
+                int end = substr[i].length() - 1;
+                boolean flag = true;
+
+                while (st < end) {
+                    if (substr[i].charAt(st) != substr[i].charAt(end)) {
+                        flag = false;
+                        break;
+                    }
+                    st++;
+                    end--;
+                }
+
+                if (flag == true) {
+                    if (substr[i].length() > max) {
+                        max = substr[i].length();
+                        max_String = substr[i];
+                    }
+                }
+            }
+
+            System.out.println(max_String);
+        }
+    }
+
+Sample Input:
+    babad
+Sample Output:
+    bab
+Logic & Explanation: Generates all substrings, checks each for palindrome, tracks and prints the longest.
+
+### 2. Sort Array Based On Frequency
+Concept: Arrays, sort by frequency descending.
+
+    import java.util.*;
+
+    public class sortarraybsdOnFreq {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int arrdist[] = new int[n];
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            for (int i = 0; i < n; i++)
+                System.out.print(arr[i] + " ");
+
+            // Sorting
+            Arrays.sort(arr);
+            System.out.println();
+            for (int i = 0; i < n; i++)
+                System.out.print(arr[i] + " ");
+
+            // unique Element
+            boolean visited[] = new boolean[n];
+            int arrdist_index = 0;
+            for (int i = 0; i < n; i++) {
+                if (visited[i] == true)
+                    continue;
+                for (int j = i + 1; j < n; j++) {
+                    if (arr[i] == arr[j]) {
+                        visited[j] = true;
+
+                    }
+                }
+                visited[i] = true;
+                arrdist[arrdist_index++] = arr[i];
+            }
+            System.out.println();
+
+            for (int i = 0; i < n; i++)
+                System.out.print(arrdist[i] + " ");
+
+            // count
+            int count[] = new int[arrdist_index];
+            for (int i = 0; i < arrdist.length; i++) {
+                for (int j = 0; j < arr.length; j++) {
+                    if (arrdist[i] == arr[j]) {
+                        count[i]++;
+                    }
+                }
+            }
+            System.out.println();
+            for (int i = 0; i < count.length; i++)
+                System.out.print(count[i] + " ");
+            System.out.println();
+            int max = 0;
+            int max_index = 0;
+            for (int j = 0; j < count.length; j++) {
+                for (int i = 0; i < count.length; i++) {
+                    if (count[i] > max) {
+                        max = count[i];
+                        max_index = i;
+                        count[i] = 0;
+
+                    }
+                }
+                for (int k = 0; k < max; k++) {
+                    System.out.print(arrdist[max_index] + " ");
+                }
+                max = 0;
+                max_index = 0;
+                // System.out.println(max);
+                // System.out.println(max_index);
+            }
+
+            // for(int j=0;j<count.length;j++){
+            // for(int i=0;i<count.length;i++){
+            // if(count[i]>max)
+            // max = count[i];
+            // count[i]=0;
+            // max_index = i;
+            // System.out.println("Max: "+max);
+            // System.out.println("Max Index"+max_index);
+            // break;
+
+            // }
+            // for(int k=0;k<max;k++){
+            // System.out.print(arrdist[max_index]+" ");
+            // }
+
+        }
+    }
+
+Sample Input:
+    6
+    2 3 2 4 5 12
+Sample Output:
+    2 3 2 4 5 12 
+    2 2 3 4 5 12 
+    2 3 4 5 12 0 0 
+    2 2 1 1 1 0 
+    2 2 3 4 5 12 
+Logic & Explanation: Sorts array, extracts distinct elements, counts frequencies, prints elements by descending frequency.
+
+## String - Practice
+
+### 1. Codechef
+Concept: String / Year digit extraction.
+
+    import java.util.*;
+    import java.lang.*;
+    import java.io.*;
+
+    class Codechef
+    {
+        public static void main (String[] args) throws java.lang.Exception
+        {
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            if(n>=2010 && n<=2099){
+                System.out.print((n%1000));
+            }
+        }
+    }
+
+Sample Input:
+    2024
+Sample Output:
+    24
+Logic & Explanation: If year is between 2010 and 2099, prints last three digits (year % 1000).
+
+### 2. Is Subsequence
+Concept: String, subsequence check.
+
+    import java.util.*;
+    public class isSubSeq{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String str1= sc.nextLine();
+            String str2 = sc.nextLine();
+            int i=0;
+            int j=0;
+            
+            boolean flag = false;
+            while(i<str1.length() && j<str2.length()){
+                if(str1.charAt(i) == str2.charAt(j)){
+                    i++;
+                }
+                j++;
+            }
+            if(i == str1.length())
+                System.out.println("Subsequence");
+            else
+                System.out.println("Not Subsequence");
+        }
+    }
+
+Sample Input:
+    abc
+    ahbgdc
+Sample Output:
+    Subsequence
+Logic & Explanation: Two-pointer check if str1 is a subsequence of str2.
+
+### 3. Longest Palindromic Substring
+Concept: String, skeleton (empty body).
+
+    import java.util.Scanner;
+
+    public class LongestPalindromicSubstring {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String substr[] = new String[100];
+            
+        }
+    }
+
+Logic & Explanation: Skeleton only; reads string and declares substring array but no logic.
+
+### 4. Longest Substring (Practice)
+Concept: String, longest substring without repeating characters (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+
+    public class longestSubstring {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String current = "";
+            int index = -1;
+            int max=0;
+            for(int i=0;i<str.length();i++){
+                index = current.indexOf(str.charAt(i));
+                if(index != -1){
+                    current= current.substring(index+1);
+                }
+                
+                current +=str.charAt(i);
+                max = Math.max(max,current.length());
+            }
+            System.out.println(current +" "+max);
+        }
+    }
+    =======
+    import java.util.Scanner;
+
+    public class longestSubstring {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String current = "";
+            int index = -1;
+            int max=0;
+            for(int i=0;i<str.length();i++){
+                index = current.indexOf(str.charAt(i));
+                if(index != -1){
+                    current= current.substring(index+1);
+                }
+                
+                current +=str.charAt(i);
+                max = Math.max(max,current.length());
+            }
+            System.out.println(current +" "+max);
+        }
+    }
+    >>>>>>> theirs
+
+Sample Input:
+    abcabcbb
+Sample Output:
+    abc 3
+Logic & Explanation: Sliding window to find longest substring without repeating characters; prints the substring and its length.
+
+### 5. Max Char And Freq
+Concept: String, most frequent character (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+
+    public class MaxCharAndFreq {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int count = 0;
+            int max = 0;
+            char max_char = 'a';
+            for (int i = 0; i < str.length(); i++) {
+                count = 1;
+                for (int j = i + 1; j < str.length(); j++) {
+                    if (str.charAt(i) == str.charAt(j))
+                        count++;
+                    if (count > max) {
+                        max = count;
+                        max_char = str.charAt(i);
+                    }
+                }
+            }
+            System.out.println(max_char + " " + max);
+        }
+    }
+    =======
+    import java.util.Scanner;
+
+    public class MaxCharAndFreq {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int count = 0;
+            int max = 0;
+            char max_char = 'a';
+            for (int i = 0; i < str.length(); i++) {
+                count = 1;
+                for (int j = i + 1; j < str.length(); j++) {
+                    if (str.charAt(i) == str.charAt(j))
+                        count++;
+                    if (count > max) {
+                        max = count;
+                        max_char = str.charAt(i);
+                    }
+                }
+            }
+            System.out.println(max_char + " " + max);
+        }
+    }
+    >>>>>>> theirs
+
+Sample Input:
+    hello
+Sample Output:
+    l 2
+Logic & Explanation: Finds the character with the highest frequency using nested loops.
+
+### 6. Replace With Star
+Concept: String, replace vowels with star (merge conflict).
+
+    <<<<<<< ours
+    import java.util.*;
+
+    public class replacewithStar {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String res = "";
+            for (int i = 0; i < str.length(); i++) {
+                if (str.charAt(i) == 'a' || str.charAt(i) == 'e' || str.charAt(i) == 'i' || str.charAt(i) == 'o'
+                        || str.charAt(i) == 'u') {
+                    res += "*";
+                } else
+                    res += str.charAt(i);
+            }
+            System.out.println(res);
+        }
+    }
+    =======
+    import java.util.*;
+
+    public class replacewithStar {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String res = "";
+            for (int i = 0; i < str.length(); i++) {
+                if (str.charAt(i) == 'a' || str.charAt(i) == 'e' || str.charAt(i) == 'i' || str.charAt(i) == 'o'
+                        || str.charAt(i) == 'u') {
+                    res += "*";
+                } else
+                    res += str.charAt(i);
+            }
+            System.out.println(res);
+        }
+    }
+    >>>>>>> theirs
+
+Sample Input:
+    hello
+Sample Output:
+    h*ll*
+Logic & Explanation: Replaces all lowercase vowels (a,e,i,o,u) with '*'.
+
+## TreasureHuntAdventure
+
+### 1. Treasure Hunt Adventure
+Concept: 2D arrays, game with emojis, random board, movement.
+
+    import java.util.*;
+    public class TreasureHuntAdventure{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String truearr[][] = new String[5][5];
+            String coin = "🪙";
+            String snake = "🐍";
+            String trap = "🕳";
+            String key = "🔑";
+            String health_potion = "❤";
+            String shield = "🛡";
+            String clue = "📜";
+            String treasure = "💎";
+            String items[] = {coin, snake, trap, key, health_potion, shield, clue};
+            Random rand = new Random();
+            for(int i = 0; i < 5; i++){
+                for(int j = 0; j < 5; j++){
+                    truearr[i][j] = items[rand.nextInt(items.length)];
+                }
+            }
+            truearr[4][4] = "💎";
+            Boolean Visited[][] = new Boolean[5][5];
+            String ques[][] =new String[5][5];
+            for(int i=0;i<5;i++){
+                for(int j=0;j<5;j++){
+                    ques[i][j] = "❓";
+                }
+            }
+            for(int i=0;i<5;i++){
+                for(int j=0;j<5;j++){
+                    Visited[i][j] = false;
+                }
+            }
+            Visited[4][4]= true;
+
+            // truearr[0][0] = "🧍";
+            int lr =0;
+            int tb = 0;
+            for(int i=0;i<5;i++){
+                for(int j=0;j<5;j++){
+                    if(Visited[i][j] == true){
+                        System.out.print(truearr[i][j]+" ");
+                    }
+                    else if(i == tb && j==lr){
+                        System.out.print("🧍"+" ");
+                    }
+                    else
+                    System.out.print(ques[i][j] +" ");
+                }
+                System.out.println();
+                }
+            while(true){
+                // truearr[tb][lr]="🧍";
+                Visited[tb][lr] = true;
+                char ch = sc.next().charAt(0);
+                switch(ch){
+                    case 'w':
+                       tb--;
+                       break;
+                    case 's':
+                        tb++;
+                        break;
+                    case 'a':
+                        lr--;
+                        break;
+                    case 'd':
+                        lr++;
+                }
+                if(truearr[tb][lr] == coin);
+                Visited[tb][lr] = true;
+                // truearr[tb][lr]="🧍";
+                for(int i=0;i<5;i++){
+                for(int j=0;j<5;j++){
+                    if(i == tb && j==lr){
+                        System.out.print("🧍"+" ");
+                    }
+                    else if(Visited[i][j] == true){
+                        System.out.print(truearr[i][j]+" ");
+                    }
+                     
+                    else
+                    System.out.print(ques[i][j] +" ");
+                }
+                System.out.println();
+                }
+                
+
+            }
+            // System.out.println("🪙");
+            }
+            
+        }
+
+Logic & Explanation: A 5×5 grid adventure game with random items (coins, snakes, traps, keys, etc.); player moves with w/a/s/d, visited cells reveal contents, goal is to reach treasure at (4,4).
+
+## Root Level Files
+
+### 1. Diamondo
+Concept: Pattern, number diamond (root-level file).
+
+    import java.util.Scanner;
+
+    public class diamondo {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int og =n;
+            int a = 1;
+            for (int i = 1 ; i <=n; i++){
+                for(int j=1;j<=n-i;j++){
+                    System.out.print(" ");
+                }
+                a=1;
+                for(int j=1;j<=2*i-1;j++){
+                    System.out.print(a);
+
+                if(a<og){
+                    a++;
+                }
+                else{
+                    a--;
+                    og--;
+                }
+            }
+
+
+                System.out.println();
+            }
+            for (int i = n-1 ; i >0; i--){
+                for(int j=1;j<=n-i;j++){
+                    System.out.print(" ");
+                }
+                for(int j=1;j<=2*i-1;j++){
+                    System.out.print(a);
+                if(a<og){
+                    a++;
+                }
+                else{
+                    a--;
+                    og--;
+                }
+                System.out.println();
+            }
+            
+        }
+    }
+    }
+
+Sample Input:
+    3
+Sample Output:
+      1
+     121
+    12321
+     121
+      1
+Logic & Explanation: Prints a diamond of numbers where each row ascends then descends, with `og` decrementing after midpoint.
+
+### 2. Atm Banking System
+Concept: ATM system with PIN, menu, transactions.
+
+    import java.util.Scanner;
+
+    public class atmbanking {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            boolean flag = true;
+            boolean pinstatus = false;
+            int balance = 0;
+            int trHistory[] = new int[1000];
+            int trindex = 0;
+            while (flag) {
+                int pin = 1234;
+                while (pinstatus == false) {
+                    for (int i = 2; i >= 0; i--) {
+                        int checkpin = sc.nextInt();
+                        if (i == 0) {
+                            System.out.println("Your ATM account is temporarily locked.");
+                            flag = false;
+                            break;
+                        }
+                        if (checkpin != pin) {
+                            System.out.println("Incorrect PIN!");
+                            System.out.println("Attempts Remaining" + i);
+                        }
+                        if (checkpin == pin) {
+                            System.out.println("Login Successful!\n" + "Welcome to ATM Banking System.");
+                            pinstatus = true;
+                            break;
+                        }
+                    }
+
+                }
+                while (flag) {
+                    if (trindex == 10) {
+                        System.out.println("Display transaction history full");
+                        flag = false;
+                        break;
+                    }
+                    System.out.println("=============== ATM MENU ===============\n" + //
+                            "1. Check Balance\n" + //
+                            "2. Deposit Money\n" + //
+                            "3. Withdraw Money\n" + //
+                            "4. Transaction History\n" + //
+                            "5. Exit");
+                    System.out.print("Enter your choice: ");
+                    int menu = sc.nextInt();
+                    switch (menu) {
+                        case 1:
+                            System.out.println("Balance " + balance);
+                            break;
+                        case 2:
+
+                            System.out.print("Enter deposit amount: ");
+                            int depamt = sc.nextInt();
+                            if (depamt <= 0) {
+                                System.out.println("Invalid deposit amount");
+                            } else {
+                                System.out.println("Deposited Amount: " + depamt);
+                                balance += depamt;
+                                trHistory[trindex++] = depamt;
+                                System.out.println("Updated Balance: " + balance);
+                            }
+                            break;
+                        case 3:
+
+                            System.out.print("Enter withdrawal amount: ");
+                            int wdamt = sc.nextInt();
+                            if (wdamt < 0) {
+                                System.out.println("Invalid withdrawal amount");
+                                break;
+                            }
+                            if (wdamt > balance - 500) {
+                                if (wdamt < balance) {
+                                    System.out.println("You are advised to maintain a balance of ₹500");
+                                    break;
+                                }
+                                System.out.println("Insufficient Balance!");
+                                System.out.println("Available Balance:" + balance);
+                                break;
+                            }
+                            if (wdamt > 5000) {
+                                System.out.println("Maximum Withdrawl limit should be within ₹ 5000");
+                                break;
+                            }
+                            System.out.println("Withdrawal Successful!");
+                            System.out.println("Withdrawn Amount: " + wdamt);
+                            balance -= wdamt;
+                            trHistory[trindex++] = -wdamt;
+                            System.out.println("Remaining Balance:" + balance);
+                            break;
+                        case 4:
+                            System.out.println("========== TRANSACTION HISTORY ==========");
+                            for (int j : trHistory) {
+                                if (j == 0) {
+                                    break;
+                                }
+                                if (j > 0) {
+                                    System.out.println("Deposit: " + j);
+                                } else
+                                    System.out.println("Withdraw: " + (j * -1));
+                            }
+                            System.out.println("=========================================");
+                            System.out.println("Current Balance: " + balance);
+                            break;
+
+                        case 5:
+                            System.out.println("Thank you for using our ATM Banking System!\n" + //
+                                    "Have a nice day.");
+                            flag = false;
+                            break;
+                        case 6:
+                            System.out.println("Total Transactions: " + trindex);
+                            int trmax = Integer.MAX_VALUE;
+                            int ttldep = 0;
+                            int ttlwd = 0;
+                            for (int j : trHistory) {
+                                if (j < 0)
+                                    ttlwd += j;
+                                else
+                                    ttldep += j;
+                                if (j < trmax) {
+                                    trmax = j;
+                                }
+                            }
+                            System.out.println("Largest Withdrawl: " + (trmax * (-1)));
+                            System.out.println("Total amount deposited: " + ttldep);
+                            System.out.println("Total amount withdrawn: " + (ttlwd * (-1)));
+                            System.out.println("Available transaction history capacity: " + (10 - trindex));
+                        default:
+                            System.out.println("Invalid Choice! Please select a valid option.");
+                            break;
+                    }
+                }
+
+            }
+        }
+    }
+
+Logic & Explanation: Full ATM banking system with PIN login (3 attempts), deposit/withdraw/balance/history/menu, transaction tracking with ₹500 minimum balance and ₹5000 withdrawal limit.
+
+## Inner Src Files
+
+### 1. Book (bookeg)
+Concept: Classes, book object.
+
+Logic & Explanation: Same as Day 12 Book Eg (see Classes\Day 12\Bookeg.java).
+
+### 2. Book Details (bookeg)
+Concept: Classes, book details.
+
+Logic & Explanation: Same as Day 12 Book Eg.
+
+### 3. Employee
+Concept: Classes, employee (referenced in Main.java).
+
+Logic & Explanation: Employee class referenced by mainapp/Main.java (see Classes\Day 12\ProtectedDemo\src\employee\Employee.java).
+
+### 4. Mainapp Main
+Concept: Classes, main application entry point.
+
+Logic & Explanation: Main application class (see Classes\Day 12\ProtectedDemo\src\mainapp\Main.java).
+
+---
+
