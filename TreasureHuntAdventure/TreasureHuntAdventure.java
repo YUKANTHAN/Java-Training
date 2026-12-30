@@ -2,7 +2,7 @@ import java.util.*;
 public class TreasureHuntAdventure{
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
-        String arr[][] = new String[5][5];
+        String truearr[][] = new String[5][5];
         String coin = "🪙";
         String snake = "🐍";
         String trap = "🕳";
@@ -11,11 +11,14 @@ public class TreasureHuntAdventure{
         String shield = "🛡";
         String clue = "📜";
         String treasure = "💎";
-        for(int i=0;i<5;i++){
-            for(int j=0;j<5;j++){
-                arr[i][j] = "2";
+        String items[] = {coin, snake, trap, key, health_potion, shield, clue};
+        Random rand = new Random();
+        for(int i = 0; i < 5; i++){
+            for(int j = 0; j < 5; j++){
+                truearr[i][j] = items[rand.nextInt(items.length)];
             }
         }
+        truearr[4][4] = "💎";
         Boolean Visited[][] = new Boolean[5][5];
         String ques[][] =new String[5][5];
         for(int i=0;i<5;i++){
@@ -28,15 +31,18 @@ public class TreasureHuntAdventure{
                 Visited[i][j] = false;
             }
         }
+        Visited[4][4]= true;
 
-
-        arr[0][0] = "🧍";
+        // truearr[0][0] = "🧍";
         int lr =0;
         int tb = 0;
         for(int i=0;i<5;i++){
             for(int j=0;j<5;j++){
                 if(Visited[i][j] == true){
-                    System.out.print(arr[i][j]);
+                    System.out.print(truearr[i][j]+" ");
+                }
+                else if(i == tb && j==lr){
+                    System.out.print("🧍"+" ");
                 }
                 else
                 System.out.print(ques[i][j] +" ");
@@ -44,7 +50,7 @@ public class TreasureHuntAdventure{
             System.out.println();
             }
         while(true){
-            arr[tb][lr]="🧍";
+            // truearr[tb][lr]="🧍";
             Visited[tb][lr] = true;
             char ch = sc.next().charAt(0);
             switch(ch){
@@ -60,14 +66,18 @@ public class TreasureHuntAdventure{
                 case 'd':
                     lr++;
             }
+            if(truearr[tb][lr] == coin);
             Visited[tb][lr] = true;
-            arr[tb][lr]="🧍";
+            // truearr[tb][lr]="🧍";
             for(int i=0;i<5;i++){
             for(int j=0;j<5;j++){
-                
-                if(Visited[i][j] == true){
-                    System.out.print(arr[i][j]+" ");
+                if(i == tb && j==lr){
+                    System.out.print("🧍"+" ");
                 }
+                else if(Visited[i][j] == true){
+                    System.out.print(truearr[i][j]+" ");
+                }
+                 
                 else
                 System.out.print(ques[i][j] +" ");
             }

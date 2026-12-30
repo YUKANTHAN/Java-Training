@@ -3874,3 +3874,2848 @@ Sample Output:
     Anagram
 Logic & Explanation: Converts both strings to char arrays, checks char matching and equal length to decide anagram.
 
+## Day 5 Tasks
+
+### 1. Butterfly Number Pattern
+Concept: Nested loops, numbers with spacing.
+
+    import java.util.Scanner;
+
+    public class butterflyNumberPattern {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            for (int i = 1;i<=n;i++){
+                for(int j=1;j<=i;j++){
+                    System.out.print(j);
+                }
+                for(int j =1; j<=2*(n-i); j++){
+                    System.out.print(" ");
+                }
+                for(int j=1; j<=i; j++){
+                    System.out.print(i-j+1);
+                }
+                System.out.println();
+            }
+
+            for (int i = n-1;i>=1;i--){
+                for(int j=1;j<=i;j++){
+                    System.out.print(j);
+                }
+                for(int j =1; j<=2*(n-i); j++){
+                    System.out.print(" ");
+                }
+                for(int j=1; j<=i; j++){
+                    System.out.print(i-j+1);
+                }
+
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    5
+Sample Output:
+    1     1
+    12   21
+    123 321
+    12344321
+    1234554321
+    1234 4321
+    123 321
+    12 21
+    1 1
+Logic & Explanation: Upper half prints ascending then descending numbers with shrinking middle space; lower half mirrors. Forms a butterfly shape of numbers.
+
+### 2. Disarium Number
+Concept: Digit power sum by position.
+
+    import java.util.Scanner;
+    import java.math.*;
+
+    public class disarium {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int og = n;
+            int noOfDigits = 0;
+            double sum = 0;
+            while (og != 0) {
+                noOfDigits++;
+                og /= 10;
+            }
+            og = n;
+            for (int i = noOfDigits; i > 0; i--) {
+                sum = sum + Math.pow((og % 10), i);
+                og /= 10;
+            }
+            if (n == sum)
+                System.out.println("Disarium Number");
+            else
+                System.out.println("Not a Disarium Number");
+        }
+    }
+
+Sample Input:
+    135
+Sample Output:
+    Disarium Number
+Logic & Explanation: Sums each digit raised to its position power (1³+3²+5¹=135), compares to original.
+
+### 3. Factorial Sum Triangle
+Concept: Nested loops, factorial accumulation.
+
+    import java.util.Scanner;
+
+    public class factsumtriangle {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int fact = 1;
+            for (int i = 1; i <= n + 1; i++) {
+                fact = 1;
+                for (int j = 1; j < i; j++) {
+
+                    fact *= j;
+                    System.out.print(fact + " ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    3
+Sample Output:
+    1
+    1 2
+    1 2 6
+Logic & Explanation: Each row prints cumulative factorial values 1!, 1!2!, ... up to row.
+
+### 4. Happy Number
+Concept: Digit square sum iteration.
+
+    import java.util.Scanner;
+
+    public class Happyno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int og = n;
+            int hap = 1;
+            for (int i = 0; i < 1000; i++) {
+                hap = 0;
+                while (og != 0) {
+                    hap = hap + ((og % 10) * (og % 10));
+                    og /= 10;
+
+                }
+                System.out.println(hap);
+                og = hap;
+                if (hap == 1) {
+
+                    break;
+
+                }
+
+            }
+            if (hap == 1) {
+                System.out.println("Happy Number");
+
+            } else
+                System.out.println("Not Happy Number");
+
+        }
+    }
+
+Sample Input:
+    19
+Sample Output:
+    82
+    68
+    100
+    1
+    Happy Number
+Logic & Explanation: Repeatedly sums squares of digits until reaching 1 (happy) or looping (not happy).
+
+### 5. Hourglass Pattern
+Concept: Nested loops, descending then ascending stars.
+
+    import java.util.Scanner;
+
+    public class hourglass {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            for (int i = n; i > 0; i--) {
+                for (int j = n - i; j >= 1; j--) {
+                    System.out.print(" ");
+                }
+                for (int j = 0; j < 2 * i - 1; j++) {
+                    System.out.print("*");
+                }
+                System.out.println();
+            }
+
+            for (int i = 2; i <= n; i++) {
+                for (int j = n - i; j >= 1; j--) {
+                    System.out.print(" ");
+                }
+                for (int j = 0; j < 2 * i - 1; j++) {
+                    System.out.print("*");
+                }
+                System.out.println();
+            }
+        }
+    } 
+
+Sample Input:
+    3
+Sample Output:
+    *****
+     ***
+      *
+     ***
+    *****
+Logic & Explanation: Prints an inverted triangle then a triangle, forming an hourglass.
+
+### 6. Smith Number
+Concept: Digit sum vs prime factor digit sum.
+
+    import java.util.Scanner;
+
+    public class Smithno {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int og = n;
+            int noOfDigits = 0;
+            int sumOfDigits = 0;
+            int sumOfDigitsOfFactors = 0;
+            while (og != 0) {
+                sumOfDigits += og % 10;
+                og /= 10;
+            }
+            og = n;
+            System.out.println(sumOfDigits);
+            // System.out.println("Step1");
+            int i = 2;
+            int factor = 0;
+            while (og != 1) {
+                // System.out.println("Step2");
+
+                if (og % i == 0) {
+                    og /= i;
+                    factor = i;
+                    // System.out.println("Step3");
+                    while (factor != 0) {
+                        sumOfDigitsOfFactors += factor % 10;
+                        factor /= 10;
+                    }
+                } else
+                    i++;
+
+            }
+            // System.out.println("Step4");
+            System.out.println(sumOfDigitsOfFactors);
+            if (sumOfDigits == sumOfDigitsOfFactors)
+                System.out.println("Smith Number");
+            else
+                System.out.println("Not a Smith Number");
+        }
+    }
+
+Sample Input:
+    4
+Sample Output:
+    4
+    4
+    Smith Number
+Logic & Explanation: Compares sum of digits of n with sum of digits of its prime factors.
+
+## Day 7 Tasks
+
+### 1. Alternate Sign
+Concept: Arrays, separate positives and negatives.
+
+    import java.util.Scanner;
+    public class alternatesign {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int neg[] = new int[n];
+            int pos[] = new pos[n];
+            int pos=0;
+            int neg=0;
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            for(int i=0;i<n;i++){
+                if( arr[i]>0){
+                
+                    pos[pos++]=arr[i];
+                
+                }
+                else {
+                    neg[neg++]= arr[i];
+                    
+                }
+                int k=0
+                while(pos<n && neg <n && k<n){
+                    arr[k]= arr[pos++];
+                    arr[k] = arr[neg++];
+                }
+                
+            }
+        }}
+Logic & Explanation: Separates positive and negative numbers into two arrays then interleaves them.
+
+### 2. Array Mirror
+Concept: Arrays, print forward then reverse.
+
+    import java.util.Scanner;
+
+    public class arraymirror {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+            for (int i = 0; i < n; i++)
+                System.out.print(arr[i] + " ");
+            for (int i = n - 1; i >= 0; i--)
+                System.out.print(arr[i] + " ");
+        }
+    }
+
+Sample Input:
+    4
+    1 2 3 4
+Sample Output:
+    1 2 3 4 4 3 2 1
+Logic & Explanation: Prints array elements in order, then prints them in reverse order.
+
+### 3. Boundary Element Extraction
+Concept: Arrays, first and last elements.
+
+    import java.util.Scanner;
+
+    public class boundaryElementExtraction {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new int[n];
+            int a = 2;
+            if (n < 2)
+                a = 1;
+            int res[] = new int[a];
+            for (int i = 0; i < n; i++)
+                arr[i] = sc.nextInt();
+
+            res[0] = arr[0];
+            res[a - 1] = arr[n - 1];
+            for (int i = 0; i < a; i++)
+                System.out.print(res[i] + " ");
+        }
+    }
+
+Sample Input:
+    5
+    10 20 30 40 50
+Sample Output:
+    10 50
+Logic & Explanation: Prints the first and last element of the array.
+
+### 4. Boundary Element Extraction Two D
+Concept: 2D arrays, border elements.
+
+    import java.util.*;
+    public class BoundaryElementExtractionTwoD{
+        public static void main(String[] args) {
+            Scanner sc =new Scanner(System.in);
+            int n= sc.nextInt();
+            int m= sc.nextInt();
+            int arr[][] = new int[n][m];
+            for(int i=0;i<n;i++)
+                for(int j=0;j<m;j++)
+                    arr[i][j]=sc.nextInt();
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    if(i==0 || i==n-1)
+                        System.out.print(arr[i][j]+" ");
+                    else if(j==0 || j==m-1)
+                        System.out.print(arr[i][j]+" ");
+                    else
+                        System.out.print("   ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    3 3
+    1 2 3
+    4 5 6
+    7 8 9
+Sample Output:
+    1 2 3
+    4   6
+    7 8 9
+Logic & Explanation: Prints only boundary elements of a 2D array, spaces inside.
+
+### 5. Identity Matrix
+Concept: 2D arrays, diagonal check.
+
+    import java.util.*;
+    public class IdentityMatrix{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n=sc.nextInt();
+            int m = sc.nextInt();
+            int arr[][] = new int[n][m];
+            for(int i=0;i<n;i++)
+                for(int j=0;j<m;j++)
+                    arr[i][j]= sc.nextInt();
+            boolean flag = false;
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    if(i == j ){
+                    if( arr[i][j]==1)
+                        flag = true;
+                    else 
+                        flag = false;
+                    }
+                }
+            }
+            if(flag == true)
+                System.out.println("Identity Matrix");
+            else
+                System.out.println("Not an Identity Matrix");     
+        }
+    }
+
+Sample Input:
+    3 3
+    1 0 0
+    0 1 0
+    0 0 1
+Sample Output:
+    Identity Matrix
+Logic & Explanation: Checks if all diagonal elements are 1 and implies it is an identity matrix.
+
+### 6. Max Product
+Concept: Arrays, nested loop product.
+
+    import java.util.*;
+    public class MaxProd{
+
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n=sc.nextInt();
+            int arr[] = new int[n];
+            for(int i=0;i<n;i++)
+                arr[i]=sc.nextInt();
+            int max=1;
+            for(int i=0;i<n;i++){
+                for(int j=i+1;j<n;j++){
+                    if(max<arr[i]*arr[j])
+                        max=arr[i]*arr[j];
+            }
+        }
+        System.out.println(max);
+    }}
+Logic & Explanation: Finds the maximum product of any two distinct elements in the array.
+
+### 7. Rotate Left By K
+Concept: Arrays, rotation (incomplete skeleton).
+
+    import java.util.*;
+    public class rotateLeftByK{
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int arr[] = new arr[n];
+            for(int i=0;i<n;i++)
+                arr[i]= sc.nextInt();
+            int k=sc.nextInt();
+            int temp=0;
+            for(int i=0;i<n-1;i++){
+                for(int j=0;j<k;j++){
+                    
+                }
+            }
+        }
+    }
+Logic & Explanation: Skeleton for left rotation of array by k positions (inner loop empty).
+
+### 8. Row With Max Sum
+Concept: 2D arrays, row sum comparison.
+
+    import java.util.*;
+    public class RowWithMaxSum{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n=sc.nextInt();
+            int m=sc.nextInt();
+            int arr[][]= new int[n][m];
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    arr[i][j]= sc.nextInt();
+                }
+            }
+            int max=Integer.MIN_VALUE;
+            int sum=0;
+            int row=0;
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                 System.out.println(arr[i][j]+" ");
+                }
+                System.out.println();
+            }
+            for(int i = 0;i<n;i++){
+                sum = 0;
+                for(int j=0;j<n;j++){
+                    sum+=arr[i][j];
+                }
+                //System.out.println(sum);
+                if(sum>max){
+                    max=sum;
+                    row=i+1;
+                }
+            }
+            System.out.println(row);
+            System.out.println(max);
+        }
+    }
+
+Sample Input:
+    3 3
+    1 2 3
+    4 5 6
+    7 8 9
+Sample Output:
+    3
+    24
+Logic & Explanation: Computes sum of each row and prints the row number with maximum sum.
+
+### 9. Search Two D
+Concept: 2D arrays, linear search for element.
+
+    import java.util.*;
+    public class searchTwoD{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int m= sc.nextInt();
+            int arr[][] = new int[n][m];
+            for(int i=0;i<n;i++)
+                for(int j=0;j<m;j++)
+                    arr[i][j]= sc.nextInt();
+            int k =sc.nextInt();
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    if(arr[i][j]==k){
+                        System.out.println("Row: "+(i+1));
+                        System.out.println("Column: "+(j+1));
+                    }
+                }
+            }
+        }
+    }
+
+Sample Input:
+    2 2
+    1 2
+    3 4
+    3
+Sample Output:
+    Row: 2
+    Column: 1
+Logic & Explanation: Searches for element k in a 2D array and prints its 1-based row and column.
+
+### 10. Sum Of Each Row
+Concept: 2D arrays, per-row sum.
+
+    import java.util.*;
+    public class sumOfEachRow{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n=sc.nextInt();
+            int m=sc.nextInt();
+            int arr[][]= new int[n][m];
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    arr[i][j]= sc.nextInt();
+                }
+            }
+            int sum=0;
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                 System.out.println(arr[i][j]+" ");
+                }
+                System.out.println();
+            }
+            for(int i = 0;i<n;i++){
+                sum = 0;
+                for(int j=0;j<n;j++){
+                    sum+=arr[i][j];
+                }
+                System.out.println(sum);
+            }
+        }
+    }
+
+Sample Input:
+    2 2
+    1 2
+    3 4
+Sample Output:
+    3
+    7
+Logic & Explanation: Computes and prints sum of each row in a 2D array.
+
+### 11. Zero Matrix Transformation
+Concept: 2D arrays, zero row/column propagation.
+
+    import java.util.*;
+    public class ZeroMatrixTransformation{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            int m = sc.nextInt();
+            int arr[][]=new int[n][m];
+            for(int i=0;i<n;i++)
+                for(int j=0;j<m;j++)
+                    arr[i][j]= sc.nextInt();
+            int a = 0;
+            int b=0;
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    if(arr[i][j]==0){
+                           a=i;
+                           b=j;
+                    }
+                }
+            }
+            for(int i=0;i<n;i++)
+                arr[i][b]=0;
+            for(int j=0;j<m;j++)
+                arr[a][j]=0;
+            
+            for(int i=0;i<n;i++){
+                for(int j=0;j<m;j++){
+                    System.out.print(arr[i][j]+" ");
+                }
+                System.out.println();
+            }
+        }
+    }
+
+Sample Input:
+    3 3
+    1 2 3
+    4 0 6
+    7 8 9
+Sample Output:
+    1 0 3
+    0 0 0
+    7 0 9
+Logic & Explanation: Sets entire row and column to zero wherever a zero element is found.
+
+## Day 8 Tasks
+
+### 1. Anagram
+Concept: String arrays, sort and compare.
+
+    import java.util.*;
+
+    public class anagram {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str1= sc.nextLine();
+            String str2 = sc.nextLine();
+            char str1arr[] = str1.toCharArray();
+            char str2arr[] = str2.toCharArray();
+            Arrays.sort(str1arr);
+            Arrays.sort(str2arr);
+            boolean flag = true;        
+            System.out.println(str1arr);
+            System.out.println(str2arr);
+            if(str1arr.length != str2arr.length)
+                flag = false;
+            for(int i =0;i<str1arr.length-1;i++){
+                if(flag==false)
+                        break;
+            
+                
+                
+                if(str1arr[i]!=str2arr[i]){
+                        flag= false;
+                        break;
+                    }
+                
+            }
+            if(flag == true)
+                System.out.println("Anagrams");
+            else
+                System.out.println("Not Anagrams");
+        }
+    }
+
+Sample Input:
+    listen
+    silent
+Sample Output:
+    [eilnst]
+    [eilnst]
+    Anagrams
+Logic & Explanation: Sorts both char arrays and compares them character by character.
+
+### 2. Char Frequency
+Concept: String, toCharArray, visited flag, count occurrences.
+
+    import java.util.Scanner;
+
+    public class charfreq {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            char strarr[] = str.toCharArray();
+            boolean visited[] = new boolean[strarr.length];
+            int count = 0;
+            for (int i = 0; i < strarr.length; i++) {
+                if (visited[i] == true)
+                    continue;
+                count = 1;
+                for (int j = i + 1; j < strarr.length; j++) {
+                    if (strarr[i] == strarr[j]) {
+                        count++;
+                        visited[j] = true;
+                    }
+                }
+                visited[i] = true;
+                System.out.println(strarr[i] + " - " + count);
+            }
+        }
+    }
+
+Sample Input:
+    hello
+Sample Output:
+    h - 1
+    e - 1
+    l - 2
+    o - 1
+Logic & Explanation: Counts frequency of each character using a visited flag array.
+
+### 3. Duplicate
+Concept: String, remove duplicate characters.
+
+    import java.util.Scanner;
+
+    public class duplicate {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            char a[] = str.toCharArray();
+            boolean visited[] = new boolean[a.length];
+            for (int i = 0; i < a.length; i++) {
+                if (visited[i] == true)
+                    continue;
+                for (int j = i + 1; j < a.length; j++) {
+
+                    if (a[i] == a[j]) {
+                        visited[j] = true;
+                    }
+                }
+
+            }
+            for (int i = 0; i < a.length; i++) {
+                if (visited[i] == false)
+                    System.out.print(a[i]);
+            }
+        }
+    }
+
+Sample Input:
+    hello
+Sample Output:
+    helo
+Logic & Explanation: Marks duplicate characters as visited, prints only unvisited (first occurrence) characters.
+
+### 4. First Non Repeating Char
+Concept: String, visited flag, count occurrences.
+
+    import java.util.Scanner;
+
+    public class firstNonRepeatingChar {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            char strarr[] = str.toCharArray();
+            boolean visited[] = new boolean[strarr.length];
+            char nonrpt[] = new char[strarr.length];
+            int count = 0;
+            for (int i = 0; i < strarr.length; i++) {
+                if (visited[i] == true) {
+                    continue;
+                }
+                count = 1;
+                for (int j = i + 1; j < strarr.length; j++) {
+                    if (strarr[i] == strarr[j]) {
+                        count++;
+                        visited[i] = true;
+                        visited[j] = true;
+                        break;
+                    }
+
+                }
+                visited[i] = true;
+                if (count == 1) {
+                    nonrpt[0] = strarr[i];
+                    break;
+                }
+            }
+            System.out.println(nonrpt[0]);
+        }
+    }
+
+Sample Input:
+    hello
+Sample Output:
+    h
+Logic & Explanation: Finds the first character that appears only once in the string.
+
+### 5. Rev Each Word
+Concept: String, reverse each word individually.
+
+    import java.util.Scanner;
+
+    public class revEachWord {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            Scanner words = new Scanner(str);
+
+            while (words.hasNext()) {
+                String word = words.next();
+                char[] strarr = word.toCharArray();
+                for (int i = strarr.length - 1; i >= 0; i--) {
+                    System.out.print(strarr[i]);
+                }
+                if (words.hasNext())
+                    System.out.print(" ");
+            }
+
+        }
+    }
+
+Sample Input:
+    hello world
+Sample Output:
+    olleh dlrow
+Logic & Explanation: Splits string into words, reverses each word's characters, prints with spaces.
+
+## Day 9
+
+### 1. Char Replacement
+Concept: String, replace character.
+
+    import java.util.*;
+
+    public class charReplacement {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            StringBuilder res = new StringBuilder();
+            char ch = sc.next().charAt(0);
+            char chr = sc.next().charAt(0);
+            for(int i=0;i<str.length();i++){
+                if(str.charAt(i)== ch)
+                    res.append(chr);
+                else
+                    res.append(str.charAt(i));
+            }
+            System.out.println(res);
+        }
+    }
+
+Sample Input:
+    hello
+    l
+    x
+Sample Output:
+    hexxo
+Logic & Explanation: Replaces all occurrences of one character with another using StringBuilder.
+
+### 2. Char Replacement My Approach
+Concept: StringBuilder, replace character.
+
+    import java.util.Scanner;
+
+    public class charReplacementMyApproach {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            StringBuilder res = new StringBuilder(str);
+            String a = sc.nextLine();
+            String b = sc.nextLine();
+            for (int i=0;i<str.length();i++){
+                if(str.charAt(i) ==a.charAt(0))
+                    res.replace(i,i+1,b);
+            }
+            
+            System.out.println(res);
+        }
+    }
+
+Sample Input:
+    hello
+    l
+    x
+Sample Output:
+    hexxo
+Logic & Explanation: Uses StringBuilder.replace to substitute target character with replacement.
+
+### 3. Str Comp
+Concept: StringBuilder, compress consecutive characters.
+
+    import java.util.Scanner;
+
+    public class strcomp {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            StringBuilder res = new StringBuilder();
+            int count = 1;
+          
+            for(int i = 0 ;i<str.length();i++){
+                
+
+                if(i<str.length()-1  &&str.charAt(i)==str.charAt(i+1) ) {
+                    count++;
+                }
+                else{
+
+                    res.append(str.charAt(i));
+                    res.append(count);
+                    count = 1;
+                }
+            }
+            System.out.println(res);  
+        }
+    }
+
+Sample Input:
+    aaabbc
+Sample Output:
+    a3b2c1
+Logic & Explanation: Compresses string by appending character followed by its consecutive count.
+
+### 4. Str Rotation
+Concept: String, check if one string is rotation of another.
+
+    import java.util.*;
+
+    import javax.swing.SpringLayout;
+
+    public class StrRotation {
+        public static void main(String[] args) {
+            Scanner sc= new Scanner(System.in);
+            String str = sc.nextLine();
+            String str2 = sc.nextLine();
+            char strb1[] = str.toCharArray();
+            char strb2[] = str2.toCharArray();
+            int n = str.length();
+            boolean flag = false;
+
+            for(int i=0;i<n;i++){
+                int j=0;
+                for(j=0;j<n;j++){
+                    if(str.charAt((i+j)%n) == str2.charAt(i)){
+                        break;
+                    }
+                    if(j==n);
+                        
+                }
+            }
+
+
+            
+            if(flag == true)
+                System.out.println("Rotation");
+            else
+                System.out.println("Not Rotation");
+
+
+
+        }
+    }
+
+Sample Input:
+    abcd
+    cdab
+Sample Output:
+    Not Rotation
+Logic & Explanation: Attempts to check string rotation via modular indexing (flag logic incomplete).
+
+## Day 10 - Methods
+
+### 1. Coprime
+Concept: Methods, divisor comparison.
+
+    import java.util.Scanner;
+
+    public class Coprime {
+        static boolean coprime(int a, int b){
+            int arra[] = new int[a/2];
+            int arrb[] = new int[b/2];
+            int arra_index = 0;
+            int arrb_index = 0;
+            if(Math.abs(a-b) == 1)
+                return true;
+            
+
+            for(int i=1;i<=a;i++){
+                if(a%i==0){
+                    arra[arra_index++] = i;
+                }
+            }
+            for(int i=1;i<=b;i++){
+                if(b%i==0){
+                    arrb[arrb_index++]=i;
+                }
+            }
+            for(int i=1;i<arra.length;i++){
+                for(int j=1;j<arrb.length;j++){
+                    if(arra[i] == arrb[j]){
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int a =sc.nextInt();
+            int b= sc.nextInt();
+            // boolean res = coprime(a, b);
+            if(coprime(a,b)){
+                System.out.println("Coprime");
+            }
+            else
+                System.out.println("Not Coprime");
+
+        }
+    }
+
+Sample Input:
+    14 15
+Sample Output:
+    Coprime
+Logic & Explanation: Checks if two numbers share any common divisor other than 1.
+
+### 2. Factorial
+Concept: Methods, recursion.
+
+    import java.util.Scanner;
+
+    public class Factorial {
+        int fact(int x){
+            if(x == 0|| x==1)
+                return 1;
+            else
+            return fact(x-1)*x;
+        }
+        public  static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int a = sc.nextInt();
+            Factorial obj = new Factorial();
+            int b= obj.fact(a);
+            System.out.println(b);
+        }
+        
+    }   
+
+Sample Input:
+    5
+Sample Output:
+    120
+Logic & Explanation: Computes factorial using a recursive instance method.
+
+### 3. Happy Number
+Concept: Methods, static helper.
+
+    import java.util.Scanner;
+
+    public class HappyNo {
+        static int happy(int n ){
+            int sum = 0;
+            while(n>0){
+                sum+=(n%10)*(n%10);
+                n/=10;
+            }
+            return sum;
+
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n= sc.nextInt();
+            while(n!=1 & n!=4){
+                n=happy(n);
+            }
+            if(n==1)
+                System.out.println("Happy Number");
+            else
+                System.out.println("Not Happy Number");
+        }
+    }
+
+Sample Input:
+    19
+Sample Output:
+    Happy Number
+Logic & Explanation: Repeatedly applies digit-square-sum until reaching 1 or 4.
+
+### 4. Happy Number My Approach
+Concept: Methods, instance method with loop.
+
+    import java.util.Scanner;
+
+    public class HappyNoMyApproach {
+        void happy(int a){
+            int og = a;
+                int hap =1;
+            for(int i =0;i<1000;i++){
+                hap =0;
+                while(og!=0){
+                    hap=hap+((og%10)*(og%10));
+                    og/=10;
+                }
+                System.out.println(hap);
+                og = hap;
+                if(hap == 1)
+                    break;
+
+            }
+            if(hap == 1){
+                System.out.println("Happy Number");
+            }
+            else
+                System.out.println("Not Happy Number");
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n  = sc.nextInt();
+            HappyNo obj = new HappyNo();
+            obj.happy(n);
+        }
+    }
+
+Sample Input:
+    19
+Sample Output:
+    82
+    68
+    100
+    1
+    Happy Number
+Logic & Explanation: Prints intermediate happy-number sums, uses a separate class instance method.
+
+### 5. Longest Substring
+Concept: Methods, sliding window without repeating characters.
+
+    import java.util.*;
+    public class longestSubstring{
+        
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String current = "";
+            int max = 0;
+            int index =-1;
+            for(int i=0;i<str.length();i++){
+                char ch = str.charAt(i);
+                index = current.indexOf(ch);
+                if(index!=-1){
+                    current = current.substring(index+1);
+                }
+                current+=ch;
+                max = Math.max(max , current.length());
+            }
+            System.out.println(max);
+
+
+
+        }}
+
+Sample Input:
+    abcabcbb
+Sample Output:
+    3
+Logic & Explanation: Finds length of longest substring without repeating characters using sliding window.
+
+### 6. SubSequence
+Concept: Methods, two-pointer subsequence check.
+
+    import java.util.Scanner;
+
+    public class SubSequence {
+        static boolean SubSequence(String a, String b){
+            int i=0;
+            int j=0;
+            while(i<a.length() && j<b.length()){
+                if(a.charAt(i) == b.charAt(j)){
+                    i++;
+                }
+                j++;
+            }
+            if(i==a.length())
+                return true;
+            else 
+                return false;
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String a= sc.nextLine();
+            String b = sc.nextLine();
+            boolean flag = SubSequence(a,b);
+            if(flag == true)
+                System.out.println("Subsequence");
+            else
+                System.out.println("Not Subsequence");
+        }
+    }
+
+Sample Input:
+    abc
+    ahbgdc
+Sample Output:
+    Subsequence
+Logic & Explanation: Checks if string a is a subsequence of string b using two pointers.
+
+### 7. SubSequence My Approach
+Concept: Methods, nested loop subsequence check.
+
+    import java.util.Scanner;
+
+    public class SubSequenceMyApproach {
+
+
+        static boolean SubSequence(String a , String b){
+            boolean flag = false;
+            for(int i=0;i<b.length();i++){
+                for(int j=0;j<a.length();j++){
+                    if(b.charAt(i) != a.charAt(j)){
+                        flag = false;
+                        break;
+                    }
+                    else
+                        flag = true;
+                }
+            }
+            return flag;
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String  a= sc.nextLine();
+            String b = sc.nextLine();
+            boolean flag = SubSequence(a,b);
+            
+            if(flag == true)
+                System.out.println("SubSequence");
+            else
+                System.out.println("Not SubSequence");
+        }
+    }
+
+Sample Input:
+    abc
+    ahbgdc
+Sample Output:
+    Not SubSequence
+Logic & Explanation: Attempts subsequence check with nested loops (flag logic is flawed).
+
+### 8. SubStrings
+Concept: Methods, print all substrings.
+
+    import java.util.Scanner;
+
+    public class SubStrings {
+         
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            for(int i=0;i<str.length()+str.length();i++){
+                for(int j=i+1;j<str.length()+1;j++){
+                    for(int k =i;k<j;k++){
+                        System.out.print(str.charAt(k));
+                    }
+                    // System.out.print(str.substring(i, j));
+                    System.out.println();
+                    
+                }
+                
+            }
+        }
+    }
+
+Sample Input:
+    abc
+Sample Output:
+    a
+    ab
+    abc
+    ...
+Logic & Explanation: Prints all possible substrings using three nested loops.
+
+### 9. Two Sum
+Concept: Methods, find indices of pair summing to target.
+
+    import java.util.Scanner;
+
+    public class TwoSum {
+         static int[] twosum(int arr[],int target){
+            for(int i =0;i<arr.length;i++)
+                System.out.print(arr[i]+" ");
+            System.out.println();
+            int a[] = new int[2];
+            for(int i=0;i<arr.length;i++){
+                for(int j=i+1;j<arr.length;j++){
+                    if(arr[i]+arr[j] == target){
+                        a[0]=i;
+                        a[1]=j;
+                }
+            }
+        }
+            return a;
+    }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n =sc.nextInt();
+            int arr[] = new int[n];
+            // TwoSum obj = new TwoSum();
+            for(int i =0 ;i<n;i++)
+                arr[i] = sc.nextInt();
+            int search = sc.nextInt();
+            
+            int[] result=twosum(arr,search);
+            System.out.println(result[0]+","+result[1]);
+        }
+    }
+
+Sample Input:
+    4
+    2 7 11 15
+    9
+Sample Output:
+    2 7 11 15 
+    0,1
+Logic & Explanation: Finds indices of two numbers that add up to target using nested loops.
+
+## Day 10 Tasks
+
+### 1. ATM Operations
+Concept: Static methods, switch-case menu.
+
+    import java.util.Scanner;
+
+    public class ATMOperations {
+        static double balance;
+        static Scanner sc = new Scanner(System.in);
+
+        static void displayMenu() {
+            System.out.println("1. Check Balance");
+            System.out.println("2. Deposit");
+            System.out.println("3. Withdraw");
+        }
+
+        static void checkBalance() {
+            System.out.println("Balance: " + balance);
+        }
+
+        static void deposit() {
+            double amount = sc.nextDouble();
+            balance += amount;
+            System.out.println("Deposited: " + amount);
+        }
+
+        static void withdraw() {
+            double amount = sc.nextDouble();
+            if (amount > balance) {
+                    System.out.println("Insufficient balance");
+            } else {
+                balance -= amount;
+                System.out.println("Withdrawn: " + amount);
+            }
+        }
+
+        public static void main(String[] args) {
+            System.out.println("Enter Balance: ");
+            balance = sc.nextDouble();
+            int n = sc.nextInt();
+            while (n > 0) {
+                int choice = sc.nextInt();
+                switch (choice) {
+                    case 1:
+                        checkBalance();
+                        break;
+                    case 2:
+                        deposit();
+                        break;
+                    case 3:
+                        withdraw();
+                        break;
+                }
+            }
+        }
+    }
+
+Sample Input:
+    1000
+    3
+    1
+    2
+    500
+    3
+    200
+Sample Output:
+    Balance: 1000.0
+    Deposited: 500.0
+    Withdrawn: 200.0
+Logic & Explanation: Simple ATM menu with check balance, deposit, and withdraw using static methods.
+
+### 2. Binary To Decimal
+Concept: Methods, base conversion.
+
+    import java.util.Scanner;
+
+    public class binaryToDecimal {
+        static int binaryToDecimal(int binary) {
+            int decimal = 0;
+            int base = 1;
+            while (binary > 0) {
+                int lastDigit = binary % 10;
+                decimal += lastDigit * base;
+                base *= 2;
+                binary /= 10;
+            }
+            return decimal;
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int binary = sc.nextInt();
+            System.out.println(binaryToDecimal(binary));
+        }
+    }
+
+Sample Input:
+    101
+Sample Output:
+    5
+Logic & Explanation: Converts binary input to decimal using positional powers of 2.
+
+### 3. Find LCM
+Concept: Methods, GCD recursion, LCM of array.
+
+    import java.util.Scanner;
+
+    public class findLCM {
+        static int gcd(int a, int b) {
+            if (b == 0)
+                return a;
+            return gcd(b, a % b);
+        }
+        static int findLCM(int a, int b) {
+            return (a / gcd(a, b)) * b;
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int[] arr = new int[n];
+            for (int i = 0; i < n; i++) {
+                arr[i] = sc.nextInt();
+            }
+            int lcm = arr[0];
+            for (int i = 1; i < n; i++) {
+                lcm = findLCM(lcm, arr[i]);
+            }
+            System.out.println(lcm);
+        }
+    }
+
+Sample Input:
+    3
+    4 6 8
+Sample Output:
+    24
+Logic & Explanation: Computes LCM of an array using GCD-based LCM formula iteratively.
+
+### 4. Find Most Frequent Character
+Concept: Methods, frequency array of size 256.
+
+    import java.util.Scanner;
+
+    public class findMostFrequentCharacter {
+        static void findMostFrequentCharacter(String s) {
+            int[] freq = new int[256];
+            for (int i = 0; i < s.length(); i++) {
+                freq[s.charAt(i)]++;
+            }
+            int maxFreq = 0;
+            char result = 0;
+            for (int i = 0; i < s.length(); i++) {
+                if (freq[s.charAt(i)] > maxFreq) {
+                    maxFreq = freq[s.charAt(i)];
+                    result = s.charAt(i);
+                }
+            }
+            System.out.println(result + " " + maxFreq);
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String s = sc.nextLine();
+            findMostFrequentCharacter(s);
+        }
+    }
+
+Sample Input:
+    hello
+Sample Output:
+    l 2
+Logic & Explanation: Counts character frequencies using an array and prints the most frequent one.
+
+### 5. Is Neon
+Concept: Methods, square digit sum comparison.
+
+    import java.util.Scanner;
+
+    public class isNeon {
+        static int calculateSquare(int n) {
+            return n * n;
+        }
+        static int sumOfDigits(int n) {
+            int sum = 0;
+            while (n > 0) {
+                sum += n % 10;
+                n /= 10;
+            }
+            return sum;
+        }
+        static boolean isNeon(int n) {
+            int square = calculateSquare(n);
+            return sumOfDigits(square) == n;
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            if (isNeon(n)) {
+                System.out.println("Neon Number");
+            } else {
+                System.out.println("Not Neon Number");
+            }
+        }
+    }
+
+Sample Input:
+    9
+Sample Output:
+    Neon Number
+Logic & Explanation: A neon number's digit sum of its square equals the original number (9²=81, 8+1=9).
+
+### 6. Long Common Prefix
+Concept: Methods, common prefix across strings (buggy).
+
+    import java.util.*;
+
+    public class longCommonPrefix {
+        public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        n+=1;
+        StringBuilder res =new StringBuilder();
+        String[] StrArr = new String[n];
+        for(int i=0;i<n;i++){
+            StrArr[i] = sc.nextLine();
+        }
+        for(int i=0;i<StrArr.length;i++){
+        for(int j=0;j<StrArr[i].length();j++){
+                for(int k=0;k<StrArr[i+1].length();k++){
+                    if(StrArr[i].charAt(j)== StrArr[i+1].charAt(k)){
+
+                        res.append(StrArr[0].charAt(j));
+
+                    }
+                }
+            }
+        }
+
+        for(int i =0;i<StrArr.length;i++)
+            System.out.println(StrArr[i]+" ");
+        System.out.println(res);
+        
+
+    }
+    }
+Logic & Explanation: Attempts to find common prefix among input strings (contains array bounds bug).
+
+### 7. Longest Substring (Tasks)
+Concept: Methods, longest substring without repeats (alternate buggy version).
+
+    import java.util.*;
+    public class longestSubstring{
+        static  void Longsub(StringBuilder str){
+            StringBuilder str2 = new StringBuilder();
+            int i=0;
+            int j=0;
+            while(i!=str.length()){
+            boolean flag = true;
+            while(flag == true){
+                if(i==str.length()-1){
+                flag = false;
+                }
+                str2.append(str.charAt(i++));
+            }
+            for (int z=0;z<100;z++){
+            for(int k=0;k<str2.length();k++){
+                for(int l=k+1;l<str2.length();l++){
+                    if(str2.charAt(k)==str2.charAt(l)){
+                        str2.deleteCharAt(k);
+                    }
+                }
+            }
+            }
+            System.out.println(str2);
+            System.out.println(str2.length());
+        }
+        // public static void main(String[] args){
+        //     Scanner sc = new Scanner(System.in);
+        //     String st = sc.nextLine();
+        //     StringBuilder str = new StringBuilder(st);
+        //     Longsub(str);
+        // }
+    }
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String st = sc.nextLine();
+            StringBuilder str = new StringBuilder(st);
+            Longsub(str);
+        }}
+
+Sample Input:
+    abcabcbb
+Sample Output:
+    abc
+    3
+Logic & Explanation: Attempts longest-unique-substring with a deletion-based approach.
+
+### 8. Print Primes
+Concept: Methods, primality test on array.
+
+    import java.util.Scanner;
+
+    public class printPrimes {
+        static boolean isPrime(int n) {
+            if (n < 2)
+                return false;
+            for (int i = 2; i * i <= n; i++) {
+                if (n % i == 0)
+                    return false;
+            }
+            return true;
+        }
+        static void printPrimes(int[] arr) {
+            boolean found = false;
+            for (int i = 0; i < arr.length; i++) {
+                if (isPrime(arr[i])) {
+                    if (found)
+                        System.out.print(" ");
+                    System.out.print(arr[i]);
+                    found = true;
+                }
+            }
+            if (!found)
+                System.out.print(-1);
+            System.out.println();
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int[] arr = new int[n];
+            for (int i = 0; i < n; i++) {
+                arr[i] = sc.nextInt();
+            }
+            printPrimes(arr);
+        }
+    }
+
+Sample Input:
+    5
+    1 2 3 4 5
+Sample Output:
+    2 3 5
+Logic & Explanation: Filters and prints prime numbers from an input array.
+
+### 9. Shopping Cart
+Concept: Methods, subtotal/discount/final bill calculation.
+
+    import java.util.Scanner;
+
+    public class ShoppingCart {
+        static double calculateSubtotal(int[] quantity, double[] price, int n) {
+            double subtotal = 0;
+            for (int i = 0; i < n; i++) {
+                subtotal += quantity[i] * price[i];
+            }
+            return subtotal;
+        }
+        static double calculateDiscount(double subtotal) {
+            if (subtotal < 1000)
+                return 0;
+            else if (subtotal < 5000)
+                return subtotal * 0.05;
+            else
+                return subtotal * 0.10;
+        }
+        static double calculateFinalBill(double subtotal, double discount) {
+            return subtotal - discount;
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int n = sc.nextInt();
+            int[] quantity = new int[n];
+            double[] price = new double[n];
+            for (int i = 0; i < n; i++) {
+                quantity[i] = sc.nextInt();
+                price[i] = sc.nextDouble();
+            }
+            double subtotal = calculateSubtotal(quantity, price, n);
+            double discount = calculateDiscount(subtotal);
+            double finalBill = calculateFinalBill(subtotal, discount);
+            System.out.printf("Subtotal: %.2f\n", subtotal);
+            System.out.printf("Discount: %.2f\n", discount);
+            System.out.printf("Final Bill: %.2f\n", finalBill);
+        }
+    }
+
+Sample Input:
+    2
+    2 10.0
+    3 20.0
+Sample Output:
+    Subtotal: 80.00
+    Discount: 0.00
+    Final Bill: 80.00
+Logic & Explanation: Computes subtotal, applies tiered discount, and prints final bill.
+
+### 10. Transpose Matrix
+Concept: Methods, matrix transpose.
+
+    import java.util.Scanner;
+
+    public class transposeMatrix {
+        static void transposeMatrix(int[][] mat, int m, int n) {
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < m; j++) {
+                    if (j > 0)
+                        System.out.print(" ");
+                    System.out.print(mat[j][i]);
+                }
+                System.out.println();
+            }
+        }
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int m = sc.nextInt();
+            int n = sc.nextInt();
+            int[][] mat = new int[m][n];
+            for (int i = 0; i < m; i++) {
+                for (int j = 0; j < n; j++) {
+                    mat[i][j] = sc.nextInt();
+                }
+            }
+            transposeMatrix(mat, m, n);
+        }
+    }
+
+Sample Input:
+    2 3
+    1 2 3
+    4 5 6
+Sample Output:
+    1 4
+    2 5
+    3 6
+Logic & Explanation: Transposes an m×n matrix by swapping rows and columns.
+
+## Day 11 - Classes
+
+### 1. Constructor Eg
+Concept: Classes, constructor chaining with this().
+
+    public class Student {
+
+        Student(){
+            this(101);
+            System.out.println("Statement 3");
+        }
+        Student(int id){
+            this(101,"Yukanthan");
+            System.out.println("Statement 2");
+        }
+        Student(int id,String Str){
+            System.out.println(id+","+Str);
+            System.out.println("Statement 1");
+        }
+    }
+    public class ConstructorEg {
+        public static void main(String[] args) {
+            Student s = new Student();
+        }
+    }
+
+Sample Output:
+    101,Yukanthan
+    Statement 1
+    Statement 2
+    Statement 3
+Logic & Explanation: Demonstrates constructor chaining where each constructor calls another via this().
+
+### 2. Getter Setter
+Concept: Classes, encapsulation marker (incomplete methods).
+
+    <<<<<<< ours
+    public class Student{
+        int marks;
+
+        
+    }
+    public class getterSetter {
+        public static void main(String[] args) {
+            Student s  = new Student();
+            s.setMarks(80);
+            System.out.println("Student Marks "+s.getMarks());
+            s.setMarks(150);
+        }
+    }
+    =======
+    public class Student{
+        int marks;
+
+        
+    }
+    public class getterSetter {
+        public static void main(String[] args) {
+            Student s  = new Student();
+            s.setMarks(80);
+            System.out.println("Student Marks "+s.getMarks());
+            s.setMarks(150);
+        }
+    }
+    >>>>>>> theirs
+
+Logic & Explanation: Shows git merge conflict markers; references getter/setter methods that are not defined.
+
+### 3. Student
+Concept: Classes, object composition with Library class.
+
+    // import java.nio.channels.Pipe.SourceChannel;
+    import java.util.*;
+
+    public class Stud{
+        int rollno;
+        String name;
+        int marks;
+        Library lb = new Library();
+        void displayStudents(String area){
+            
+            System.out.println("Name: "+name);
+            System.out.println("Roll No"+rollno);
+            System.out.println("Marks: "+marks);
+            System.out.println("Area: "+area);
+            lb.bookNo=63;
+            lb.BookName="FSA";
+            lb.displayBooks();
+            
+        }
+        void displayMarks(){
+            if(marks>50)
+                System.out.println("Pass");
+            else
+                System.out.println("Fail");
+        }
+    }
+    public class Library {
+        int bookNo;
+        String BookName;
+        void displayBooks(){
+            System.out.println("Book No: "+bookNo);
+            System.out.println("Book Name: "+BookName);
+        }
+    }
+    public class Student{
+        public static void main(String[] args) {
+            Stud stu = new Stud();
+            Stud stu2 = new Stud();
+            Library stu1 = new Library();
+            stu.rollno = 1;
+            stu.name = "Yukanthan";
+            stu.marks = 98;
+            stu1.bookNo = 78;
+            stu1.BookName = "FG";
+            String place = "Tirunelveli";
+            stu.displayStudents(place);
+            stu2.rollno= 2;
+            stu2.name= "Vignesh";
+            stu2.marks = 89;
+            stu2.displayStudents(place);
+        }
+    }
+
+Logic & Explanation: Demonstrates class composition where Student contains a Library object and displays student and book details.
+
+## Day 11 Tasks
+
+### 1. Bring Vowels To Beginning
+Concept: String, StringBuilder, vowels then consonants (merge conflict).
+
+    <<<<<<< ours
+    import java.util.*;
+    public class brVowelToBgn{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String st = sc.nextLine();
+            StringBuilder str = new StringBuilder(st);
+            StringBuilder vowels = new StringBuilder();
+            StringBuilder consonants = new StringBuilder();
+            char ch = 'a';
+            for(int i=0;i<str.length();i++){
+                ch = str.charAt(i);
+                if(ch == 'a'|| ch == 'e' || ch =='i' || ch =='o'|| ch == 'u'){
+                    vowels.append(ch);
+                }
+                else 
+                    consonants.append(ch);            
+            }
+            
+            System.out.println(vowels.append(consonants));
+            // System.out.print(consonants);
+            }
+        }
+    =======
+    import java.util.*;
+    public class brVowelToBgn{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String st = sc.nextLine();
+            StringBuilder str = new StringBuilder(st);
+            StringBuilder vowels = new StringBuilder();
+            StringBuilder consonants = new StringBuilder();
+            char ch = 'a';
+            for(int i=0;i<str.length();i++){
+                ch = str.charAt(i);
+                if(ch == 'a'|| ch == 'e' || ch =='i' || ch =='o'|| ch == 'u'){
+                    vowels.append(ch);
+                }
+                else 
+                    consonants.append(ch);            
+            }
+            
+            System.out.println(vowels.append(consonants));
+            // System.out.print(consonants);
+            }
+        }
+    >>>>>>> theirs
+
+Sample Input:
+    hello
+Sample Output:
+    eollh
+Logic & Explanation: Separates vowels and consonants, prints vowels first followed by consonants.
+
+### 2. Count All Palindromic Substring
+Concept: String, palindrome checking (incomplete skeleton).
+
+    <<<<<<< ours
+    import java.util.*;
+    public class cntAllPalindromicSubstring{
+        boolean isPalindrome(String str){
+            int st =0;
+            int
+        }
+        public static void main(String[] args){
+            String str = sc.nextLine();
+            int count = 0;
+            for(int i=0;i<str.length()-1;i++){
+                for(int j=i;j<str.length();j++){
+                    if(isPalindrome(str.substring(i,j+1)))
+                        count++;
+
+                }
+            }
+            System.out.println(count);
+        }
+    }
+
+    // Scanner sc = new Scanner(System.in);
+    //         String st = sc.nextLine();
+    //         StringBuilder str = new StringBuilder(st);
+    //         String word ="";
+    //         int index = 0;
+    //         int count=0;
+    //         boolean flag = true;
+    //         for(int i=0;i<str.length();i++){
+    //             for(int j=i;j<str.length();j++){
+    //                 for(int k=i;k <= j;k++){
+    //                     System.out.print(str.charAt(k));
+    //                     word+=str.charAt(k);
+    //                     flag = true;
+    //                     index = word.length()-1;
+    //                     for(int y=0;y<word.length();y++){
+    //                         if(word.charAt(y) != word.charAt(index)){
+    //                             flag = false;
+    //                             break;
+    //                         }
+    //                         index--;
+    //                     }
+                        
+    //                 }
+    //             System.out.println();
+    //             if(flag == true)
+    //                         count++;
+    //             }
+                
+    //         }
+    =======
+    import java.util.*;
+    public class cntAllPalindromicSubstring{
+        boolean isPalindrome(String str){
+            int st =0;
+            int
+        }
+        public static void main(String[] args){
+            String str = sc.nextLine();
+            int count = 0;
+            for(int i=0;i<str.length()-1;i++){
+                for(int j=i;j<str.length();j++){
+                    if(isPalindrome(str.substring(i,j+1)))
+                        count++;
+
+                }
+            }
+            System.out.println(count);
+        }
+    }
+
+    // Scanner sc = new Scanner(System.in);
+    //         String st = sc.nextLine();
+    //         StringBuilder str = new StringBuilder(st);
+    //         String word ="";
+    //         int index = 0;
+    //         int count=0;
+    //         boolean flag = true;
+    //         for(int i=0;i<str.length();i++){
+    //             for(int j=i;j<str.length();j++){
+    //                 for(int k=i;k <= j;k++){
+    //                     System.out.print(str.charAt(k));
+    //                     word+=str.charAt(k);
+    //                     flag = true;
+    //                     index = word.length()-1;
+    //                     for(int y=0;y<word.length();y++){
+    //                         if(word.charAt(y) != word.charAt(index)){
+    //                             flag = false;
+    //                             break;
+    //                         }
+    //                         index--;
+    //                     }
+                        
+    //                 }
+    //             System.out.println();
+    //             if(flag == true)
+    //                         count++;
+    //             }
+                
+    //         }
+    >>>>>>> theirs
+    //         System.out.println(count);
+
+Logic & Explanation: Skeleton for counting palindromic substrings; isPalindrome method body is incomplete.
+
+### 3. Longest Word
+Concept: String, find longest word.
+
+    <<<<<<< ours
+    import java.util.*;
+    public class LongWrd{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String str  = sc.nextLine();
+            Scanner words = new Scanner(str);
+            String max = "";
+            while(words.hasNext()){
+                String word = words.next();
+                
+                if(word.length() > max.length()){
+                    max = word;
+                }
+            }
+            System.out.println(max);
+        }
+    =======
+    import java.util.*;
+    public class LongWrd{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String str  = sc.nextLine();
+            Scanner words = new Scanner(str);
+            String max = "";
+            while(words.hasNext()){
+                String word = words.next();
+                
+                if(word.length() > max.length()){
+                    max = word;
+                }
+            }
+            System.out.println(max);
+        }
+    >>>>>>> theirs
+    }
+
+Sample Input:
+    hello world welcome
+Sample Output:
+    welcome
+Logic & Explanation: Splits input into words and tracks the longest one.
+
+### 4. Min Chars For Palindrome
+Concept: String, two-pointer count of insertions (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+
+    public class minCharsForPalindrome {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            StringBuilder palindrome = new StringBuilder();
+            StringBuilder revpalindrome = new StringBuilder();
+            for (int i = 0; i < str.length(); i++) {
+                for (int j = str.length() - 1; j >= 0; j--) {
+                    if (str.charAt(i) == str.charAt(j)) {
+                        if (str.indexOf(str.charAt(i)) != str.lastIndexOf(str.charAt(j))) {
+                            palindrome.append(str.charAt(i));
+                            revpalindrome.append(str.charAt(j));
+                        } else
+                            palindrome.append(str.charAt(i));
+                    }
+                }
+            }
+            System.out.print(palindrome);
+            for (int i = revpalindrome.length() - 1; i >= 0; i--) {
+                System.out.print(revpalindrome.charAt(i));
+            }
+        }
+    }
+    =======
+    import java.util.Scanner;
+
+    public class minCharsForPalindrome {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            StringBuilder palindrome = new StringBuilder();
+            StringBuilder revpalindrome = new StringBuilder();
+            for (int i = 0; i < str.length(); i++) {
+                for (int j = str.length() - 1; j >= 0; j--) {
+                    if (str.charAt(i) == str.charAt(j)) {
+                        if (str.indexOf(str.charAt(i)) != str.lastIndexOf(str.charAt(j))) {
+                            palindrome.append(str.charAt(i));
+                            revpalindrome.append(str.charAt(j));
+                        } else
+                            palindrome.append(str.charAt(i));
+                    }
+                }
+            }
+            System.out.print(palindrome);
+            for (int i = revpalindrome.length() - 1; i >= 0; i--) {
+                System.out.print(revpalindrome.charAt(i));
+            }
+        }
+    }
+    >>>>>>> theirs
+
+Sample Input:
+    abc
+Sample Output:
+    abccba
+Logic & Explanation: Attempts to construct a palindrome by appending characters and their reverse (logic is flawed).
+
+### 5. Toggle Case
+Concept: String, toggle upper/lower case (merge conflict).
+
+    <<<<<<< ours
+    import java.util.*;
+    public class toggleCase{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String st = sc.nextLine();
+            StringBuilder str = new StringBuilder(st);
+            for(int i=0;i< str.length();i++){
+                if(Character.isUpperCase(st.charAt(i)))
+                    str.setCharAt(i,Character.toLowerCase(str.charAt(i)));
+                else
+                    str.setCharAt(i,Character.toUpperCase(str.charAt(i)));
+            }
+            System.out.println(str);
+        }
+    =======
+    import java.util.*;
+    public class toggleCase{
+        public static void main(String[] args){
+            Scanner sc = new Scanner(System.in);
+            String st = sc.nextLine();
+            StringBuilder str = new StringBuilder(st);
+            for(int i=0;i< str.length();i++){
+                if(Character.isUpperCase(st.charAt(i)))
+                    str.setCharAt(i,Character.toLowerCase(str.charAt(i)));
+                else
+                    str.setCharAt(i,Character.toUpperCase(str.charAt(i)));
+            }
+            System.out.println(str);
+        }
+    >>>>>>> theirs
+    }
+
+Sample Input:
+    HeLLo
+Sample Output:
+    hEllO
+Logic & Explanation: Toggles case of each character in the input string.
+
+## Day 12 - Classes
+
+### 1. Bank
+Concept: Classes, bank account with deposit/withdraw (merge conflict).
+
+    <<<<<<< ours
+    public class BankDetails {
+        int accid;
+        int balance;
+        BankDetails(int accid, int balance){
+            this.accid = accid;
+            this.balance = balance;
+        }
+        void deposit(int amt){
+            balance+=amt;
+        }
+        void withdraw(int amt){
+            if(amt < balance)
+                balance-=amt;
+        }
+        void displayDetails(){
+            System.out.println("Acc ID "+accid);
+            System.out.println("Balance "+balance);
+        }
+        
+    }
+
+    public class Bank {
+        public static void main(String[] args) {
+            BankDetails bnk = new BankDetails(101, 200000);
+            bnk.displayDetails();
+            bnk.withdraw(200);
+            bnk.displayDetails();
+            bnk.deposit(600);
+            bnk.displayDetails();
+        }
+    }
+    =======
+    public class BankDetails {
+        int accid;
+        int balance;
+        BankDetails(int accid, int balance){
+            this.accid = accid;
+            this.balance = balance;
+        }
+        void deposit(int amt){
+            balance+=amt;
+        }
+        void withdraw(int amt){
+            if(amt < balance)
+                balance-=amt;
+        }
+        void displayDetails(){
+            System.out.println("Acc ID "+accid);
+            System.out.println("Balance "+balance);
+        }
+        
+    }
+
+    public class Bank {
+        public static void main(String[] args) {
+            BankDetails bnk = new BankDetails(101, 200000);
+            bnk.displayDetails();
+            bnk.withdraw(200);
+            bnk.displayDetails();
+            bnk.deposit(600);
+            bnk.displayDetails();
+        }
+    }
+    >>>>>>> theirs
+
+Logic & Explanation: Models a bank account with deposit, withdraw, and display operations.
+
+### 2. Book Eg
+Concept: Classes, book object with details.
+
+    <<<<<<< ours
+    public class Book{
+        String title;
+        String author;
+        int price;
+        Book(String title, String author,int price){
+            this.title = title;
+            this.author = author;
+            this.price = price;
+        }
+        void DisplayBooks(){
+            System.out.println("Title "+title);
+            System.out.println("Author "+author);
+            System.out.println("Price "+price);
+        }
+    }
+    public class Bookeg {
+        public static void main(String[] args) {
+            Book b1 = new Book( "The Alchemist" , "Paulo Coelho",299);
+            Book b2 = new Book("Wings of Fire" , "A.P.J. Abdul Kalam ",250);
+            b1.DisplayBooks();
+            b2.DisplayBooks();
+        }
+    }
+    =======
+    public class Book{
+        String title;
+        String author;
+        int price;
+        Book(String title, String author,int price){
+            this.title = title;
+            this.author = author;
+            this.price = price;
+        }
+        void DisplayBooks(){
+            System.out.println("Title "+title);
+            System.out.println("Author "+author);
+            System.out.println("Price "+price);
+        }
+    }
+    public class Bookeg {
+        public static void main(String[] args) {
+            Book b1 = new Book( "The Alchemist" , "Paulo Coelho",299);
+            Book b2 = new Book("Wings of Fire" , "A.P.J. Abdul Kalam ",250);
+            b1.DisplayBooks();
+            b2.DisplayBooks();
+        }
+    }
+    >>>>>>> theirs
+
+Sample Output:
+    Title The Alchemist
+    Author Paulo Coelho
+    Price 299
+    Title Wings of Fire
+    Author A.P.J. Abdul Kalam 
+    Price 250
+Logic & Explanation: Creates Book objects and displays their title, author, and price.
+
+### 3. Min Chars For Palindrome
+Concept: Classes, two-pointer count to make palindrome (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+
+    public class minCharsForPalindrome {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int start = 0;
+            int end = str.length()-1;
+            int count = 0;
+            while(start<end){
+                if(str.charAt(start) ==str.charAt(end)){
+                    start++;
+                    end--;
+                }
+                else{
+                    count++;
+                    end--;
+                }
+            }
+        System.out.println(count);
+        }}
+    =======
+    import java.util.Scanner;
+
+    public class minCharsForPalindrome {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            int start = 0;
+            int end = str.length()-1;
+            int count = 0;
+            while(start<end){
+                if(str.charAt(start) ==str.charAt(end)){
+                    start++;
+                    end--;
+                }
+                else{
+                    count++;
+                    end--;
+                }
+            }
+        System.out.println(count);
+        }}
+    >>>>>>> theirs
+
+Sample Input:
+    abc
+Sample Output:
+    2
+Logic & Explanation: Counts characters needed from the end to make string a palindrome.
+
+### 4. Super Keyword
+Concept: Classes, super keyword to access parent field (merge conflict).
+
+    <<<<<<< ours
+    public class Class1{
+        int val = 200;
+        void print(){
+            System.out.println(val);
+        }
+    }
+    public class Class2 extends Class1{
+        int val = 100;
+        void show(){
+            System.out.println(super.val);
+            System.out.println(val);
+        }
+    }
+
+
+    public class superKeyword {
+        public static void main(String[] args) {
+            Class2 a = new Class2();
+            a.print();
+            a.show();
+            // a.show();
+        }
+    }
+    =======
+    public class Class1{
+        int val = 200;
+        void print(){
+            System.out.println(val);
+        }
+    }
+    public class Class2 extends Class1{
+        int val = 100;
+        void show(){
+            System.out.println(super.val);
+            System.out.println(val);
+        }
+    }
+
+
+    public class superKeyword {
+        public static void main(String[] args) {
+            Class2 a = new Class2();
+            a.print();
+            a.show();
+            // a.show();
+        }
+    }
+    >>>>>>> theirs
+
+Sample Output:
+    200
+    200
+    100
+Logic & Explanation: Uses super.val to access parent class field when child shadows it.
+
+### 5. Up And Downcasting
+Concept: Classes, upcasting and downcasting (merge conflict).
+
+    <<<<<<< ours
+    public class Animal{
+        void sound(){
+            System.out.println("Animal makes sound");
+        }
+    }
+    public class Dog extends Animal{
+        void bark(){
+            System.out.println("Dog barks");
+        }
+    }
+
+    public class upAndDowncasting {
+        public static void main(String[] args) {
+            Animal a= new Dog();
+            a.sound();
+            Dog b = (Dog) a;
+            b.bark();
+        }
+    =======
+    public class Animal{
+        void sound(){
+            System.out.println("Animal makes sound");
+        }
+    }
+    public class Dog extends Animal{
+        void bark(){
+            System.out.println("Dog barks");
+        }
+    }
+
+    public class upAndDowncasting {
+        public static void main(String[] args) {
+            Animal a= new Dog();
+            a.sound();
+            Dog b = (Dog) a;
+            b.bark();
+        }
+    >>>>>>> theirs
+    }   
+
+Sample Output:
+    Animal makes sound
+    Dog barks
+Logic & Explanation: Upcasts Dog to Animal then downcasts back to Dog to access bark().
+
+### 6. Upcasting
+Concept: Classes, upcasting only (merge conflict).
+
+    <<<<<<< ours
+    public class Animal {
+        void sound(){
+            System.out.println("Animal makes sound");
+        }
+        
+    }
+    public class Dog extends Animal{
+        void bark(){
+            System.out.println("Dog Barks");
+        }
+    }
+
+
+    public class Upcasting {
+        public static void main(String[] args) {
+            Animal a = new Dog();
+            a.sound();
+            // a.bark();
+        }
+    }
+    =======
+    public class Animal {
+        void sound(){
+            System.out.println("Animal makes sound");
+        }
+        
+    }
+    public class Dog extends Animal{
+        void bark(){
+            System.out.println("Dog Barks");
+        }
+    }
+
+
+    public class Upcasting {
+        public static void main(String[] args) {
+            Animal a = new Dog();
+            a.sound();
+            // a.bark();
+        }
+    }
+    >>>>>>> theirs
+
+Sample Output:
+    Animal makes sound
+Logic & Explanation: Upcasts Dog reference to Animal, only overridden parent methods accessible.
+
+## Day 13 - Exceptions
+
+### 1. Arithmetic Exception
+Concept: Exception handling, ArithmeticException (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+
+    public class ArithmeticExpection {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            float a = sc.nextInt();
+            float b = sc.nextInt();
+            try{
+                if(b==0){
+                    throw new ArithmeticException("Div by 0 not possible");
+                }
+                float c = a/b;
+                System.out.println(c);
+            }
+            catch(ArithmeticException e){
+                System.out.println("Arithmetic Exception "+e.getMessage());
+            }
+        }
+    }
+    =======
+    import java.util.Scanner;
+
+    public class ArithmeticExpection {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            float a = sc.nextInt();
+            float b = sc.nextInt();
+            try{
+                if(b==0){
+                    throw new ArithmeticException("Div by 0 not possible");
+                }
+                float c = a/b;
+                System.out.println(c);
+            }
+            catch(ArithmeticException e){
+                System.out.println("Arithmetic Exception "+e.getMessage());
+            }
+        }
+    }
+    >>>>>>> theirs
+
+Sample Input:
+    10
+    0
+Sample Output:
+    Arithmetic Exception Div by 0 not possible
+Logic & Explanation: Throws and catches ArithmeticException when dividing by zero.
+
+### 2. Array Index Out Of Bounds
+Concept: Exception handling, ArrayIndexOutOfBoundsException (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+
+    public class ArrayIndexOutOfBounds {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int arr[] = {1,2,3,4};
+            try{
+                System.out.println(arr[5]);
+            }
+            catch(ArrayIndexOutOfBoundsException e){
+                System.out.println("Array Index Out Of Bounds "+e.getMessage());
+            }
+        }
+    }
+    =======
+    import java.util.Scanner;
+
+    public class ArrayIndexOutOfBounds {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            int arr[] = {1,2,3,4};
+            try{
+                System.out.println(arr[5]);
+            }
+            catch(ArrayIndexOutOfBoundsException e){
+                System.out.println("Array Index Out Of Bounds "+e.getMessage());
+            }
+        }
+    }
+    >>>>>>> theirs
+
+Sample Output:
+    Array Index Out Of Bounds Index 5 out of bounds for length 4
+Logic & Explanation: Accesses invalid array index and catches ArrayIndexOutOfBoundsException.
+
+### 3. Bank
+Concept: Exception handling, abstract class and payment (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+    abstract class BankAccount{
+         String BankUser;
+         int pin;
+        int balance;
+        abstract void pay();
+    }
+    public class BankClass extends BankAccount{
+        protected String BankUser;
+        protected  int pin;
+        protected int balance;
+        @Override 
+        void pay(){
+             System.out.println("Payment Completed");
+        }
+    } 
+
+    public class Bank {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            BankClass user1 = new BankClass() ;
+            user1.BankUser = sc.nextLine();
+            user1.pin = sc.nextInt();
+            user1.balance = sc.nextInt();
+            user1.pay();
+
+            BankClass user2 = new BankClass();
+            user2.BankUser = sc.nextLine();
+            user2.pin = sc.nextInt();
+            user2.balance = sc.nextInt();
+            user2.pay();
+        }
+    }
+    =======
+    import java.util.Scanner;
+    abstract class BankAccount{
+         String BankUser;
+         int pin;
+        int balance;
+        abstract void pay();
+    }
+    public class BankClass extends BankAccount{
+        protected String BankUser;
+        protected  int pin;
+        protected int balance;
+        @Override 
+        void pay(){
+             System.out.println("Payment Completed");
+        }
+    } 
+
+    public class Bank {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            BankClass user1 = new BankClass() ;
+            user1.BankUser = sc.nextLine();
+            user1.pin = sc.nextInt();
+            user1.balance = sc.nextInt();
+            user1.pay();
+
+            BankClass user2 = new BankClass();
+            user2.BankUser = sc.nextLine();
+            user2.pin = sc.nextInt();
+            user2.balance = sc.nextInt();
+            user2.pay();
+        }
+    }
+    >>>>>>> theirs
+
+Logic & Explanation: Demonstrates abstract class BankAccount with abstract pay() method implemented in subclass.
+
+### 4. Null Pointer Exception
+Concept: Exception handling, NullPointerException (merge conflict).
+
+    <<<<<<< ours
+    import java.util.Scanner;
+
+    public class NullPointerException {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String st;
+            try{
+                System.out.println(str);
+            }
+            catch(Exception e){
+                System.out.println("Null Pointer Exception ");
+            }
+        }
+    }
+    =======
+    import java.util.Scanner;
+
+    public class NullPointerException {
+        public static void main(String[] args) {
+            Scanner sc = new Scanner(System.in);
+            String str = sc.nextLine();
+            String st;
+            try{
+                System.out.println(str);
+            }
+            catch(Exception e){
+                System.out.println("Null Pointer Exception ");
+            }
+        }
+    }
+    >>>>>>> theirs
+
+Logic & Explanation: Catches general Exception when printing an uninitialized string variable.
+
+### 5. Number Format Example
+Concept: Exception handling, NumberFormatException (merge conflict).
+
+    <<<<<<< ours
+    public class NumberFormatExample {
+        public static void main(String[] args) {
+            try{
+                String str = "Java";
+                int num = Integer.parseInt(str);
+                System.out.println(num);
+            }
+            catch(NumberFormatException e){
+                System.out.println("Invalid number format");
+            }
+        }
+    }
+    =======
+    public class NumberFormatExample {
+        public static void main(String[] args) {
+            try{
+                String str = "Java";
+                int num = Integer.parseInt(str);
+                System.out.println(num);
+            }
+            catch(NumberFormatException e){
+                System.out.println("Invalid number format");
+            }
+        }
+    }
+    >>>>>>> theirs
+
+Sample Output:
+    Invalid number format
+Logic & Explanation: Attempts to parse a non-numeric string and catches NumberFormatException.
+
+### 6. String Index Out Of Bounds
+Concept: Exception handling, StringIndexOutOfBoundsException (merge conflict).
+
+    <<<<<<< ours
+    public class StringIndexOutOfBounds {
+        public static void main(String[] args) {
+            String str = "Java";
+            try{
+                System.out.println(str.charAt(10));
+            }
+            catch(StringIndexOutOfBoundsException e){
+                System.out.println("String Out Of Bounds"+e.getMessage());
+            }
+        }
+    }
+    =======
+    public class StringIndexOutOfBounds {
+        public static void main(String[] args) {
+            String str = "Java";
+            try{
+                System.out.println(str.charAt(10));
+            }
+            catch(StringIndexOutOfBoundsException e){
+                System.out.println("String Out Of Bounds"+e.getMessage());
+            }
+        }
+    }
+    >>>>>>> theirs
+
+Sample Output:
+    String Out Of BoundsIndex 10 out of bounds for length 4
+Logic & Explanation: Accesses charAt index beyond string length and catches StringIndexOutOfBoundsException.
+
