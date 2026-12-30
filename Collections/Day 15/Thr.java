@@ -23,8 +23,10 @@ public class Thr {
     public static void main(String[] args) throws InterruptedException {
         Thread1  t1 = new Thread1();
         Thread2 t2 = new Thread2();
-        t1.run();
-        // t1.join();
-        t2.run();
+        Thread task1 = new Thread(t1);
+        Thread task2 = new Thread(t2);
+        task1.start();
+        task1.join();
+        task2.start();
     }
 }
