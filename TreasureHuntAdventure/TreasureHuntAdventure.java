@@ -82,9 +82,22 @@ public class TreasureHuntAdventure{
                 System.out.println("❤ Health: "+health);
             }
             if(truearr[tb][lr] == snake){
+                
+                
                 System.out.println(snake+" OH NO! A snake attacked you!");
                 System.out.println(health_potion+" Previous Health: "+health);
                 if(shield_flag == false){
+                    if(health == 20){
+                        System.out.println(snake+" You encountered a dangerous snake!");
+                        System.out.println("💔 Your health has reached zero.");
+                        health-=20;
+                        System.out.println(health_potion+" Health: "+health);
+                        System.out.println("========================================");
+                        System.out.println("GAME OVER");
+                        System.out.println("========================================");
+                        System.out.println("Better luck next time, Adventurer!");
+                        break;
+                    }
                 System.out.println("💔 Damage: 20");
                 health-=20;
                 System.out.println(health_potion+" Remaining Health: "+health);
@@ -107,6 +120,27 @@ public class TreasureHuntAdventure{
                 keys+=1;
                 key_flag = true;
                 System.out.println("Keys collected: "+keys);
+            }
+            if(truearr[tb][lr] == treasure){
+                if(key_flag == false){
+                    System.out.println(treasure+" You found the treasure location!");
+                    System.out.println("🔒 The treasure is locked.");
+                    System.out.println("You need a key to unlock it.");
+                    System.out.println("Keep exploring and find the key!");
+                }
+                else{
+                    System.out.println("========================================");
+                    System.out.println("🎉 TREASURE FOUND! 🎉");
+                    System.out.println("========================================");
+                    System.out.println(treasure+" Congratulations, Adventurer!");
+                    System.out.println("You successfully unlocked the treasure!");
+                    System.out.println(health_potion+" Remaining Health : "+health);
+                    System.out.println(coin+" Total Coins "+coins);
+                    System.out.println(key+" Keys Collected "+keys);
+                    System.out.println("🏆 YOU ARE THE TREASURE HUNT CHAMPION!");
+                    System.out.println("========================================");
+                    break;
+                }
             }
             Visited[tb][lr] = true;
             // truearr[tb][lr]="🧍";
