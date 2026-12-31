@@ -8350,6 +8350,11 @@ Concept: 2D arrays, game with emojis, random board, movement.
                 }
             }
             truearr[4][4] = "💎";
+            //point values
+            int health = 100;
+            int coins = 0;
+            int keys = 0;
+            Boolean shield_flag = false;
             Boolean Visited[][] = new Boolean[5][5];
             String ques[][] =new String[5][5];
             for(int i=0;i<5;i++){
@@ -8397,7 +8402,34 @@ Concept: 2D arrays, game with emojis, random board, movement.
                     case 'd':
                         lr++;
                 }
-                if(truearr[tb][lr] == coin);
+                if(truearr[tb][lr] == coin){
+                    System.out.println("🪙 Congratulations! You found a coin.");
+                    coins+=10;
+                    System.out.println("💰 Coins collected: "+coins);
+                    System.out.println();
+                    System.out.println("❤ Health: "+health);
+                }
+                if(truearr[tb][lr] == snake){
+                    System.out.println(snake+" OH NO! A snake attacked you!");
+                    System.out.println(health_potion+" Previous Health: "+health);
+                    if(shield_flag == false){
+                    System.out.println("💔 Damage: 20");
+                    health-=20;
+                    System.out.println(health_potion+" Remaining Health: "+health);
+                    }
+                    else{
+                        System.out.println(shield+" Your shield protected you!");
+                        System.out.println(health_potion+" Health remains: "+health);
+                        System.out.println(shield+" Shield used.");
+                        shield_flag = false;
+                    }
+                    
+                }
+                if(truearr[tb][lr] == shield){
+                    shield_flag = true;
+                    System.out.println(shield+" Amazing! You found a shield.");
+                    System.out.println("Your shield can protect you from one snake attack.");
+                }
                 Visited[tb][lr] = true;
                 // truearr[tb][lr]="🧍";
                 for(int i=0;i<5;i++){
