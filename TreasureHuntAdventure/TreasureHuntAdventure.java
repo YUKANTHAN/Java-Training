@@ -1,6 +1,7 @@
-import java.util.*;
+import java.util.Random;
+import java.util.Scanner;
 
-public class TreasureHuntAdventure {
+class TreasureHuntAdventure {
     public static void main(String[] args) {
         Game game = new Game();
         game.start();
@@ -43,28 +44,25 @@ class GameMap {
         for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 5; j++) {
                 truearr[i][j] = items[rand.nextInt(items.length)];
+            }
+        }
+
+        truearr[0][0] = "⬜";
+        truearr[4][4] = treasure;
+
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
                 ques[i][j] = "❓";
+            }
+        }
+
+        for (int i = 0; i < 5; i++) {
+            for (int j = 0; j < 5; j++) {
                 Visited[i][j] = false;
             }
         }
 
-        truearr[4][4] = treasure;
         Visited[4][4] = true;
-    }
-
-    void showInitialMap(Player player) {
-        for (int i = 0; i < 5; i++) {
-            for (int j = 0; j < 5; j++) {
-                if (Visited[i][j] == true) {
-                    System.out.print(truearr[i][j] + " ");
-                } else if (i == player.tb && j == player.lr) {
-                    System.out.print("🧍 ");
-                } else {
-                    System.out.print(ques[i][j] + " ");
-                }
-            }
-            System.out.println();
-        }
     }
 
     void showMap(Player player) {
@@ -89,7 +87,7 @@ class Game {
     GameMap map = new GameMap();
 
     void start() {
-        map.showInitialMap(player);
+        map.showMap(player);
 
         while (true) {
             map.Visited[player.tb][player.lr] = true;
@@ -149,8 +147,7 @@ class Game {
                 System.out.println(map.health_potion + " Previous Health: " + player.health);
 
                 if (player.shield_flag == false) {
-                    if (player.health == 20) {
-                        System.out.println(map.snake + " You encountered a dangerous snake!");
+                    if (player.health <= 20) {
                         System.out.println("💔 Your health has reached zero.");
 
                         player.health -= 20;
